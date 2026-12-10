@@ -1,0 +1,12 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/auth/[...all]/route.js")
+R.c("server/chunks/[root-of-the-server]__07vd8ipn4w2n_._.js")
+R.c("server/chunks/[root-of-the-server]__0w1x5ff7qbbps._.js")
+R.c("server/chunks/0a07_next_dist_1e0tgguxq40qn._.js")
+R.c("server/chunks/0iv0_@better-auth_kysely-adapter_dist_index_mjs_1--2p9_4ph9e6._.js")
+R.c("server/chunks/node_modules__pnpm_0rnsb7wqktu-d._.js")
+R.c("server/chunks/_0tve8jr86qmou._.js")
+R.c("server/chunks/[root-of-the-server]__1ri4iebut-4y1._.js")
+R.c("server/chunks/1jg8_@better-auth_core_dist_0ea-4p-sojs3h._.js")
+R.c("server/chunks/_next-internal_server_app_api_auth_[___all]_route_actions_mjs_0jgqsg-vf8s2z._.js")
+R.m(99043)
+module.exports=R.m(99043).exports

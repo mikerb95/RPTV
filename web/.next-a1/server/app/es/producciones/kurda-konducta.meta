@@ -1,0 +1,49 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/[locale]/layout,_N_T_/[locale]/(sitio)/layout,_N_T_/[locale]/(sitio)/producciones/layout,_N_T_/[locale]/(sitio)/producciones/[slug]/layout,_N_T_/[locale]/(sitio)/producciones/[slug]/page,_N_T_/es/producciones/kurda-konducta"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/$d$locale",
+    "/$d$locale/!KHNpdGlvKQ/producciones/$d$slug/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 32,
+        "slots": {
+          "children": {
+            "hints": 64,
+            "slots": {
+              "children": {
+                "hints": 96,
+                "slots": {
+                  "children": {
+                    "hints": 96,
+                    "slots": {
+                      "children": {
+                        "hints": 160,
+                        "slots": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/7d9b851bbd88879fe309756e895103454b0c5aa84ba07222ccd52e9ca88fe3af/$/es/producciones/kurda-konducta",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/[locale]/(sitio)/producciones/[slug]/page"
+    },
+    "isFallback": false
+  }
+}

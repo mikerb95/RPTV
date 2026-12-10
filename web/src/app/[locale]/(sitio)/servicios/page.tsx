@@ -28,7 +28,7 @@ export default async function ServiciosPage({ params }: PageProps<"/[locale]/ser
     <>
       <PageHeader kicker={t("kicker")} title={t("title")} lead={t("lead")} />
 
-      <nav aria-label={t("indice")} className="sticky top-0 z-10 hidden border-b border-line bg-surface/90 backdrop-blur md:block">
+      <nav aria-label={t("indice")} className="hidden border-b border-line md:block">
         <ul className={`${CONTENEDOR} flex gap-1 overflow-x-auto py-3`}>
           {servicios.map((s) => (
             <li key={s.id}>
@@ -54,7 +54,7 @@ export default async function ServiciosPage({ params }: PageProps<"/[locale]/ser
                 {pick(s.titulo, locale)}
               </h2>
               <p className="mt-5 max-w-[60ch] text-lg text-ink-muted">{pick(s.resumen, locale)}</p>
-              <Link href={{ pathname: "/contacto", query: { tipo: s.tipoProyecto } }} className={`${"group mt-8 inline-flex items-center gap-2 font-semibold text-enlace underline decoration-1 underline-offset-4 hover:decoration-2"}`}>
+              <Link href={{ pathname: "/contacto", query: { tipo: s.tipoProyecto } }} className="group mt-8 inline-flex items-center gap-2 font-semibold text-enlace underline decoration-1 underline-offset-4 hover:decoration-2">
                 {t("cotizar")}
                 <ArrowRight aria-hidden size={16} className="transition-transform motion-safe:group-hover:translate-x-1" />
               </Link>

@@ -1,0 +1,44 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/[locale]/layout,_N_T_/[locale]/(sitio)/layout,_N_T_/[locale]/(sitio)/servicios/layout,_N_T_/[locale]/(sitio)/servicios/page,_N_T_/en/servicios"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/$d$locale",
+    "/$d$locale/!KHNpdGlvKQ/servicios/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 32,
+        "slots": {
+          "children": {
+            "hints": 64,
+            "slots": {
+              "children": {
+                "hints": 96,
+                "slots": {
+                  "children": {
+                    "hints": 160,
+                    "slots": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/991126b6971b8c9f64726b1cf93f9d4a70789116be6634e1b35d4da60b64e40c/$/en/servicios",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/[locale]/(sitio)/servicios/page"
+    },
+    "isFallback": false
+  }
+}

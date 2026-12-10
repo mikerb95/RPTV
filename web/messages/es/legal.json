@@ -1,1 +1,568 @@
-{}
+{
+  "common": {
+    "kicker": "Legal",
+    "pending": "Pendiente",
+    "toConfirm": "por confirmar",
+    "fields": {
+      "legalName": "razón social",
+      "nit": "NIT",
+      "address": "dirección de notificaciones",
+      "city": "ciudad",
+      "email": "correo de contacto",
+      "privacyEmail": "correo de protección de datos",
+      "phone": "teléfono",
+      "siteUrl": "sitio web"
+    },
+    "version": "Versión",
+    "effective": "Vigente desde",
+    "print": "Imprimir o guardar en PDF",
+    "toc": "En este documento",
+    "otherDocs": "Otros documentos legales",
+    "languageNote": "Este documento se rige por su versión en español, que es la única con valor legal. La versión en inglés es una traducción de cortesía."
+  },
+  "index": {
+    "short": "Centro legal",
+    "title": "Centro legal",
+    "lead": "Cómo tratamos tus datos, las reglas de uso de este sitio y nuestro compromiso de accesibilidad, en documentos claros y fáciles de imprimir.",
+    "metaDescription": "Política de tratamiento de datos, aviso de privacidad, términos y condiciones, cookies, datos biométricos y accesibilidad de Rafael Poveda Televisión.",
+    "docsTitle": "Documentos",
+    "read": "Leer documento",
+    "contactTitle": "¿Tienes una consulta o un reclamo sobre tus datos?",
+    "contactBody": "Escríbenos al correo de protección de datos. Respondemos consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles, como manda la Ley 1581 de 2012.",
+    "reviewNote": "Estos documentos se publican como borrador de trabajo y están en revisión jurídica. Los datos marcados como Pendiente se completarán cuando RPTV los confirme."
+  },
+  "consent": {
+    "title": "Cookies y analítica",
+    "body": "Usamos cookies técnicas para que el sitio funcione (idioma, tema y sesión). Con tu permiso, también usaríamos analítica para entender qué contenidos se ven más.",
+    "policy": "Política de cookies",
+    "accept": "Aceptar analítica",
+    "reject": "Solo las necesarias"
+  },
+  "errors": {
+    "kicker": "Error {code}",
+    "notFound": {
+      "metaTitle": "Página no encontrada",
+      "title": "Esta escena no quedó en el montaje final",
+      "body": "La página que buscas no existe, cambió de dirección o nunca salió al aire. Revisa la dirección o sigue por alguna de estas rutas.",
+      "home": "Volver al inicio",
+      "contact": "Escríbenos",
+      "suggestions": "Quizás buscabas",
+      "producciones": "Producciones",
+      "servicios": "Servicios",
+      "agencia": "Agencia de noticias",
+      "legal": "Centro legal"
+    },
+    "error": {
+      "title": "Se nos cayó la señal",
+      "body": "Algo falló al cargar esta página. Ya quedó registrado. Puedes intentarlo de nuevo en un momento.",
+      "retry": "Intentar de nuevo",
+      "home": "Volver al inicio",
+      "digest": "Código de referencia"
+    }
+  },
+  "og": {
+    "alt": "Rafael Poveda Televisión: producción, transmisión y periodismo desde Bogotá",
+    "tagline": "Producción, transmisión y periodismo",
+    "place": "Bogotá, Colombia"
+  },
+  "privacidad": {
+    "title": "Política de Tratamiento de Datos Personales",
+    "short": "Tratamiento de datos",
+    "lead": "Quién trata tus datos, para qué, cuáles son tus derechos y cómo ejercerlos, según la Ley 1581 de 2012.",
+    "summary": "Responsable, finalidades, derechos, consultas y reclamos, transferencias y vigencia.",
+    "metaDescription": "Política de tratamiento de datos personales de Rafael Poveda Televisión conforme a la Ley 1581 de 2012 y el Decreto 1074 de 2015.",
+    "sections": [
+      {
+        "id": "marco",
+        "title": "Marco legal y alcance",
+        "blocks": [
+          "Esta política cumple el artículo 15 de la Constitución Política, la Ley Estatutaria 1581 de 2012 y su reglamentación, el Decreto 1377 de 2013, hoy compilado en el Capítulo 25 del Título 2 de la Parte 2 del Libro 2 del Decreto Único Reglamentario 1074 de 2015 (artículo 2.2.2.25.3.1 y siguientes).",
+          "Aplica a todos los datos personales que {legalName} recoge por este sitio web, por correo, por teléfono, en sus instalaciones, en rodajes y en su relación con clientes, candidatos, empleados, proveedores y audiencias.",
+          { "note": "Según el literal d) del artículo 2 de la Ley 1581, las bases de datos y archivos de información periodística y otros contenidos editoriales no se rigen por esta ley. El material periodístico de RPTV se trata con base en la libertad de prensa (artículo 20 de la Constitución) y en las autorizaciones de imagen descritas en la sección 4." }
+        ]
+      },
+      {
+        "id": "responsable",
+        "title": "Responsable del tratamiento",
+        "blocks": [
+          {
+            "list": [
+              "Razón social: {legalName}",
+              "NIT: {nit}",
+              "Domicilio: {city}",
+              "Dirección de notificaciones: {address}",
+              "Correo de protección de datos: {privacyEmail}",
+              "Teléfono: {phone}",
+              "Sitio web: {siteUrl}"
+            ]
+          },
+          "El área encargada de atender consultas y reclamos es el oficial de protección de datos de RPTV, que se puede contactar en el correo indicado."
+        ]
+      },
+      {
+        "id": "definiciones",
+        "title": "Definiciones",
+        "blocks": [
+          "Usamos las definiciones del artículo 3 de la Ley 1581 de 2012 y del artículo 2.2.2.25.1.3 del Decreto 1074 de 2015. Las más importantes:",
+          {
+            "list": [
+              "Titular: la persona natural cuyos datos se tratan.",
+              "Dato personal: cualquier información que identifique o pueda identificar a una persona natural.",
+              "Dato sensible: el que afecta la intimidad del titular o cuyo uso indebido puede generar discriminación, como la salud o los datos biométricos (artículo 5).",
+              "Tratamiento: cualquier operación sobre datos personales: recolección, almacenamiento, uso, circulación o supresión.",
+              "Responsable: quien decide sobre la base de datos y su tratamiento. Aquí, RPTV.",
+              "Encargado: quien trata datos por cuenta del responsable, como un proveedor de nube.",
+              "Transmisión: comunicación de datos a un encargado, dentro o fuera de Colombia, para que los trate por cuenta del responsable.",
+              "Transferencia: envío de datos a otro responsable, dentro o fuera de Colombia."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "finalidades",
+        "title": "Datos que tratamos y para qué",
+        "blocks": [
+          "Solo pedimos los datos necesarios para cada finalidad y no los usamos para fines distintos de los que te informamos.",
+          {
+            "table": {
+              "caption": "Finalidades del tratamiento por grupo de titulares",
+              "head": ["Titulares", "Datos", "Finalidades"],
+              "rows": [
+                ["Clientes", "Nombre, empresa, cargo, correo, teléfono, datos de facturación", "Ejecutar contratos de producción, transmisión, agencia de noticias y alquiler de estudio; facturar; atender garantías; enviar información comercial solo si lo autorizas."],
+                ["Cotizaciones y contacto", "Nombre, correo, teléfono, empresa, mensaje, presupuesto y fechas tentativas", "Responder tu solicitud, preparar la cotización y hacerle seguimiento. Se guardan con la versión de esta política que aceptaste."],
+                ["Candidatos", "Hoja de vida, enlace a portafolio, estudios, experiencia y datos de contacto", "Procesos de selección actuales o futuros. Si no eres contratado, conservamos tus datos máximo 2 años, salvo que pidas suprimirlos antes."],
+                ["Empleados", "Datos de identificación, contacto, seguridad social, nómina, registros de ingreso y salida y, si lo autorizas, huella dactilar", "Cumplir el contrato de trabajo y las obligaciones laborales, de seguridad social, tributarias y de seguridad y salud en el trabajo; controlar la jornada. Lo biométrico tiene su propia {doc:biometricos}."],
+                ["Proveedores y contratistas", "Datos de identificación, contacto, tributarios y bancarios", "Contratar, pagar y evaluar bienes y servicios; cumplir obligaciones contables y tributarias."],
+                ["Audiencias y comunidad", "Nombre, correo y lo que compartas al escribirnos o participar en convocatorias y en la academia", "Responder mensajes, gestionar inscripciones, convocatorias y actividades formativas."],
+                ["Personas que aparecen en producciones", "Imagen, voz, nombre y testimonios", "Grabar, editar, emitir, distribuir y archivar contenidos audiovisuales, según la autorización de uso de imagen firmada para cada producción, o según el régimen periodístico cuando aplique."],
+                ["Visitantes del sitio", "Datos técnicos de navegación y preferencias", "Que el sitio funcione y sea seguro. Analítica solo con tu consentimiento, como explica la {doc:cookies}."]
+              ]
+            }
+          },
+          { "h3": "Datos sensibles y de niños, niñas y adolescentes" },
+          "No estás obligado a entregar datos sensibles (artículo 6 de la Ley 1581). Cuando los pedimos, te decimos cuáles son, para qué y que tu respuesta es facultativa. Los datos de niños, niñas y adolescentes solo se tratan respetando su interés superior y con autorización de su representante legal (artículo 7 de la Ley 1581 y artículo 2.2.2.25.2.9 del Decreto 1074 de 2015), por ejemplo en producciones donde participen."
+        ]
+      },
+      {
+        "id": "autorizacion",
+        "title": "Autorización",
+        "blocks": [
+          "Tratamos tus datos con tu autorización previa, expresa e informada (artículo 9 de la Ley 1581), salvo en los casos del artículo 10, como datos de naturaleza pública, urgencias médicas o requerimientos de autoridad.",
+          "La autorización puede darse por escrito, de forma oral o con conductas inequívocas, como marcar la casilla de aceptación en nuestros formularios. Guardamos prueba de cada autorización, con la fecha y la versión de esta política aceptada."
+        ]
+      },
+      {
+        "id": "derechos",
+        "title": "Tus derechos",
+        "blocks": [
+          "Según el artículo 8 de la Ley 1581 de 2012, como titular puedes:",
+          {
+            "list": [
+              "Conocer, actualizar y rectificar tus datos, también cuando sean parciales, inexactos o induzcan a error.",
+              "Pedir prueba de la autorización que nos diste.",
+              "Saber, si lo pides, qué uso le hemos dado a tus datos.",
+              "Presentar quejas ante la Superintendencia de Industria y Comercio (SIC), después de haber agotado el trámite de consulta o reclamo ante RPTV (artículo 16).",
+              "Revocar la autorización o pedir la supresión de tus datos, salvo que exista un deber legal o contractual de conservarlos.",
+              "Acceder gratis a tus datos personales que sean objeto de tratamiento."
+            ]
+          },
+          "Pueden ejercer estos derechos el titular, sus causahabientes, su representante o apoderado, o quien haya estipulado a favor de otro (artículo 2.2.2.25.4.1 del Decreto 1074 de 2015)."
+        ]
+      },
+      {
+        "id": "consultas-reclamos",
+        "title": "Consultas y reclamos",
+        "blocks": [
+          "Escríbenos a {privacyEmail} o envía una comunicación a {address}. Indica tu nombre, documento de identidad, datos de contacto y lo que pides.",
+          { "h3": "Consultas (artículo 14 de la Ley 1581)" },
+          "Para conocer qué datos tuyos tenemos. Respondemos en máximo 10 días hábiles desde que la recibimos. Si no es posible, te avisamos los motivos y la fecha de respuesta, que no superará 5 días hábiles más.",
+          { "h3": "Reclamos (artículo 15 de la Ley 1581)" },
+          "Para corregir, actualizar o suprimir datos, revocar la autorización o señalar un incumplimiento. El procedimiento es este:",
+          {
+            "ol": [
+              "Si el reclamo está incompleto, te pedimos completarlo dentro de los 5 días siguientes. Si pasan 2 meses sin que lo completes, entendemos que desististe.",
+              "Dentro de los 2 días hábiles siguientes a recibirlo completo, marcamos tus datos con la leyenda “reclamo en trámite”.",
+              "Respondemos en máximo 15 días hábiles desde el día siguiente a recibirlo. Si no es posible, te avisamos los motivos y la fecha de respuesta, que no superará 8 días hábiles más."
+            ]
+          },
+          { "note": "Si no quedas conforme con la respuesta, puedes acudir a la Superintendencia de Industria y Comercio en sic.gov.co." }
+        ]
+      },
+      {
+        "id": "transferencias",
+        "title": "Encargados en la nube y transmisión internacional",
+        "blocks": [
+          "Para operar este sitio y su panel interno usamos proveedores de nube que actúan como encargados del tratamiento y que guardan los datos en servidores fuera de Colombia:",
+          {
+            "list": [
+              "Vercel Inc. (Estados Unidos): alojamiento y entrega del sitio web.",
+              "Neon (Databricks, Estados Unidos): base de datos donde se guardan las solicitudes de los formularios y los datos del panel de empleados."
+            ]
+          },
+          "Esto es una transmisión internacional de datos. Se hace bajo contratos que obligan a estos encargados a tratar los datos solo según nuestras instrucciones y con medidas de seguridad, como permite el artículo 2.2.2.25.5.2 del Decreto 1074 de 2015, y respetando el artículo 26 de la Ley 1581. Al aceptar esta política autorizas esa transmisión.",
+          "No vendemos ni cedemos tus datos a terceros. Solo los compartimos con autoridades que los pidan con base en la ley, o con aliados de una producción cuando sea necesario para ejecutarla y te lo hayamos informado."
+        ]
+      },
+      {
+        "id": "seguridad",
+        "title": "Seguridad y conservación",
+        "blocks": [
+          "Aplicamos medidas técnicas, humanas y administrativas para proteger tus datos: cifrado en tránsito (HTTPS), acceso al panel solo con usuario y rol autorizado, registro de las acciones del panel y copias de seguridad del proveedor de base de datos.",
+          "Conservamos los datos mientras dure la finalidad para la que se recogieron y, después, durante los plazos que exigen las normas laborales, contables, tributarias y comerciales. Cumplido el plazo, los suprimimos o anonimizamos.",
+          "Si ocurre un incidente de seguridad que afecte tus datos, lo reportaremos a la SIC como exige su Circular Única y te informaremos cuando corresponda."
+        ]
+      },
+      {
+        "id": "rnbd",
+        "title": "Registro Nacional de Bases de Datos",
+        "blocks": [
+          "El Registro Nacional de Bases de Datos (RNBD) de la SIC es obligatorio para las sociedades y entidades sin ánimo de lucro con activos totales superiores a 100.000 UVT (artículo 2.2.2.26.3.1 del Decreto 1074 de 2015, modificado por el Decreto 090 de 2018). Cuando RPTV esté obligada, inscribirá sus bases de datos y las actualizará cada año.",
+          { "note": "{legalName} debe confirmar si supera el umbral de activos y, si es así, el estado de su inscripción en el RNBD. Pendiente de confirmación." }
+        ]
+      },
+      {
+        "id": "vigencia",
+        "title": "Vigencia y cambios",
+        "blocks": [
+          "Esta política rige desde la fecha indicada arriba. Las bases de datos estarán vigentes mientras se mantengan las finalidades descritas.",
+          "Si cambiamos algo sustancial, como el responsable o las finalidades, lo publicaremos aquí con una nueva versión y fecha y, cuando la ley lo exija, pediremos de nuevo tu autorización (artículo 2.2.2.25.2.2 del Decreto 1074 de 2015). Consulta también el {doc:aviso-de-privacidad}."
+        ]
+      }
+    ]
+  },
+  "aviso-de-privacidad": {
+    "title": "Aviso de Privacidad",
+    "short": "Aviso de privacidad",
+    "lead": "La versión corta de cómo tratamos tus datos, para leer en un minuto antes de enviarnos un formulario.",
+    "summary": "Lo esencial: quién, para qué, tus derechos y dónde leer la política completa.",
+    "metaDescription": "Aviso de privacidad de Rafael Poveda Televisión: responsable, finalidades, derechos del titular y enlace a la política completa.",
+    "sections": [
+      {
+        "id": "quien",
+        "title": "Quién trata tus datos",
+        "blocks": [
+          "{legalName}, NIT {nit}, con domicilio en {city}, es la responsable del tratamiento de los datos que nos entregas. Correo: {privacyEmail}.",
+          "Este aviso cumple los artículos 2.2.2.25.3.2 y 2.2.2.25.3.3 del Decreto 1074 de 2015 (antes artículos 14 y 15 del Decreto 1377 de 2013)."
+        ]
+      },
+      {
+        "id": "para-que",
+        "title": "Para qué los usamos",
+        "blocks": [
+          {
+            "list": [
+              "Responder tus mensajes, cotizaciones y solicitudes de servicios.",
+              "Gestionar procesos de selección si nos envías tu hoja de vida.",
+              "Ejecutar contratos con clientes, proveedores y empleados.",
+              "Producir y emitir contenidos audiovisuales con las autorizaciones de imagen correspondientes.",
+              "Enviarte información comercial solo si lo autorizas."
+            ]
+          },
+          "Los datos se guardan con proveedores de nube fuera de Colombia (Vercel y Neon) que actúan como encargados del tratamiento."
+        ]
+      },
+      {
+        "id": "derechos",
+        "title": "Tus derechos",
+        "blocks": [
+          "Puedes conocer, actualizar, rectificar y suprimir tus datos, pedir prueba de tu autorización, revocarla y presentar quejas ante la Superintendencia de Industria y Comercio. Las respuestas a preguntas sobre datos sensibles o de menores de edad son facultativas.",
+          "Respondemos consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles."
+        ]
+      },
+      {
+        "id": "politica",
+        "title": "Política completa",
+        "blocks": [
+          "Lee la {doc:privacidad} para conocer el detalle de finalidades, procedimientos y plazos. También está disponible en nuestras instalaciones si la pides."
+        ]
+      }
+    ]
+  },
+  "terminos": {
+    "title": "Términos y Condiciones de Uso",
+    "short": "Términos y condiciones",
+    "lead": "Las reglas para usar este sitio y los contenidos de Rafael Poveda Televisión.",
+    "summary": "Uso del sitio, propiedad intelectual audiovisual, agencia de noticias y ley aplicable.",
+    "metaDescription": "Términos y condiciones de uso del sitio de Rafael Poveda Televisión: propiedad intelectual, agencia de noticias, responsabilidad y ley aplicable.",
+    "sections": [
+      {
+        "id": "aceptacion",
+        "title": "Aceptación",
+        "blocks": [
+          "Este sitio, {siteUrl}, lo opera {legalName}, NIT {nit}, con domicilio en {city}. Al usarlo aceptas estos términos. Si no estás de acuerdo, te pedimos no usarlo.",
+          "Los mensajes de datos y formularios de este sitio tienen validez según la Ley 527 de 1999 sobre comercio electrónico."
+        ]
+      },
+      {
+        "id": "uso",
+        "title": "Uso permitido del sitio",
+        "blocks": [
+          "Puedes navegar, ver los contenidos y contactarnos para fines personales o para contratar nuestros servicios. No está permitido:",
+          {
+            "list": [
+              "Intentar acceder sin autorización al panel interno, a cuentas de otras personas o a la infraestructura del sitio.",
+              "Enviar información falsa, contenido ilícito o código malicioso por los formularios.",
+              "Extraer contenidos de forma automatizada y masiva, salvo los buscadores que respetan el archivo robots.txt.",
+              "Usar el sitio de forma que afecte su funcionamiento o los derechos de terceros."
+            ]
+          },
+          "El panel de empleados es solo para personas con usuario asignado por RPTV."
+        ]
+      },
+      {
+        "id": "propiedad-intelectual",
+        "title": "Propiedad intelectual audiovisual",
+        "blocks": [
+          "Los programas, documentales, reportajes, fotografías, música, textos, logotipos y demás contenidos de este sitio son de {legalName} o de terceros que autorizaron su uso. Están protegidos por la Ley 23 de 1982 sobre derechos de autor, la Decisión Andina 351 de 1993 (Régimen Común sobre Derecho de Autor y Derechos Conexos) y la Ley 1915 de 2018.",
+          "Ver un contenido aquí no te da ninguna licencia para reproducirlo, transmitirlo, adaptarlo, distribuirlo o ponerlo a disposición del público. Para cualquiera de esos usos necesitas autorización previa y escrita de RPTV. Puedes compartir el enlace a una página o insertar los videos con las herramientas oficiales de YouTube, siempre que no alteres la obra ni sus créditos.",
+          "Los derechos morales de los autores, como el de ser citados y el de integridad de la obra, son irrenunciables (artículo 30 de la Ley 23 de 1982 y artículo 11 de la Decisión 351).",
+          "Las marcas “Rafael Poveda Televisión”, “RPTV” y los nombres de sus programas no se pueden usar sin autorización."
+        ]
+      },
+      {
+        "id": "agencia",
+        "title": "Agencia de noticias",
+        "blocks": [
+          "El material de la agencia de noticias de RPTV (imágenes, entrevistas, notas y transmisiones) se licencia a medios y clientes mediante contrato. El contrato define el territorio, el plazo, los medios autorizados y la forma de dar crédito.",
+          "Sin contrato vigente no se puede usar ese material. Cuando se use, el crédito debe decir “Rafael Poveda Televisión” o “RPTV”, salvo que el contrato diga otra cosa.",
+          "Los contenidos periodísticos reflejan la información disponible en el momento de su publicación. Si encuentras un error, escríbenos a {email} para revisarlo y, si corresponde, rectificarlo."
+        ]
+      },
+      {
+        "id": "terceros",
+        "title": "Contenidos y enlaces de terceros",
+        "blocks": [
+          "Algunos videos se muestran con el reproductor de YouTube en modo de privacidad mejorada (youtube-nocookie.com). Al reproducirlos aplican también las condiciones de Google. Los enlaces a otros sitios se ofrecen como referencia y no somos responsables de su contenido."
+        ]
+      },
+      {
+        "id": "responsabilidad",
+        "title": "Responsabilidad",
+        "blocks": [
+          "Hacemos lo posible para que el sitio esté disponible y la información sea correcta, pero puede haber interrupciones por mantenimiento o fallas ajenas. La información sobre servicios y equipos es orientativa: lo que obliga a las partes es la cotización aceptada o el contrato firmado.",
+          "Nada en estos términos limita los derechos que te da el Estatuto del Consumidor (Ley 1480 de 2011) cuando seas consumidor."
+        ]
+      },
+      {
+        "id": "datos",
+        "title": "Datos personales y cookies",
+        "blocks": [
+          "Tratamos tus datos según la {doc:privacidad} y usamos cookies según la {doc:cookies}."
+        ]
+      },
+      {
+        "id": "ley",
+        "title": "Ley aplicable y cambios",
+        "blocks": [
+          "Estos términos se rigen por las leyes de la República de Colombia. Cualquier controversia se intentará resolver primero de forma directa; si no es posible, la conocerán los jueces competentes de Bogotá, sin perjuicio de los derechos del consumidor.",
+          "Podemos actualizar estos términos. La versión vigente es la publicada en esta página, con su fecha."
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Política de Cookies",
+    "short": "Política de cookies",
+    "lead": "Qué guarda este sitio en tu navegador, para qué, y cómo decidir sobre la analítica.",
+    "summary": "Cookies técnicas, preferencias guardadas y analítica solo con tu consentimiento.",
+    "metaDescription": "Política de cookies de Rafael Poveda Televisión: cookies técnicas, almacenamiento local, sesión del panel y analítica con consentimiento.",
+    "prefsButton": "Cambiar mis preferencias de cookies",
+    "sections": [
+      {
+        "id": "que-son",
+        "title": "Qué son las cookies",
+        "blocks": [
+          "Las cookies y el almacenamiento local son pequeños archivos o registros que un sitio guarda en tu navegador para recordar información entre visitas.",
+          "En Colombia no hay una ley específica de cookies. Cuando una cookie permite identificarte, se aplica la Ley 1581 de 2012 y nuestra {doc:privacidad}. Por eso pedimos tu consentimiento para todo lo que no sea estrictamente necesario."
+        ]
+      },
+      {
+        "id": "cuales",
+        "title": "Qué usamos",
+        "blocks": [
+          {
+            "table": {
+              "caption": "Cookies y almacenamiento local del sitio",
+              "head": ["Nombre", "Tipo", "Para qué y cuánto dura"],
+              "rows": [
+                ["NEXT_LOCALE", "Cookie técnica propia", "Recuerda el idioma que elegiste (español o inglés). Dura hasta 1 año."],
+                ["theme", "Almacenamiento local", "Recuerda si prefieres el tema claro u oscuro. Se queda hasta que lo borres."],
+                ["rptv-consentimiento", "Almacenamiento local", "Guarda tu respuesta a este aviso de cookies y su fecha. Se queda hasta que la borres o la cambies."],
+                ["Sesión del panel", "Cookie técnica propia, segura y solo HTTP", "Mantiene la sesión de los empleados que ingresan al panel interno. Solo se crea al iniciar sesión y vence al cerrarla o al expirar."],
+                ["Analítica", "Medición, solo con consentimiento", "Hoy no está activa. Si la activamos, solo se cargará si aceptas la analítica y te informaremos aquí el proveedor y la duración."]
+              ]
+            }
+          },
+          "Las cookies técnicas no requieren consentimiento porque sin ellas el sitio no funciona como esperas. No usamos cookies de publicidad ni de seguimiento entre sitios."
+        ]
+      },
+      {
+        "id": "youtube",
+        "title": "Videos de YouTube",
+        "blocks": [
+          "Los videos se insertan desde youtube-nocookie.com, el modo de privacidad mejorada de YouTube, que no guarda cookies de seguimiento hasta que reproduces el video. Al reproducirlo aplican las políticas de Google."
+        ]
+      },
+      {
+        "id": "decidir",
+        "title": "Cómo decidir",
+        "blocks": [
+          "La primera vez que entras te mostramos un aviso para aceptar o rechazar la analítica. Puedes cambiar tu decisión cuando quieras con este botón:",
+          { "prefs": true },
+          "También puedes borrar las cookies y el almacenamiento local desde la configuración de tu navegador. Si lo haces, el sitio olvidará tu idioma, tu tema y tu respuesta al aviso."
+        ]
+      },
+      {
+        "id": "cambios",
+        "title": "Cambios",
+        "blocks": [
+          "Si agregamos cookies nuevas, actualizaremos esta tabla y, si requieren consentimiento, te volveremos a preguntar."
+        ]
+      }
+    ]
+  },
+  "biometricos": {
+    "title": "Autorización para el Tratamiento de Datos Biométricos",
+    "short": "Datos biométricos",
+    "lead": "Cómo usamos la huella dactilar para el control de ingreso del personal, por qué es voluntario y qué alternativa tienes.",
+    "summary": "Huella para control de asistencia: dato sensible, autorización facultativa y alternativa sin huella.",
+    "metaDescription": "Autorización de tratamiento de datos biométricos de empleados de Rafael Poveda Televisión, conforme a los artículos 5 y 6 de la Ley 1581 de 2012.",
+    "sections": [
+      {
+        "id": "alcance",
+        "title": "A quién aplica",
+        "blocks": [
+          "A los empleados y colaboradores de {legalName} que registran su ingreso y salida en el lector biométrico de la sede.",
+          { "note": "Darnos tu huella es voluntario. Si no quieres, registras tu asistencia de otra forma y eso no tiene ninguna consecuencia en tu contrato ni en tu evaluación." }
+        ]
+      },
+      {
+        "id": "dato-sensible",
+        "title": "Por qué la huella es un dato sensible",
+        "blocks": [
+          "El artículo 5 de la Ley 1581 de 2012 incluye los datos biométricos entre los datos sensibles. El artículo 6 prohíbe tratarlos salvo, entre otros casos, cuando el titular da su autorización explícita.",
+          "Por eso, según el artículo 2.2.2.25.2.3 del Decreto 1074 de 2015, te informamos que no estás obligado a autorizar este tratamiento, cuáles datos son sensibles y para qué los usamos, y te pedimos una autorización explícita, separada de cualquier otra."
+        ]
+      },
+      {
+        "id": "finalidad",
+        "title": "Finalidad",
+        "blocks": [
+          "Usamos tu huella únicamente para identificarte en el lector al registrar la hora de ingreso y salida, y así controlar la jornada laboral, las horas extra y las novedades de nómina. No la usamos para ningún otro fin ni la compartimos con terceros."
+        ]
+      },
+      {
+        "id": "como",
+        "title": "Cómo funciona y dónde queda",
+        "blocks": [
+          {
+            "list": [
+              "El lector convierte tu huella en una plantilla numérica cifrada y la guarda dentro del propio equipo, en la sede de RPTV.",
+              "Ni la imagen de tu huella ni su plantilla se suben al sitio web, al panel ni a la nube.",
+              "Lo que llega al panel de asistencia es solo tu número de empleado y la fecha y hora de cada registro, que se importan desde el lector o se marcan desde el panel.",
+              "Solo el personal autorizado de talento humano administra el lector."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "alternativa",
+        "title": "Alternativa sin huella",
+        "blocks": [
+          "Si no autorizas el uso de tu huella, o si la revocas, puedes registrar tu asistencia con un código personal en el lector o con el botón de marcación del panel de empleados, con tu usuario y contraseña. Tienes los mismos derechos y el mismo trato que quien usa la huella."
+        ]
+      },
+      {
+        "id": "conservacion",
+        "title": "Conservación",
+        "blocks": [
+          "Guardamos tu plantilla mientras tengas relación laboral con RPTV. La borramos del lector dentro de los 30 días siguientes a tu retiro o a la revocatoria de tu autorización.",
+          "Los registros de horas (sin datos biométricos) se conservan durante el tiempo que exigen las normas laborales y de seguridad social."
+        ]
+      },
+      {
+        "id": "derechos",
+        "title": "Tus derechos",
+        "blocks": [
+          "Puedes conocer, actualizar y rectificar tus datos, pedir prueba de esta autorización, revocarla en cualquier momento y pedir que borremos tu plantilla, escribiendo a {privacyEmail} o a talento humano. El procedimiento y los plazos están en la {doc:privacidad}."
+        ]
+      },
+      {
+        "id": "modelo",
+        "title": "Modelo de autorización",
+        "blocks": [
+          "Imprime este modelo, diligéncialo y entrégalo firmado a talento humano. Marca solo una opción.",
+          { "modelo": true }
+        ]
+      }
+    ],
+    "modelo": {
+      "title": "Autorización para el tratamiento de datos biométricos",
+      "intro": "Yo, la persona identificada abajo, declaro que Rafael Poveda Televisión me informó que la huella dactilar es un dato sensible, que no estoy obligado a autorizar su tratamiento, que su única finalidad es el control de ingreso y salida, que la plantilla se guarda solo en el lector de la sede, que tengo una alternativa sin huella y que puedo revocar esta autorización en cualquier momento.",
+      "fields": ["Nombre completo", "Documento de identidad", "Cargo", "Fecha", "Correo o teléfono"],
+      "options": [
+        "SÍ autorizo el tratamiento de mi huella dactilar para el control de ingreso y salida.",
+        "NO autorizo. Registraré mi asistencia con código personal o desde el panel de empleados."
+      ],
+      "closing": "Leí la Política de Tratamiento de Datos Personales de la empresa y entiendo mis derechos según la Ley 1581 de 2012.",
+      "signature": "Firma del titular"
+    }
+  },
+  "accesibilidad": {
+    "title": "Declaración de Accesibilidad",
+    "short": "Accesibilidad",
+    "lead": "Queremos que cualquier persona pueda usar este sitio, sin importar su forma de navegar.",
+    "summary": "Objetivo WCAG 2.2 AA, qué hicimos, limitaciones conocidas y cómo reportar barreras.",
+    "metaDescription": "Declaración de accesibilidad de Rafael Poveda Televisión: objetivo WCAG 2.2 nivel AA y canal para reportar barreras.",
+    "sections": [
+      {
+        "id": "compromiso",
+        "title": "Nuestro compromiso",
+        "blocks": [
+          "Diseñamos este sitio con el objetivo de cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 nivel AA del W3C.",
+          "La Resolución 1519 de 2020 del Ministerio de Tecnologías de la Información y las Comunicaciones exige WCAG 2.1 AA a las entidades públicas y demás sujetos obligados por la Ley 1712 de 2014. RPTV es una empresa privada, pero adopta voluntariamente ese estándar, en su versión más reciente, como guía, junto con el espíritu de la Ley 1618 de 2013 sobre los derechos de las personas con discapacidad."
+        ]
+      },
+      {
+        "id": "medidas",
+        "title": "Qué hicimos",
+        "blocks": [
+          {
+            "list": [
+              "Estructura semántica con encabezados ordenados y un enlace para saltar al contenido.",
+              "Navegación completa con teclado y foco siempre visible.",
+              "Contraste de color de nivel AA en los temas claro y oscuro.",
+              "Texto alternativo en las imágenes con información.",
+              "Las animaciones respetan la preferencia “reducir movimiento” del sistema.",
+              "Formularios con etiquetas visibles y errores anunciados a los lectores de pantalla.",
+              "Sitio disponible en español e inglés, y documentos legales imprimibles.",
+              "El texto se puede ampliar hasta 200 % sin perder contenido."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "limitaciones",
+        "title": "Limitaciones conocidas",
+        "blocks": [
+          "Algunos videos de archivo no tienen todavía subtítulos completos ni audiodescripción. Estamos revisando el catálogo para agregarlos, empezando por las producciones más vistas.",
+          "Los reproductores de YouTube dependen de Google y pueden tener barreras que no controlamos."
+        ]
+      },
+      {
+        "id": "reportar",
+        "title": "Reporta una barrera",
+        "blocks": [
+          "Si algo te impide usar el sitio, escríbenos a {email} con el asunto “Accesibilidad”. Cuéntanos la página, qué intentabas hacer y qué tecnología usas, si quieres. Respondemos en máximo 10 días hábiles y, mientras lo corregimos, te damos la información por otro medio."
+        ]
+      },
+      {
+        "id": "revision",
+        "title": "Revisión",
+        "blocks": [
+          "Esta declaración se preparó con revisiones manuales y herramientas automáticas. La revisamos al menos una vez al año o cuando haya cambios grandes en el sitio."
+        ]
+      }
+    ]
+  }
+}
