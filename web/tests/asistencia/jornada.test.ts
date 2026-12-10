@@ -68,9 +68,9 @@ describe("cálculo de jornadas", () => {
       marcaciones: [m("2025-12-10", 13), m("2025-12-10", 14), m("2025-12-10", 15), m("2025-12-10", 22)],
     });
     expect(d.minutosTrabajados).toBe(480);
-    expect(d.ordinariosNocturnos).toBe(0);
+    // 13 a 14 y 15 a 21 diurnas; 21 a 22 nocturna (con la regla de 2026 serían 3 h nocturnas).
     expect(d.ordinariosDiurnos).toBe(420);
-    expect(d.ordinariosNocturnos + d.extrasNocturnas).toBe(60);
+    expect(d.ordinariosNocturnos).toBe(60);
   });
 
   it("turno nocturno que cruza la medianoche hacia un festivo", () => {

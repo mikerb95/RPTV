@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PanelShell, COOKIE_MENU } from "@/components/panel/shell/PanelShell";
+import { requireUser } from "@/lib/auth/guard";
+import { menuPara } from "@/lib/auth/roles";
+import { salir } from "@/lib/auth/acciones";
+
+export async function generateMetadata({ params }: LayoutProps<"/[locale]/panel">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "panel.meta.panel" });
+  return {
+    title: { default: t("title"), template: "%s · RPTV Central" },
+    description: t("description"),
+    robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+  };
+}
+
+/** Marco del panel interno. Toda página bajo /panel exige sesión; cada página además pide sus roles. */
+export default async function PanelLayout({ children, params }: LayoutProps<"/[locale]/panel">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const user = await requireUser();
+  const colapsado = (await cookies()).get(COOKIE_MENU)?.value === "colapsado";
+
+  return (
+    <PanelShell usuario={{ name: user.name, email: user.email, rol: user.rol }} entradas={menuPara(user.rol)} colapsadoInicial={colapsado} accionSalir={salir}>
+      {children}
+    </PanelShell>
+  );
+}
