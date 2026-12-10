@@ -47,12 +47,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "common" });
+  // Solo textos públicos: los del panel los añade su propio layout, detrás de la sesión.
+  const messages = mensajesPublicos(await getMessages());
 
   return (
     <html lang={locale} suppressHydrationWarning className={`${newsreader.variable} ${instrument.variable}`}>
       <body>
         <a href="#contenido" className="skip-link">{t("a11y.skip")}</a>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           <Providers>{children}</Providers>
         </NextIntlClientProvider>
       </body>
