@@ -11,8 +11,7 @@ import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
 import type { EntradaMenu } from "@/lib/auth/roles";
 import type { Rol } from "@/lib/auth/guard";
 import { MenuPanel } from "./MenuPanel";
-
-export const COOKIE_MENU = "rptv_panel_menu";
+import { COOKIE_MENU } from "./constantes";
 
 type Usuario = { name: string; email: string; rol: Rol };
 

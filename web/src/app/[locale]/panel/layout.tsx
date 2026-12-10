@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PanelShell, COOKIE_MENU } from "@/components/panel/shell/PanelShell";
+import { PanelShell } from "@/components/panel/shell/PanelShell";
+import { COOKIE_MENU } from "@/components/panel/shell/constantes";
 import { requireUser } from "@/lib/auth/guard";
 import { menuPara } from "@/lib/auth/roles";
 import { salir } from "@/lib/auth/acciones";
