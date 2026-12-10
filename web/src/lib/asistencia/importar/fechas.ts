@@ -70,8 +70,10 @@ export function leerFechaHora(valor: unknown, orden: OrdenFecha = "dmy"): Date |
   const t = String(valor).trim();
   const f = leerFechaTexto(t, orden);
   if (!f) return null;
-  const h = leerHoraTexto(t.replace(/^\S+/, "")) ?? { h: 0, mi: 0, s: 0 };
-  if (!RE_HORA.test(t)) return null;
+  // La hora va después de la fecha (separada por espacio o por "T").
+  const resto = t.replace(/^\D*\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}[T\s]*/, "");
+  const h = leerHoraTexto(resto);
+  if (!h) return null;
   return instanteBogota(f.y, f.m, f.d, h.h, h.mi, h.s);
 }
 
