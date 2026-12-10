@@ -41,7 +41,7 @@ export function RelojMarcar({ servidorMs, siguiente, ultimas, marcar }: { servid
           const { tipo: hecho, instante } = r.datos;
           setMensaje({ ok: true, texto: t("marcar.exito", { tipo: t(`marcar.${hecho}`), hora: horaInstante(instante, locale) }) });
           setTipo(hecho === "entrada" ? "salida" : "entrada");
-          setLista((l) => [{ id: instante, instante, tipo: hecho, origen: "web", dispositivo: "web", motivo: null, anulada: false }, ...l].slice(0, 6));
+          setLista((l): MarcacionVista[] => [{ id: instante, instante, tipo: hecho, origen: "web" as const, dispositivo: "web", motivo: null, anulada: false }, ...l].slice(0, 6));
         } else if (!r.ok) setMensaje({ ok: false, texto: t(`errores.${r.error}` as "errores.inesperado") });
       } catch {
         setMensaje({ ok: false, texto: t("errores.inesperado") });

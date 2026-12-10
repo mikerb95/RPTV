@@ -1,13 +1,15 @@
 import type { Rol } from "@/lib/auth/guard";
+import { ROLES_ASISTENCIA } from "@/lib/auth/roles";
 
 /**
  * Quién ve y hace qué en el módulo de asistencia.
  * - admin y talento_humano: todo.
- * - produccion: lectura de su equipo (empleados de su misma área, según su ficha de empleado).
- * - empleado: solo lo suyo, marcar y pedir novedades.
+ * - produccion y empleado: marcar y novedades, solo lo suyo (decisión de coordinación, alineada con el menú
+ *   de src/lib/auth/roles.ts). El alcance "area" queda listo por si producción llega a ver a su equipo.
  */
-export const ROLES_GESTION: Rol[] = ["admin", "talento_humano"];
-export const ROLES_LECTURA: Rol[] = ["admin", "talento_humano", "produccion"];
+export const ROLES_GESTION: Rol[] = [...ROLES_ASISTENCIA];
+/** Tablero, empleados, reportes y Excel. Hoy igual a gestión; producción se puede sumar aquí. */
+export const ROLES_LECTURA: Rol[] = [...ROLES_ASISTENCIA];
 export const ROLES_TODOS: Rol[] = ["admin", "talento_humano", "produccion", "empleado"];
 
 export type Alcance =
@@ -17,7 +19,7 @@ export type Alcance =
 
 export function alcanceDe(user: { rol: Rol; empleadoId: string | null }, areaPropia: string | null): Alcance {
   if (ROLES_GESTION.includes(user.rol)) return { tipo: "todos" };
-  if (user.rol === "produccion") return { tipo: "area", area: areaPropia, empleadoId: user.empleadoId };
+  if (user.rol === "produccion" && ROLES_LECTURA.includes("produccion")) return { tipo: "area", area: areaPropia, empleadoId: user.empleadoId };
   return { tipo: "propio", empleadoId: user.empleadoId };
 }
 

@@ -6,6 +6,8 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   // Permite que varios agentes corran `next dev` a la vez sin pisarse: NEXT_DIST_DIR=.next-a1
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
+  // forbidden() responde 403 cuando el rol no alcanza (panel).
+  experimental: { authInterrupts: true },
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"] } },
   },

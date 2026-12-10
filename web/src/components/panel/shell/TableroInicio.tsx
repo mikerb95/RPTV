@@ -8,6 +8,7 @@ import { TONO_ESTADO } from "@/components/panel/solicitudes/tonos";
 import type { Solicitud } from "@/db/schema/sitio";
 import type { EntradaMenu } from "@/lib/auth/roles";
 import { ICONOS } from "./iconos";
+import { etiquetaAsunto } from "@/components/panel/solicitudes/etiquetas";
 
 export type DatosInicio = {
   nombre: string;
@@ -25,6 +26,7 @@ export type DatosInicio = {
 export async function TableroInicio({ datos: d }: { datos: DatosInicio }) {
   const t = await getTranslations("panel");
   const f = await getFormatter();
+  const ts = await getTranslations("site.forms");
   const ahora = new Date();
   const hora = Number(f.dateTime(ahora, { hour: "numeric", hourCycle: "h23" }));
   const saludo = hora < 12 ? "manana" : hora < 19 ? "tarde" : "noche";
@@ -106,7 +108,7 @@ export async function TableroInicio({ datos: d }: { datos: DatosInicio }) {
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[15px] font-semibold">{s.nombre}</p>
                         <p className="truncate text-[13px] text-ink-muted">
-                          {t(`solicitudes.tipos.${s.tipo}`)} · {s.asunto || s.mensaje}
+                          {t(`solicitudes.tipos.${s.tipo}`)} · {etiquetaAsunto(ts, s.tipo, s.asunto) || s.mensaje}
                         </p>
                       </div>
                       <div className="flex shrink-0 flex-col items-end gap-1">

@@ -14,7 +14,6 @@ import { absoluteUrl, pageMetadata } from "@/components/pages/seo";
 import { getProduccion, producciones } from "@/content/producciones";
 import { pick } from "@/content/types";
 
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return producciones.map((p) => ({ slug: p.slug }));

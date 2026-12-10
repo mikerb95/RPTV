@@ -10,6 +10,7 @@ import { Campo, controlClass } from "@/components/panel/ui/Campo";
 import type { Solicitud } from "@/db/schema/sitio";
 import { actualizarSolicitud, type EstadoEdicion } from "@/app/[locale]/panel/solicitudes/acciones";
 import { TONO_ESTADO } from "./tonos";
+import { etiquetaAsunto, etiquetaPresupuesto } from "./etiquetas";
 
 const ESTADOS = ["nueva", "en_gestion", "respondida", "descartada"] as const;
 
@@ -35,6 +36,7 @@ export function DetalleSolicitud({
 }) {
   const t = useTranslations("panel.solicitudes");
   const f = useFormatter();
+  const ts = useTranslations("site.forms");
   const router = useRouter();
   const [estado, enviar, pendiente] = useActionState<EstadoEdicion, FormData>(actualizarSolicitud, {});
 
@@ -62,7 +64,7 @@ export function DetalleSolicitud({
           <h3 id="det-mensaje" className="mb-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
             {t("detalle.mensaje")}
           </h3>
-          {s.asunto && <p className="mb-1 font-semibold">{s.asunto}</p>}
+          {s.asunto && <p className="mb-1 font-semibold">{etiquetaAsunto(ts, s.tipo, s.asunto)}</p>}
           <p className="whitespace-pre-line rounded-sm bg-surface-raised p-3 text-[15px] leading-relaxed">{s.mensaje}</p>
         </section>
 
@@ -74,7 +76,7 @@ export function DetalleSolicitud({
             <Dato etiqueta={t("detalle.correo")}>{s.email}</Dato>
             {s.telefono && <Dato etiqueta={t("detalle.telefono")}>{s.telefono}</Dato>}
             {s.empresa && <Dato etiqueta={t("detalle.empresa")}>{s.empresa}</Dato>}
-            {s.presupuesto && <Dato etiqueta={t("detalle.presupuesto")}>{s.presupuesto}</Dato>}
+            {s.presupuesto && <Dato etiqueta={t("detalle.presupuesto")}>{etiquetaPresupuesto(ts, s.presupuesto)}</Dato>}
             {s.fechaTentativa && <Dato etiqueta={t("detalle.fecha")}>{s.fechaTentativa}</Dato>}
             {s.enlace && (
               <Dato etiqueta={t("detalle.enlace")}>

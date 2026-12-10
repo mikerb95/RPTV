@@ -29,7 +29,8 @@ export async function richLabels(): Promise<RichLabels> {
     pending: t("common.pending"),
     toConfirm: t("common.toConfirm"),
     fields: t.raw("common.fields") as Record<string, string>,
-    docs: Object.fromEntries(LEGAL_DOCS.map((k) => [k, t(`${k}.short` as never)])),
+    // Enlaces dentro del texto: título completo, para que la frase concuerde ("en la Política de...").
+    docs: Object.fromEntries(LEGAL_DOCS.map((k) => [k, t(`${k}.title` as never)])),
   };
 }
 
@@ -53,34 +54,59 @@ function Block({ b, labels, extra }: { b: LegalBlock; labels: RichLabels; extra:
         <Rich text={b.note} labels={labels} />
       </p>
     );
-  if ("table" in b)
+  if ("table" in b) {
+    const { head, rows, caption } = b.table;
+    // Nombres técnicos (NEXT_LOCALE, theme) en monoespaciada; etiquetas con espacios en la fuente normal.
+    const rowHead = (c: string) => (/^[a-z0-9_-]+$|^[A-Z0-9_]+$/.test(c) ? "font-mono text-[13px] font-medium" : "font-semibold");
     return (
-      <div className="overflow-x-auto rounded-sm border border-line">
-        <table className="w-full min-w-[560px] border-collapse text-left text-[15px] leading-snug">
-          {b.table.caption && <caption className="sr-only">{b.table.caption}</caption>}
-          <thead className="bg-surface-raised">
-            <tr>
-              {b.table.head.map((h) => (
-                <th key={h} scope="col" className="border-b border-line px-4 py-3 font-semibold">{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {b.table.rows.map((row, i) => (
-              <tr key={i} className="border-b border-line last:border-0">
-                {row.map((c, j) =>
-                  j === 0 ? (
-                    <th key={j} scope="row" className="px-4 py-3 align-top font-mono text-[13px] font-medium">{c}</th>
-                  ) : (
-                    <td key={j} className="px-4 py-3 align-top text-ink-muted"><Rich text={c} labels={labels} /></td>
-                  ),
-                )}
+      <>
+        {/* Móvil: cada fila es una tarjeta, sin desplazamiento horizontal. */}
+        <ul aria-label={caption} className="space-y-3 md:hidden print:hidden">
+          {rows.map((row, i) => (
+            <li key={i} className="rounded-sm border border-line bg-surface-raised p-4 text-[15px] leading-snug">
+              <p className={`flex items-center gap-2 text-ink ${rowHead(row[0])}`}>
+                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-ambar" />
+                {row[0]}
+              </p>
+              <dl className="mt-3 space-y-2.5">
+                {row.slice(1).map((c, j) => (
+                  <div key={j}>
+                    <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">{head[j + 1]}</dt>
+                    <dd className="mt-0.5 text-ink"><Rich text={c} labels={labels} /></dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto rounded-sm border border-line md:block print:block">
+          <table className="w-full border-collapse text-left text-[15px] leading-snug">
+            {caption && <caption className="sr-only">{caption}</caption>}
+            <thead className="bg-surface-raised">
+              <tr>
+                {head.map((h) => (
+                  <th key={h} scope="col" className="border-b border-line px-4 py-3 font-semibold">{h}</th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {rows.map((row, i) => (
+                <tr key={i} className="border-b border-line last:border-0">
+                  {row.map((c, j) =>
+                    j === 0 ? (
+                      <th key={j} scope="row" className={`px-4 py-3 align-top ${rowHead(c)}`}>{c}</th>
+                    ) : (
+                      <td key={j} className="px-4 py-3 align-top text-ink-muted"><Rich text={c} labels={labels} /></td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
     );
+  }
   if ("modelo" in b && extra.modelo) return <Modelo m={extra.modelo} />;
   if ("prefs" in b && extra.prefs) return <div><CookiePreferencesButton label={extra.prefs} /></div>;
   return null;
@@ -148,7 +174,7 @@ export async function LegalDocument({ doc }: { doc: LegalDocKey }) {
               </li>
               {LEGAL_DOCS.filter((k) => k !== doc).map((k) => (
                 <li key={k}>
-                  <Link href={`/legal/${k}`} className="text-enlace underline decoration-1 underline-offset-4 hover:decoration-2">{labels.docs[k]}</Link>
+                  <Link href={`/legal/${k}`} className="text-enlace underline decoration-1 underline-offset-4 hover:decoration-2">{t(`${k}.short`)}</Link>
                 </li>
               ))}
             </ul>

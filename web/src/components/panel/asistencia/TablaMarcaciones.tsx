@@ -66,7 +66,7 @@ export function TablaMarcaciones({ empleadoId, marcaciones, gestion, hoy }: { em
             <tbody>
               {marcaciones.map((m) => (
                 <tr key={m.id} className={clsx(m.anulada && "text-ink-muted line-through decoration-ink-muted/60")}>
-                  <td className={clsx(td, "tabular-nums")}>{fechaHoraInstante(m.instante, locale)}</td>
+                  <td className={clsx(td, "whitespace-nowrap tabular-nums")}>{fechaHoraInstante(m.instante, locale)}</td>
                   <td className={td}>
                     {m.anulada ? (
                       <Insignia tono="inactivo">{t("empleado.anulada")}</Insignia>

@@ -15,10 +15,9 @@ export const TONO_JORNADA: Record<JornadaCalculada["estado"], Tono> = {
 };
 
 /** Calendario mensual (lunes a domingo) con estado y horas de cada día. */
-export async function CalendarioMes({ dias, titulo }: { dias: JornadaCalculada[]; titulo: string }) {
+export async function CalendarioMes({ dias, titulo, hoy }: { dias: JornadaCalculada[]; titulo: string; hoy: string }) {
   const t = await getTranslations("panel.asistencia");
   const locale = await getLocale();
-  const hoy = new Date(Date.now() - 5 * 3600_000).toISOString().slice(0, 10);
   const relleno = dias.length ? (diaSemana(dias[0].fecha) + 6) % 7 : 0;
   const celdas: (JornadaCalculada | null)[] = [...Array(relleno).fill(null), ...dias];
   while (celdas.length % 7) celdas.push(null);
@@ -46,7 +45,7 @@ export async function CalendarioMes({ dias, titulo }: { dias: JornadaCalculada[]
                   <td key={j} className="p-0.5 align-top">
                     <div
                       className={clsx(
-                        "flex h-full min-h-20 flex-col rounded-sm border p-1.5 text-[12px] md:min-h-24 md:p-2",
+                        "flex h-full min-h-16 flex-col overflow-hidden rounded-sm border p-1 text-[12px] sm:min-h-20 sm:p-1.5 md:min-h-24 md:p-2",
                         d.fecha === hoy ? "border-accion" : "border-line",
                         d.estado === "descanso" || d.estado === "festivo" ? "bg-surface-sunken" : "bg-surface-raised",
                         d.fecha > hoy && "opacity-50",
@@ -61,9 +60,9 @@ export async function CalendarioMes({ dias, titulo }: { dias: JornadaCalculada[]
                         <span aria-hidden className="mt-auto hidden truncate text-ink-muted sm:block">{d.novedad ? t(`novedades.tipos.${d.novedad}` as "novedades.tipos.otro") : t(`estados.${d.estado}`)}</span>
                       )}
                       {d.minutosTrabajados > 0 && (
-                        <span className="tabular-nums font-medium text-ink">
-                          {hm(d.minutosTrabajados)}
-                          {extras(d) > 0 && <span className="ml-1 text-estado-alerta">+{hm(extras(d))}</span>}
+                        <span className="flex flex-wrap gap-x-1 text-[11px] font-medium tabular-nums text-ink sm:text-[12px]">
+                          <span>{hm(d.minutosTrabajados)}</span>
+                          {extras(d) > 0 && <span className="hidden text-estado-alerta md:inline">+{hm(extras(d))}</span>}
                         </span>
                       )}
                     </div>

@@ -35,6 +35,8 @@ export async function seguro<T>(fn: () => Promise<T>): Promise<Resultado<T>> {
 }
 
 export const hoyBogota = (): FechaISO => fechaLocal(new Date());
+/** Hora del servidor en milisegundos (fuera del render para la regla de pureza). */
+export const ahoraMs = (): number => Date.now();
 
 /** Instante de inicio de una fecha local de Bogotá. */
 export function inicioFecha(f: FechaISO): Date {

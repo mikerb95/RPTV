@@ -1,20 +1,56 @@
 {
   "meta": {
-    "tablero": { "title": "Asistencia del día", "description": "Quién llegó, quién falta y las alertas de hoy." },
-    "importar": { "title": "Importar marcaciones", "description": "Suba el archivo que exporta el reloj de huella." },
-    "marcar": { "title": "Marcar entrada o salida", "description": "Registre su entrada o salida con la hora del servidor." },
-    "empleados": { "title": "Empleados", "description": "Fichas, horarios y código en el reloj." },
-    "empleado": { "title": "Ficha de empleado", "description": "Calendario mensual, horas y marcaciones." },
-    "novedades": { "title": "Novedades", "description": "Incapacidades, vacaciones, permisos y licencias." },
-    "reportes": { "title": "Reportes de horas", "description": "Horas ordinarias, extras, nocturnas y dominicales por periodo." }
+    "tablero": {
+      "title": "Asistencia del día",
+      "description": "Quién llegó, quién falta y las alertas de hoy."
+    },
+    "importar": {
+      "title": "Importar marcaciones",
+      "description": "Suba el archivo que exporta el reloj de huella."
+    },
+    "marcar": {
+      "title": "Marcar entrada o salida",
+      "description": "Registre su entrada o salida con la hora del servidor."
+    },
+    "empleados": {
+      "title": "Empleados",
+      "description": "Fichas, horarios y código en el reloj."
+    },
+    "empleado": {
+      "title": "Ficha de empleado",
+      "description": "Calendario mensual, horas y marcaciones."
+    },
+    "novedades": {
+      "title": "Novedades",
+      "description": "Incapacidades, vacaciones, permisos y licencias."
+    },
+    "reportes": {
+      "title": "Reportes de horas",
+      "description": "Horas ordinarias, extras, nocturnas y dominicales por periodo."
+    }
   },
-  "menu": { "inicio": "Inicio", "asistencia": "Asistencia", "empleados": "Empleados", "novedades": "Novedades", "reportes": "Reportes", "importar": "Importar", "marcar": "Marcar" },
+  "menu": {
+    "inicio": "Inicio",
+    "asistencia": "Asistencia",
+    "empleados": "Empleados",
+    "novedades": "Novedades",
+    "reportes": "Reportes",
+    "importar": "Importar",
+    "marcar": "Marcar"
+  },
   "comun": {
     "apoyo": "Información de apoyo calculada con los parámetros legales configurados. No es una liquidación de nómina: valídela con el área de nómina antes de pagar.",
     "privacidad": "Las marcaciones derivan de datos biométricos (datos sensibles, Ley 1581 de 2012). Aquí no se guarda la huella, solo persona, fecha y hora.",
     "verAutorizacion": "Ver autorización de datos biométricos",
-    "sinBase": { "titulo": "Aún no hay datos para mostrar", "sinBase": "La base de datos no está configurada en este entorno.", "error": "La base de datos todavía no tiene las tablas de asistencia o no responde. Cuando estén listas, esta pantalla se llena sola." },
-    "sinFicha": { "titulo": "Su cuenta no está asociada a una ficha de empleado", "texto": "Pida a talento humano que asocie su usuario a su ficha para ver su asistencia y marcar." },
+    "sinBase": {
+      "titulo": "Aún no hay datos para mostrar",
+      "sinBase": "La base de datos no está configurada en este entorno.",
+      "error": "La base de datos todavía no tiene las tablas de asistencia o no responde. Cuando estén listas, esta pantalla se llena sola."
+    },
+    "sinFicha": {
+      "titulo": "Su cuenta no está asociada a una ficha de empleado",
+      "texto": "Pida a talento humano que asocie su usuario a su ficha para ver su asistencia y marcar."
+    },
     "guardar": "Guardar",
     "cancelar": "Cancelar",
     "guardando": "Guardando…",
@@ -88,9 +124,28 @@
     "titulo": "Asistencia de hoy",
     "entradilla": "Estado de cada persona según su horario y las marcaciones del día.",
     "fechaHoy": "{fecha}, corte a las {hora}",
-    "kpi": { "presentes": "Presentes", "sinLlegar": "No han llegado", "novedad": "Con novedad", "alertas": "Alertas", "deTotal": "de {n} con turno hoy" },
-    "tabla": { "titulo": "Personas", "turno": "Turno", "entrada": "Entrada", "salida": "Salida", "trabajado": "Trabajado", "alertas": "Alertas", "sinTurno": "Sin horario" },
-    "filtros": { "etiqueta": "Mostrar", "todos": "Todos", "alerta": "Con alerta", "faltan": "Faltan" },
+    "kpi": {
+      "presentes": "Presentes",
+      "sinLlegar": "No han llegado",
+      "novedad": "Con novedad",
+      "alertas": "Alertas",
+      "deTotal": "de {n} con turno hoy"
+    },
+    "tabla": {
+      "titulo": "Personas",
+      "turno": "Turno",
+      "entrada": "Entrada",
+      "salida": "Salida",
+      "trabajado": "Trabajado",
+      "alertas": "Alertas",
+      "sinTurno": "Sin horario"
+    },
+    "filtros": {
+      "etiqueta": "Mostrar",
+      "todos": "Todos",
+      "alerta": "Con alerta",
+      "faltan": "Faltan"
+    },
     "vacio": "No hay empleados activos. Cree fichas en Empleados o importe un archivo del reloj.",
     "importar": "Importar archivo",
     "marcar": "Marcar"
@@ -98,7 +153,13 @@
   "importar": {
     "titulo": "Importar marcaciones",
     "entradilla": "Suba el archivo que exporta el reloj de huella (.xls, .xlsx o .csv). El sistema reconoce las columnas, une a cada persona con su ficha y descarta repetidos.",
-    "pasos": { "archivo": "Archivo", "columnas": "Columnas", "personas": "Personas", "revisar": "Revisar", "etiqueta": "Paso {n} de {total}: {nombre}" },
+    "pasos": {
+      "archivo": "Archivo",
+      "columnas": "Columnas",
+      "personas": "Personas",
+      "revisar": "Revisar",
+      "etiqueta": "Paso {n} de {total}: {nombre}"
+    },
     "archivo": {
       "soltar": "Arrastre aquí el archivo o selecciónelo",
       "elegir": "Elegir archivo",
@@ -120,7 +181,10 @@
       "sinColumna": "(no está en el archivo)",
       "faltan": "Faltan datos obligatorios: {campos}.",
       "vistaPrevia": "Vista previa (primeras filas)",
-      "formatos": { "marcaciones": "una fila por marcación", "primera_ultima": "primera y última marcación por día" },
+      "formatos": {
+        "marcaciones": "una fila por marcación",
+        "primera_ultima": "primera y última marcación por día"
+      },
       "campos": {
         "codigo": "Código en el reloj",
         "nombre": "Nombre",
@@ -185,7 +249,15 @@
     },
     "anterior": "Anterior",
     "siguiente": "Siguiente",
-    "recientes": { "titulo": "Importaciones recientes", "cuando": "Cuándo", "archivo": "Archivo", "validas": "Importadas", "duplicadas": "Repetidas", "errores": "Errores", "vacio": "Todavía no hay importaciones." }
+    "recientes": {
+      "titulo": "Importaciones recientes",
+      "cuando": "Cuándo",
+      "archivo": "Archivo",
+      "validas": "Importadas",
+      "duplicadas": "Repetidas",
+      "errores": "Errores",
+      "vacio": "Todavía no hay importaciones."
+    }
   },
   "marcar": {
     "titulo": "Marcar",
@@ -199,7 +271,11 @@
     "salida": "Salida",
     "ultimas": "Sus últimas marcaciones",
     "sinMarcas": "Aún no tiene marcaciones.",
-    "origen": { "reloj": "Reloj", "web": "Web", "manual": "Ajuste manual" },
+    "origen": {
+      "reloj": "Reloj",
+      "web": "Web",
+      "manual": "Ajuste manual"
+    },
     "ayuda": "Si se equivocó, avise a talento humano: las correcciones quedan registradas con motivo y autor."
   },
   "empleados": {
@@ -209,8 +285,23 @@
     "buscar": "Buscar por nombre, documento o código",
     "inactivos": "Mostrar inactivos",
     "vacio": "No hay empleados que coincidan.",
-    "tabla": { "nombre": "Nombre", "documento": "Documento", "codigo": "Código reloj", "horario": "Horario", "contrato": "Contrato", "activo": "Activo", "autorizacion": "Autorización biométrica" },
-    "contratos": { "indefinido": "Término indefinido", "fijo": "Término fijo", "obra_labor": "Obra o labor", "aprendizaje": "Aprendizaje", "prestacion_servicios": "Prestación de servicios", "otro": "Otro" },
+    "tabla": {
+      "nombre": "Nombre",
+      "documento": "Documento",
+      "codigo": "Código reloj",
+      "horario": "Horario",
+      "contrato": "Contrato",
+      "activo": "Activo",
+      "autorizacion": "Autorización biométrica"
+    },
+    "contratos": {
+      "indefinido": "Término indefinido",
+      "fijo": "Término fijo",
+      "obra_labor": "Obra o labor",
+      "aprendizaje": "Aprendizaje",
+      "prestacion_servicios": "Prestación de servicios",
+      "otro": "Otro"
+    },
     "form": {
       "tituloNuevo": "Nuevo empleado",
       "tituloEditar": "Editar ficha",
@@ -244,7 +335,15 @@
       "cruzaAyuda": "Si la salida es anterior a la entrada, el turno termina al día siguiente.",
       "vacio": "Aún no hay horarios."
     },
-    "dias": { "0": "Dom", "1": "Lun", "2": "Mar", "3": "Mié", "4": "Jue", "5": "Vie", "6": "Sáb" }
+    "dias": {
+      "0": "Dom",
+      "1": "Lun",
+      "2": "Mar",
+      "3": "Mié",
+      "4": "Jue",
+      "5": "Vie",
+      "6": "Sáb"
+    }
   },
   "empleado": {
     "volver": "Empleados",
@@ -276,8 +375,20 @@
     "entradilla": "Incapacidades, vacaciones, permisos, licencias y calamidades. Las aprobadas justifican la ausencia en el cálculo.",
     "nueva": "Registrar novedad",
     "solicitar": "Solicitar novedad",
-    "tipos": { "incapacidad": "Incapacidad", "vacaciones": "Vacaciones", "permiso": "Permiso", "licencia": "Licencia", "calamidad": "Calamidad doméstica", "compensatorio": "Compensatorio", "otro": "Otro" },
-    "estados": { "pendiente": "Pendiente", "aprobada": "Aprobada", "rechazada": "Rechazada" },
+    "tipos": {
+      "incapacidad": "Incapacidad",
+      "vacaciones": "Vacaciones",
+      "permiso": "Permiso",
+      "licencia": "Licencia",
+      "calamidad": "Calamidad doméstica",
+      "compensatorio": "Compensatorio",
+      "otro": "Otro"
+    },
+    "estados": {
+      "pendiente": "Pendiente",
+      "aprobada": "Aprobada",
+      "rechazada": "Rechazada"
+    },
     "tipo": "Tipo",
     "soporte": "Soporte",
     "soporteAyuda": "Número de incapacidad, radicado o descripción. No se suben archivos.",
@@ -332,7 +443,12 @@
       "excluido": "Excluir festivo",
       "ajustes": "Ajustes manuales"
     },
-    "recalcular": { "titulo": "Recalcular jornadas", "texto": "Vuelve a calcular y guardar las jornadas del periodo con los parámetros actuales.", "boton": "Recalcular", "hecho": "{n} jornadas recalculadas." }
+    "recalcular": {
+      "titulo": "Recalcular jornadas",
+      "texto": "Vuelve a calcular y guardar las jornadas del periodo con los parámetros actuales.",
+      "boton": "Recalcular",
+      "hecho": "{n} jornadas recalculadas."
+    }
   },
   "errores": {
     "sinBase": "La base de datos no está disponible.",
@@ -347,5 +463,18 @@
     "archivoRepetido": "Este archivo ya se importó.",
     "documentoRepetido": "Ya existe un empleado con ese documento o código.",
     "rangoInvalido": "La fecha final debe ser igual o posterior a la inicial."
+  },
+  "excel": {
+    "hojaResumen": "Resumen",
+    "hojaDetalle": "Detalle diario",
+    "hojaParametros": "Parámetros",
+    "documento": "Documento",
+    "entrada": "Entrada",
+    "salida": "Salida",
+    "alertas": "Alertas",
+    "parametro": "Parámetro",
+    "valor": "Valor",
+    "fuente": "Fuente",
+    "archivo": "reporte-asistencia"
   }
 }

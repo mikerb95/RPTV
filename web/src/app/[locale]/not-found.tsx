@@ -32,7 +32,7 @@ export default async function NotFound() {
             className="pointer-events-none absolute -top-40 right-[-10%] size-[640px] rounded-full opacity-40 blur-3xl"
             style={{ background: "radial-gradient(circle, rgba(251,176,64,.55), rgba(251,176,64,0) 65%)" }}
           />
-          <div aria-hidden className="pointer-events-none absolute right-5 bottom-6 select-none font-serif text-[9rem] leading-none text-line md:right-12 md:text-[16rem]">
+          <div aria-hidden className="pointer-events-none absolute right-12 bottom-6 hidden select-none font-serif text-[16rem] leading-none text-line lg:block">
             404
           </div>
           <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">

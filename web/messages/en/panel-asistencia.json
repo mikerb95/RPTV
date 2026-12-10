@@ -1,20 +1,56 @@
 {
   "meta": {
-    "tablero": { "title": "Today's attendance", "description": "Who's in, who's missing and today's alerts." },
-    "importar": { "title": "Import clock records", "description": "Upload the file exported by the fingerprint clock." },
-    "marcar": { "title": "Clock in or out", "description": "Record your clock-in or clock-out using the server time." },
-    "empleados": { "title": "Employees", "description": "Profiles, schedules and clock IDs." },
-    "empleado": { "title": "Employee profile", "description": "Monthly calendar, hours and clock records." },
-    "novedades": { "title": "Leave and absences", "description": "Sick leave, vacation, permissions and other leave." },
-    "reportes": { "title": "Hours reports", "description": "Regular, overtime, night and Sunday hours by period." }
+    "tablero": {
+      "title": "Today's attendance",
+      "description": "Who's in, who's missing and today's alerts."
+    },
+    "importar": {
+      "title": "Import clock records",
+      "description": "Upload the file exported by the fingerprint clock."
+    },
+    "marcar": {
+      "title": "Clock in or out",
+      "description": "Record your clock-in or clock-out using the server time."
+    },
+    "empleados": {
+      "title": "Employees",
+      "description": "Profiles, schedules and clock IDs."
+    },
+    "empleado": {
+      "title": "Employee profile",
+      "description": "Monthly calendar, hours and clock records."
+    },
+    "novedades": {
+      "title": "Leave and absences",
+      "description": "Sick leave, vacation, permissions and other leave."
+    },
+    "reportes": {
+      "title": "Hours reports",
+      "description": "Regular, overtime, night and Sunday hours by period."
+    }
   },
-  "menu": { "inicio": "Home", "asistencia": "Attendance", "empleados": "Employees", "novedades": "Leave", "reportes": "Reports", "importar": "Import", "marcar": "Clock" },
+  "menu": {
+    "inicio": "Home",
+    "asistencia": "Attendance",
+    "empleados": "Employees",
+    "novedades": "Leave",
+    "reportes": "Reports",
+    "importar": "Import",
+    "marcar": "Clock"
+  },
   "comun": {
     "apoyo": "Reference figures calculated with the configured legal parameters. This is not a payroll settlement: check it with payroll before paying anyone.",
     "privacidad": "Clock records come from biometric data (sensitive data under Colombian Law 1581 of 2012). No fingerprints are stored here, only person, date and time.",
     "verAutorizacion": "View the biometric data authorization",
-    "sinBase": { "titulo": "Nothing to show yet", "sinBase": "The database isn't configured in this environment.", "error": "The database doesn't have the attendance tables yet or isn't responding. Once they're ready, this screen fills in on its own." },
-    "sinFicha": { "titulo": "Your account isn't linked to an employee profile", "texto": "Ask HR to link your user to your profile so you can see your attendance and clock in." },
+    "sinBase": {
+      "titulo": "Nothing to show yet",
+      "sinBase": "The database isn't configured in this environment.",
+      "error": "The database doesn't have the attendance tables yet or isn't responding. Once they're ready, this screen fills in on its own."
+    },
+    "sinFicha": {
+      "titulo": "Your account isn't linked to an employee profile",
+      "texto": "Ask HR to link your user to your profile so you can see your attendance and clock in."
+    },
     "guardar": "Save",
     "cancelar": "Cancel",
     "guardando": "Saving…",
@@ -88,9 +124,28 @@
     "titulo": "Today's attendance",
     "entradilla": "Each person's status based on their schedule and today's clock records.",
     "fechaHoy": "{fecha}, as of {hora}",
-    "kpi": { "presentes": "In", "sinLlegar": "Not in yet", "novedad": "On leave", "alertas": "Alerts", "deTotal": "of {n} scheduled today" },
-    "tabla": { "titulo": "People", "turno": "Shift", "entrada": "In", "salida": "Out", "trabajado": "Worked", "alertas": "Alerts", "sinTurno": "No schedule" },
-    "filtros": { "etiqueta": "Show", "todos": "Everyone", "alerta": "With alerts", "faltan": "Missing" },
+    "kpi": {
+      "presentes": "In",
+      "sinLlegar": "Not in yet",
+      "novedad": "On leave",
+      "alertas": "Alerts",
+      "deTotal": "of {n} scheduled today"
+    },
+    "tabla": {
+      "titulo": "People",
+      "turno": "Shift",
+      "entrada": "In",
+      "salida": "Out",
+      "trabajado": "Worked",
+      "alertas": "Alerts",
+      "sinTurno": "No schedule"
+    },
+    "filtros": {
+      "etiqueta": "Show",
+      "todos": "Everyone",
+      "alerta": "With alerts",
+      "faltan": "Missing"
+    },
     "vacio": "There are no active employees. Create profiles under Employees or import a clock file.",
     "importar": "Import file",
     "marcar": "Clock"
@@ -98,7 +153,13 @@
   "importar": {
     "titulo": "Import clock records",
     "entradilla": "Upload the file exported by the fingerprint clock (.xls, .xlsx or .csv). Columns are detected automatically, each person is matched to their profile and duplicates are dropped.",
-    "pasos": { "archivo": "File", "columnas": "Columns", "personas": "People", "revisar": "Review", "etiqueta": "Step {n} of {total}: {nombre}" },
+    "pasos": {
+      "archivo": "File",
+      "columnas": "Columns",
+      "personas": "People",
+      "revisar": "Review",
+      "etiqueta": "Step {n} of {total}: {nombre}"
+    },
     "archivo": {
       "soltar": "Drop the file here or browse for it",
       "elegir": "Choose file",
@@ -120,7 +181,10 @@
       "sinColumna": "(not in the file)",
       "faltan": "Required fields missing: {campos}.",
       "vistaPrevia": "Preview (first rows)",
-      "formatos": { "marcaciones": "one row per punch", "primera_ultima": "first and last punch per day" },
+      "formatos": {
+        "marcaciones": "one row per punch",
+        "primera_ultima": "first and last punch per day"
+      },
       "campos": {
         "codigo": "Clock ID",
         "nombre": "Name",
@@ -185,7 +249,15 @@
     },
     "anterior": "Back",
     "siguiente": "Next",
-    "recientes": { "titulo": "Recent imports", "cuando": "When", "archivo": "File", "validas": "Imported", "duplicadas": "Duplicates", "errores": "Errors", "vacio": "No imports yet." }
+    "recientes": {
+      "titulo": "Recent imports",
+      "cuando": "When",
+      "archivo": "File",
+      "validas": "Imported",
+      "duplicadas": "Duplicates",
+      "errores": "Errors",
+      "vacio": "No imports yet."
+    }
   },
   "marcar": {
     "titulo": "Clock",
@@ -199,7 +271,11 @@
     "salida": "Clock-out",
     "ultimas": "Your latest records",
     "sinMarcas": "You don't have any records yet.",
-    "origen": { "reloj": "Clock", "web": "Web", "manual": "Manual adjustment" },
+    "origen": {
+      "reloj": "Clock",
+      "web": "Web",
+      "manual": "Manual adjustment"
+    },
     "ayuda": "Made a mistake? Let HR know: corrections are logged with a reason and author."
   },
   "empleados": {
@@ -209,8 +285,23 @@
     "buscar": "Search by name, ID number or clock ID",
     "inactivos": "Show inactive",
     "vacio": "No matching employees.",
-    "tabla": { "nombre": "Name", "documento": "ID number", "codigo": "Clock ID", "horario": "Schedule", "contrato": "Contract", "activo": "Active", "autorizacion": "Biometric consent" },
-    "contratos": { "indefinido": "Permanent", "fijo": "Fixed term", "obra_labor": "Project-based", "aprendizaje": "Apprenticeship", "prestacion_servicios": "Contractor", "otro": "Other" },
+    "tabla": {
+      "nombre": "Name",
+      "documento": "ID number",
+      "codigo": "Clock ID",
+      "horario": "Schedule",
+      "contrato": "Contract",
+      "activo": "Active",
+      "autorizacion": "Biometric consent"
+    },
+    "contratos": {
+      "indefinido": "Permanent",
+      "fijo": "Fixed term",
+      "obra_labor": "Project-based",
+      "aprendizaje": "Apprenticeship",
+      "prestacion_servicios": "Contractor",
+      "otro": "Other"
+    },
     "form": {
       "tituloNuevo": "New employee",
       "tituloEditar": "Edit profile",
@@ -244,7 +335,15 @@
       "cruzaAyuda": "If the end time is earlier than the start, the shift ends the next day.",
       "vacio": "No schedules yet."
     },
-    "dias": { "0": "Sun", "1": "Mon", "2": "Tue", "3": "Wed", "4": "Thu", "5": "Fri", "6": "Sat" }
+    "dias": {
+      "0": "Sun",
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat"
+    }
   },
   "empleado": {
     "volver": "Employees",
@@ -276,8 +375,20 @@
     "entradilla": "Sick leave, vacation, permissions, statutory leave and family emergencies. Approved ones excuse the absence in the calculation.",
     "nueva": "Record leave",
     "solicitar": "Request leave",
-    "tipos": { "incapacidad": "Sick leave", "vacaciones": "Vacation", "permiso": "Permission", "licencia": "Statutory leave", "calamidad": "Family emergency", "compensatorio": "Time off in lieu", "otro": "Other" },
-    "estados": { "pendiente": "Pending", "aprobada": "Approved", "rechazada": "Rejected" },
+    "tipos": {
+      "incapacidad": "Sick leave",
+      "vacaciones": "Vacation",
+      "permiso": "Permission",
+      "licencia": "Statutory leave",
+      "calamidad": "Family emergency",
+      "compensatorio": "Time off in lieu",
+      "otro": "Other"
+    },
+    "estados": {
+      "pendiente": "Pending",
+      "aprobada": "Approved",
+      "rechazada": "Rejected"
+    },
     "tipo": "Type",
     "soporte": "Reference",
     "soporteAyuda": "Sick note number, filing number or description. No file uploads.",
@@ -332,7 +443,12 @@
       "excluido": "Exclude holiday",
       "ajustes": "Manual adjustments"
     },
-    "recalcular": { "titulo": "Recalculate workdays", "texto": "Recalculates and saves the period's workdays with the current parameters.", "boton": "Recalculate", "hecho": "{n} workdays recalculated." }
+    "recalcular": {
+      "titulo": "Recalculate workdays",
+      "texto": "Recalculates and saves the period's workdays with the current parameters.",
+      "boton": "Recalculate",
+      "hecho": "{n} workdays recalculated."
+    }
   },
   "errores": {
     "sinBase": "The database isn't available.",
@@ -347,5 +463,18 @@
     "archivoRepetido": "This file was already imported.",
     "documentoRepetido": "An employee with that ID number or clock ID already exists.",
     "rangoInvalido": "The end date must be on or after the start date."
+  },
+  "excel": {
+    "hojaResumen": "Summary",
+    "hojaDetalle": "Daily detail",
+    "hojaParametros": "Parameters",
+    "documento": "ID number",
+    "entrada": "In",
+    "salida": "Out",
+    "alertas": "Alerts",
+    "parametro": "Parameter",
+    "valor": "Value",
+    "fuente": "Source",
+    "archivo": "attendance-report"
   }
 }

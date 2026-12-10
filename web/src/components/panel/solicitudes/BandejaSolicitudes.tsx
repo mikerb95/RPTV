@@ -5,11 +5,13 @@ import { Insignia } from "@/components/panel/ui/Insignia";
 import { EstadoVacio } from "@/components/panel/ui/EstadoVacio";
 import type { Solicitud } from "@/db/schema/sitio";
 import { aQuery, TONO_ESTADO, type Filtros } from "./tonos";
+import { etiquetaAsunto } from "./etiquetas";
 
 /** Tabla de la bandeja. Cada nombre abre el detalle (?id=) sin perder los filtros. */
 export async function BandejaSolicitudes({ filas, filtros, nombres }: { filas: Solicitud[]; filtros: Filtros; nombres: Record<string, string> }) {
   const t = await getTranslations("panel.solicitudes");
   const f = await getFormatter();
+  const ts = await getTranslations("site.forms");
 
   const datos: FilaTabla[] = filas.map((s) => ({
     id: s.id,
@@ -41,7 +43,7 @@ export async function BandejaSolicitudes({ filas, filtros, nombres }: { filas: S
         </div>
       ),
       tipo: <span className="whitespace-nowrap">{t(`tipos.${s.tipo}`)}</span>,
-      asunto: <span className="line-clamp-1 max-w-[320px] text-ink-muted">{s.asunto || s.mensaje}</span>,
+      asunto: <span className="line-clamp-1 max-w-[320px] text-ink-muted">{etiquetaAsunto(ts, s.tipo, s.asunto) || s.mensaje}</span>,
       estado: <Insignia tono={TONO_ESTADO[s.estado]}>{t(`estados.${s.estado}`)}</Insignia>,
       asignado: s.asignadoA ? (
         <span className="whitespace-nowrap">{nombres[s.asignadoA] ?? t("detalle.desconocido")}</span>

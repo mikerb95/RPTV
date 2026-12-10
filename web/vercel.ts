@@ -1,15 +1,13 @@
 /**
  * Configuración de Vercel en TypeScript (reemplaza a vercel.json). Dueño: Agente 5.
  *
- * Cuando se instale @vercel/config (pnpm add -D @vercel/config), agrega arriba:
- *   import type { VercelConfig } from "@vercel/config/v1";
- * y tipa el objeto: `export const config: VercelConfig = { ... }`. Las cabeceras ya están listas.
- *
  * CSP: va en modo "Report-Only" porque Next.js inyecta scripts en línea para hidratar y next-themes
  * usa un script en línea para evitar el parpadeo del tema; una CSP estricta sin nonce los bloquearía.
  * Para aplicarla de verdad, revisa la consola en producción unos días y luego cambia la clave a
  * "Content-Security-Policy" (ver docs/DESPLIEGUE.md).
  */
+
+import type { VercelConfig } from "@vercel/config/v1";
 
 const csp = [
   "default-src 'self'",
@@ -44,7 +42,7 @@ const securityHeaders = [
   { key: "Content-Security-Policy-Report-Only", value: csp },
 ];
 
-export const config = {
+export const config: VercelConfig = {
   framework: "nextjs",
   installCommand: "pnpm install --frozen-lockfile",
   buildCommand: "pnpm build",

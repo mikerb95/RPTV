@@ -14,6 +14,7 @@ export function FormularioIngreso() {
   const [verClave, setVerClave] = useState(false);
   const idError = useId();
   const hayError = Boolean(estado.error);
+  const invalido = estado.error === "credenciales" || estado.error === "datos";
 
   return (
     <form action={enviar} noValidate className="flex flex-col gap-5" aria-describedby={hayError ? idError : undefined}>
@@ -39,7 +40,7 @@ export function FormularioIngreso() {
           spellCheck={false}
           required
           defaultValue={estado.email}
-          aria-invalid={hayError || undefined}
+          aria-invalid={invalido || undefined}
           className={clsx(controlClass, "h-11")}
         />
       </div>
@@ -55,7 +56,7 @@ export function FormularioIngreso() {
             type={verClave ? "text" : "password"}
             autoComplete="current-password"
             required
-            aria-invalid={hayError || undefined}
+            aria-invalid={invalido || undefined}
             className={clsx(controlClass, "h-11 pr-12")}
           />
           <button

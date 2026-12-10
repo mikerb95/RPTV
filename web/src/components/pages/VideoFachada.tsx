@@ -19,7 +19,7 @@ export function VideoFachada({ youtubeId, titulo, kicker, color }: { youtubeId: 
     return (
       <figure className="relative">
         <Poster titulo={titulo} kicker={kicker} color={color} formato="horizontal" />
-        <figcaption className="absolute bottom-4 right-4 rounded-xs bg-black/70 px-3 py-1.5 text-[13px] text-white">{t("pendiente")}</figcaption>
+        <figcaption className="absolute right-4 top-4 rounded-xs bg-black/70 px-3 py-1.5 text-[13px] text-white">{t("pendiente")}</figcaption>
       </figure>
     );
   }

@@ -87,8 +87,9 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
   }
 
   // Sugerencia inicial para personas desconocidas: asociar si el nombre coincide con una ficha, si no crear.
-  useEffect(() => {
-    if (paso !== 2) return;
+  function siguientePaso() {
+    if (paso !== 1 || !lectura) return setPaso((p) => p + 1);
+    if (lectura.personas.every((x) => porCodigo.has(x.codigo))) return setPaso(3);
     setResoluciones((prev) => {
       const sig = { ...prev };
       for (const p of desconocidas) {
@@ -98,7 +99,8 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
       }
       return sig;
     });
-  }, [paso, desconocidas, fichas]);
+    setPaso(2);
+  }
 
   const resolucionValida = (r: Resolucion | undefined) =>
     !!r && (r.accion === "omitir" || (r.accion === "asociar" && !!r.empleadoId) || (r.accion === "crear" && r.nombre.trim().length >= 2 && r.documento.trim().length >= 3));
@@ -468,7 +470,7 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
               {t("anterior")}
             </button>
             {paso < 3 ? (
-              <button type="button" onClick={() => setPaso((p) => (p === 1 && lectura && lectura.personas.every((x) => porCodigo.has(x.codigo)) ? 3 : p + 1))} className={buttonClass("primario")} disabled={!puedeSeguir}>
+              <button type="button" onClick={siguientePaso} className={buttonClass("primario")} disabled={!puedeSeguir}>
                 {t("siguiente")}
               </button>
             ) : (

@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import * as XLSX from "xlsx";
+import { getTranslations } from "next-intl/server";
+import { etiquetaAsunto, etiquetaPresupuesto } from "@/components/panel/solicitudes/etiquetas";
 import { db, dbConfigured } from "@/db";
 import { solicitudes } from "@/db/schema/sitio";
 import { usuarios } from "@/db/schema/auth";
@@ -87,6 +89,7 @@ export async function exportarSolicitudes(parametros: Record<string, string>): P
     // Sin nombres: se exporta el identificador.
   }
 
+  const ts = await getTranslations("site.forms");
   const filas = r.filas.map((s) => ({
     Fecha: s.createdAt.toISOString().replace("T", " ").slice(0, 16),
     Tipo: s.tipo,
@@ -95,9 +98,9 @@ export async function exportarSolicitudes(parametros: Record<string, string>): P
     Correo: s.email,
     "Teléfono": s.telefono ?? "",
     Empresa: s.empresa ?? "",
-    Asunto: s.asunto ?? "",
+    Asunto: etiquetaAsunto(ts, s.tipo, s.asunto) ?? "",
     Mensaje: s.mensaje,
-    Presupuesto: s.presupuesto ?? "",
+    Presupuesto: etiquetaPresupuesto(ts, s.presupuesto) ?? "",
     "Fecha tentativa": s.fechaTentativa ?? "",
     Enlace: s.enlace ?? "",
     Idioma: s.idioma,
