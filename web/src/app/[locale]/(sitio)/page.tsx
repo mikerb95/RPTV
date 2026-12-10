@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home.meta" });
   // Título absoluto: la portada no lleva el sufijo "· RPTV" de las páginas internas.
-  return { title: { absolute: t("title") }, description: t("description"), alternates: { languages: { es: "/es", en: "/en" } } };
+  return { title: { absolute: t("title") }, description: t("description") };
 }
 
 /** Portada: hero al aire, cifras, producciones, servicios, proceso y cierre para cotizar. */

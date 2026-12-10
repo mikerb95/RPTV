@@ -19,7 +19,6 @@ export function Odometro({ valor, className = "" }: { valor: string; className?:
   useEffect(() => {
     if (reducir || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- se arma una sola vez al montar, fuera de pantalla
     if (r.top > window.innerHeight) setArmado(true);
   }, [reducir]);
 
