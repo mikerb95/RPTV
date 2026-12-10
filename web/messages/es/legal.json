@@ -385,7 +385,7 @@
               "caption": "Cookies y almacenamiento local del sitio",
               "head": ["Nombre", "Tipo", "Para qué y cuánto dura"],
               "rows": [
-                ["NEXT_LOCALE", "Cookie técnica propia", "Recuerda el idioma que elegiste (español o inglés). Dura hasta 1 año."],
+                ["NEXT_LOCALE", "Cookie técnica propia", "Recuerda el idioma que elegiste (español o inglés). Es de sesión: se borra al cerrar el navegador."],
                 ["theme", "Almacenamiento local", "Recuerda si prefieres el tema claro u oscuro. Se queda hasta que lo borres."],
                 ["rptv-consentimiento", "Almacenamiento local", "Guarda tu respuesta a este aviso de cookies y su fecha. Se queda hasta que la borres o la cambies."],
                 ["Sesión del panel", "Cookie técnica propia, segura y solo HTTP", "Mantiene la sesión de los empleados que ingresan al panel interno. Solo se crea al iniciar sesión y vence al cerrarla o al expirar."],

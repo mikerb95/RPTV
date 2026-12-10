@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import { AlertCircle, Loader2, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -10,15 +10,17 @@ import type { EstadoFormulario } from "@/app/actions/sitio";
 
 /** Campo trampa (oculto a personas) y marca de tiempo para filtrar bots. */
 export function Antibots({ locale }: { locale: string }) {
-  const [t, setT] = useState("");
-  useEffect(() => setT(String(Date.now())), []);
+  const tiempo = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (tiempo.current) tiempo.current.value = String(Date.now());
+  }, []);
   return (
     <>
       <div aria-hidden className="absolute left-[-10000px] top-auto size-px overflow-hidden">
         <label htmlFor="sitio_web">Sitio web</label>
         <input id="sitio_web" name="sitio_web" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <input type="hidden" name="t" value={t} />
+      <input ref={tiempo} type="hidden" name="t" defaultValue="" />
       <input type="hidden" name="idioma" value={locale} />
     </>
   );

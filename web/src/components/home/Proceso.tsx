@@ -2,8 +2,9 @@
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { PASOS } from "./data";
+import { useReducirMovimiento } from "./useEnPantalla";
 
 const EASE = [0.2, 0, 0, 1] as const;
 /** Marcas de la regla de tiempo, como en una mesa de edición. */
@@ -16,7 +17,7 @@ const REGLA = ["00:00", "00:15", "00:30", "00:45", "01:00", "01:15", "01:30", "0
  */
 export function Proceso() {
   const t = useTranslations("home.proceso");
-  const reducir = useReducedMotion();
+  const reducir = useReducirMovimiento();
 
   return (
     <section aria-labelledby="proceso-titulo" className="border-t border-line bg-surface-sunken">
@@ -81,7 +82,7 @@ function LineaDeTiempo() {
   const paso = PASOS[indice];
 
   return (
-    <div ref={ref} className="relative h-[320vh]">
+    <div ref={ref} className="relative h-[280vh]">
       {/* Las cinco etapas completas para lectores de pantalla; lo visual de abajo es decorativo. */}
       <ol className="sr-only">
         {PASOS.map((p) => (

@@ -15,6 +15,8 @@
 
 # next.js
 /.next/
+# compilaciones paralelas de los agentes (NEXT_DIST_DIR=.next-a1, .next-base...)
+/.next-*/
 /out/
 
 # production
@@ -32,6 +34,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +42,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# pruebas y capturas locales
+/test-results/
+/playwright-report/

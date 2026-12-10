@@ -11,7 +11,7 @@ export function leerLibro(datos: ArrayBuffer | Uint8Array): Hoja[] {
   const libro = XLSX.read(datos, { type: "array", raw: true, cellDates: false, dense: true });
   return libro.SheetNames.map((nombre) => ({
     nombre,
-    filas: XLSX.utils.sheet_to_json<unknown[]>(libro.Sheets[nombre], { header: 1, raw: true, defval: null, blankrows: false }),
+    filas: XLSX.utils.sheet_to_json<unknown[]>(libro.Sheets[nombre], { header: 1, raw: true, defval: null, blankrows: true }),
   }));
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useState, useSyncExternalStore, type RefObject } from "react";
 import { useInView } from "motion/react";
 
 /**
@@ -17,4 +17,22 @@ export function useEnPantalla(ref: RefObject<Element | null>, margin = "0px") {
     return () => document.removeEventListener("visibilitychange", onChange);
   }, []);
   return enVista && pestanaVisible;
+}
+
+/**
+ * "Reducir movimiento" sin desajuste de hidratación: durante la hidratación React usa la
+ * instantánea del servidor (false) y luego pasa a la preferencia real del navegador.
+ */
+const CONSULTA = "(prefers-reduced-motion: reduce)";
+function suscribir(cb: () => void) {
+  const mq = window.matchMedia(CONSULTA);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+export function useReducirMovimiento() {
+  return useSyncExternalStore(
+    suscribir,
+    () => window.matchMedia(CONSULTA).matches,
+    () => false,
+  );
 }

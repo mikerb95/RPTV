@@ -60,7 +60,7 @@ export default async function ContactoPage({ params, searchParams }: PageProps<"
           </Reveal>
         </aside>
 
-        <section aria-labelledby="cotizar">
+        <section aria-labelledby="cotizar" className="order-first lg:order-none">
           <Reveal>
             <h2 id="cotizar" className="font-serif text-[clamp(28px,3vw,40px)] leading-tight">
               {t("form.title")}

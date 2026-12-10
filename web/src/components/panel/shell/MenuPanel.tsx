@@ -2,32 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { clsx } from "clsx";
-import {
-  CalendarClock,
-  ChartColumn,
-  Clock,
-  FileUp,
-  FingerprintPattern,
-  Inbox,
-  LayoutDashboard,
-  Settings,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
-import type { EntradaMenu, IconoMenu } from "@/lib/auth/roles";
+import type { EntradaMenu } from "@/lib/auth/roles";
+import { ICONOS } from "./iconos";
 
-export const ICONOS: Record<IconoMenu, LucideIcon> = {
-  inicio: LayoutDashboard,
-  asistencia: Clock,
-  marcar: FingerprintPattern,
-  importar: FileUp,
-  empleados: Users,
-  novedades: CalendarClock,
-  reportes: ChartColumn,
-  solicitudes: Inbox,
-  configuracion: Settings,
-};
 
 const ORDEN_GRUPOS: EntradaMenu["grupo"][] = ["general", "personas", "comercial", "sistema"];
 

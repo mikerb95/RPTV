@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
+import { useReducirMovimiento } from "./useEnPantalla";
 import { partesCifra } from "./data";
 
 /**
@@ -11,7 +12,7 @@ import { partesCifra } from "./data";
  */
 export function Odometro({ valor, className = "" }: { valor: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const reducir = useReducedMotion();
+  const reducir = useReducirMovimiento();
   // Se dispara un poco antes de entrar, para que nunca se lea un "00" quieto como dato.
   const enVista = useInView(ref, { once: true, margin: "0px 0px 10% 0px" });
   const [armado, setArmado] = useState(false);
@@ -29,12 +30,12 @@ export function Odometro({ valor, className = "" }: { valor: string; className?:
   return (
     <span ref={ref} className={`inline-flex items-baseline ${className}`}>
       <span className="sr-only">{valor}</span>
-      <span aria-hidden className="inline-flex tabular-nums">
+      <span aria-hidden className="inline-flex lining-nums tabular-nums">
         {partes.map((p, i) => {
           if (p.tipo === "fijo") return <span key={i} className="whitespace-pre">{p.ch}</span>;
           const orden = d++;
           return (
-            <span key={i} className="relative inline-block h-[1em] overflow-hidden leading-none">
+            <span key={i} className="relative -my-[0.06em] inline-block h-[1.12em] overflow-hidden leading-[1.12em]">
               {/* Reserva el ancho del dígito para que no haya saltos de diseño. */}
               <span className="invisible">0</span>
               <span
@@ -45,7 +46,7 @@ export function Odometro({ valor, className = "" }: { valor: string; className?:
                 }}
               >
                 {Array.from({ length: 10 }, (_, n) => (
-                  <span key={n} className="block h-[1em] leading-none">
+                  <span key={n} className="block h-[1.12em] leading-[1.12em]">
                     {n}
                   </span>
                 ))}

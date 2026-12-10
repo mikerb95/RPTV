@@ -20,7 +20,7 @@ export async function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_78%_40%,color-mix(in_srgb,var(--ambar)_16%,transparent),transparent_70%)]"
       />
-      <div className="mx-auto flex max-w-[1280px] flex-col px-5 md:px-8 lg:min-h-[min(calc(100svh-72px),860px)]">
+      <div className="mx-auto flex max-w-[1280px] flex-col px-5 md:px-8 lg:min-h-[min(calc(100svh-72px),760px)]">
         <div className="grid flex-1 grid-cols-[minmax(0,1fr)] items-center gap-10 pt-10 pb-10 md:pt-14 lg:grid-cols-12 lg:gap-12 lg:pt-8 lg:pb-12">
           <div className="lg:col-span-5">
             <p className="etiqueta flex items-center gap-2.5 text-ink-muted">
@@ -31,7 +31,7 @@ export async function Hero() {
               id="hero-titulo"
               className="mt-5 font-serif text-[clamp(42px,2.6vw+20px,64px)] leading-[1.03] font-medium tracking-[-0.02em] text-balance text-ink [font-variation-settings:'opsz'_72]"
             >
-              {t("titleBefore")} <span className="text-destacado">{t("titleKey")}</span> {t("titleAfter")}
+              {t("titleBefore")} <span className="whitespace-nowrap text-destacado">{t("titleKey")}</span> {t("titleAfter")}
             </h1>
             <p className="lead mt-6 max-w-[46ch] text-ink-muted">{t("lede")}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">

@@ -1,1 +1,296 @@
-{}
+{
+  "cifrasNota": "Cifras tomadas del sitio de RPTV, con corte a {fecha}. En verificación.",
+  "producciones": {
+    "meta": {
+      "title": "Producciones",
+      "description": "Testigo Directo, Impacto Mundo, Impacto Venezuela, Noticias RPTV y Kurda Konducta: las marcas propias de Rafael Poveda Televisión."
+    },
+    "kicker": "Producciones propias",
+    "title": "Cinco marcas, una misma forma de contar",
+    "lead": "Investigación, actualidad, humor y noticias hechos en Bogotá y emitidos en canales y plataformas de todo el mundo.",
+    "catalogo": "Catálogo de producciones",
+    "filtros": {
+      "label": "Filtrar por tipo",
+      "resultado": "{count, plural, =0 {Ninguna producción} one {# producción} other {# producciones}}"
+    },
+    "tipos": {
+      "todas": "Todas",
+      "investigacion": "Investigación",
+      "actualidad": "Actualidad",
+      "humor": "Humor",
+      "agencia": "Agencia",
+      "documental": "Documental"
+    },
+    "cta": {
+      "title": "¿Tiene una historia que merece contarse?",
+      "text": "Desarrollamos formatos para canales y plataformas, de la investigación a la entrega.",
+      "button": "Proponer un proyecto"
+    }
+  },
+  "ficha": {
+    "pendiente": "Por confirmar",
+    "formato": "Formato",
+    "generos": "Géneros",
+    "temporadas": "Temporadas",
+    "emision": "Dónde se emite",
+    "estreno": "Estreno",
+    "volver": "Todas las producciones",
+    "sinopsis": "Sinopsis",
+    "tecnica": "Ficha técnica",
+    "creditos": "Créditos",
+    "otras": "Más producciones de RPTV",
+    "video": {
+      "label": "Video",
+      "pendiente": "Video próximamente",
+      "iframe": "Video de {titulo}",
+      "reproducir": "Reproducir video de {titulo}"
+    },
+    "cta": {
+      "title": "Produzcamos la próxima",
+      "text": "Cuéntenos su idea y le proponemos formato, equipo y cronograma.",
+      "button": "Solicitar cotización"
+    }
+  },
+  "servicios": {
+    "meta": {
+      "title": "Servicios",
+      "description": "Producción de programas y documentales, transmisiones en vivo, agencia de noticias, contenido para marcas, posproducción y alquiler de estudio en Bogotá."
+    },
+    "kicker": "Servicios",
+    "title": "Del formato a la pantalla, con oficio periodístico",
+    "lead": "Seis servicios con el mismo equipo que produce nuestros programas. Usted elige hasta dónde lo acompañamos.",
+    "indice": "Servicios en esta página",
+    "cotizar": "Cotizar este servicio",
+    "incluye": "Incluye",
+    "proceso": {
+      "kicker": "Cómo trabajamos",
+      "title": "Cuatro etapas, un productor responsable"
+    },
+    "cta": {
+      "title": "Hablemos de su proyecto",
+      "text": "Le respondemos con preguntas concretas y una propuesta por etapas.",
+      "button": "Solicitar cotización"
+    }
+  },
+  "estudio": {
+    "meta": {
+      "title": "Estudio y equipos",
+      "description": "Alquiler de estudio de televisión, cámaras, óptica, iluminación, audio, drones y salas de edición en Bogotá, con personal técnico de RPTV."
+    },
+    "kicker": "Estudio y equipos",
+    "title": "El estudio donde grabamos, disponible para su producción",
+    "lead": "Estudio, equipos y salas de edición con el respaldo técnico de RPTV. Cotizamos según fechas, horario y equipo.",
+    "usos": "Ideal para",
+    "equipos": {
+      "kicker": "Inventario",
+      "title": "Equipos para cada etapa",
+      "lead": "Alquiler con o sin operador. Le confirmamos disponibilidad y modelos al cotizar.",
+      "nota": "La lista detallada de marcas y modelos se entrega con la cotización."
+    },
+    "reserva": {
+      "kicker": "Reserva",
+      "title": "Así se reserva"
+    },
+    "cta": {
+      "title": "Reserve estudio y equipos",
+      "text": "Indíquenos fechas y necesidades; le enviamos disponibilidad y condiciones.",
+      "button": "Reservar estudio"
+    }
+  },
+  "agencia": {
+    "meta": {
+      "title": "Agencia de noticias",
+      "description": "Notas periodísticas listas para emitir, distribuidas a una red de medios y emisoras aliadas en Colombia."
+    },
+    "kicker": "Agencia de noticias",
+    "title": "Su historia, contada como noticia y emitida por medios aliados",
+    "lead": "Cubrimos, producimos y distribuimos notas en video, audio y texto a una red de medios y emisoras en todo el país.",
+    "como": {
+      "kicker": "Cómo funciona",
+      "title": "De la idea a la emisión en cuatro pasos"
+    },
+    "cifras": "La red de la agencia en cifras",
+    "paraQuien": {
+      "kicker": "Para quién",
+      "title": "Pensada para quien necesita cobertura"
+    },
+    "noticias": {
+      "title": "Noticias RPTV, la vitrina de la agencia",
+      "button": "Ver Noticias RPTV"
+    },
+    "cta": {
+      "title": "Lleve su historia a la red",
+      "text": "Cuéntenos el hecho y le proponemos el formato de cobertura.",
+      "button": "Solicitar cobertura"
+    }
+  },
+  "nosotros": {
+    "meta": {
+      "title": "Nosotros",
+      "description": "Rafael Poveda Televisión: productora de Bogotá con 10 premios Emmy, 2 premios Simón Bolívar y producciones emitidas en 35 canales."
+    },
+    "kicker": "Nosotros",
+    "title": "Una productora hecha por periodistas",
+    "lead": "Desde 2008 contamos historias reales desde Bogotá para canales y plataformas de todo el mundo.",
+    "premios": {
+      "title": "El trabajo habla con <em>premios</em>",
+      "text": "Reconocimientos al periodismo y a la producción de la casa.",
+      "emmy": "10 premios Emmy",
+      "bolivar": "2 premios Simón Bolívar"
+    },
+    "principios": {
+      "kicker": "Cómo trabajamos",
+      "title": "Cuatro principios que no negociamos"
+    },
+    "audiencia": "Alcance de RPTV en cifras",
+    "cta": {
+      "title": "Trabajemos juntos",
+      "text": "Producción, transmisión, agencia o estudio: le respondemos con una propuesta concreta.",
+      "button": "Solicitar cotización"
+    }
+  },
+  "academia": {
+    "meta": {
+      "title": "Academia",
+      "description": "Formación práctica en periodismo, cámara, edición y presentación con el equipo de Rafael Poveda Televisión."
+    },
+    "kicker": "Academia RPTV",
+    "title": "Aprenda televisión con quienes la hacen",
+    "lead": "Formación práctica en nuestro estudio y nuestras salas, con el equipo que produce los programas de la casa.",
+    "lineas": {
+      "kicker": "Líneas de formación",
+      "title": "Lo que enseñamos"
+    },
+    "calendario": {
+      "kicker": "Calendario",
+      "title": "Próximas convocatorias",
+      "text": "Estamos preparando el calendario de talleres. Déjenos sus datos y le avisamos cuando abran las inscripciones."
+    },
+    "cta": {
+      "title": "Quiero recibir información",
+      "text": "También diseñamos talleres a la medida para equipos de comunicación y medios.",
+      "button": "Pedir información"
+    }
+  },
+  "trabaja": {
+    "meta": {
+      "title": "Trabaja con nosotros",
+      "description": "Envía tu hoja de vida a Rafael Poveda Televisión: periodismo, producción, cámara, edición, digital y área comercial."
+    },
+    "kicker": "Trabaja con nosotros",
+    "title": "Haz televisión con un equipo premiado",
+    "lead": "Buscamos periodistas, productores, técnicos y creadores que quieran contar historias con rigor.",
+    "areas": {
+      "kicker": "Áreas",
+      "title": "Dónde puedes sumar"
+    },
+    "vacantes": {
+      "title": "Vacantes abiertas",
+      "text": "Cuando abramos una vacante la publicaremos aquí. Mientras tanto, déjanos tu perfil y te tendremos en cuenta."
+    },
+    "form": {
+      "title": "Envía tu hoja de vida",
+      "text": "No subas archivos: comparte un enlace a tu portafolio, reel o hoja de vida (Drive, LinkedIn, Vimeo, YouTube u otro)."
+    }
+  },
+  "contacto": {
+    "meta": {
+      "title": "Contacto",
+      "description": "Solicite una cotización a Rafael Poveda Televisión: producción, transmisiones, agencia de noticias, contenido para marcas y alquiler de estudio."
+    },
+    "kicker": "Contacto",
+    "title": "Cuéntenos su proyecto",
+    "lead": "Entre más detalles nos dé, más precisa será la propuesta.",
+    "datos": {
+      "title": "Datos de contacto"
+    },
+    "respuesta": {
+      "title": "¿Qué pasa después?",
+      "text": "Un productor revisa su solicitud y le responde por correo con preguntas o una propuesta inicial."
+    },
+    "form": {
+      "title": "Solicitar cotización",
+      "text": "Los campos con asterisco son obligatorios."
+    }
+  },
+  "forms": {
+    "opcional": "(opcional)",
+    "elegir": "Elija una opción",
+    "requeridos": "* Obligatorio",
+    "enviando": "Enviando...",
+    "enviarCotizacion": "Enviar solicitud",
+    "enviarHoja": "Enviar hoja de vida",
+    "consent": "Autorizo el tratamiento de mis datos personales según la <link>política de tratamiento de datos</link> de Rafael Poveda Televisión.",
+    "campos": {
+      "nombre": "Nombre completo",
+      "email": "Correo electrónico",
+      "telefono": "Teléfono o WhatsApp",
+      "empresa": "Empresa o entidad",
+      "tipoProyecto": "Tipo de proyecto",
+      "fecha": "Fecha tentativa",
+      "presupuesto": "Presupuesto aproximado",
+      "mensajeCotizacion": "Cuéntenos su proyecto",
+      "area": "Área de interés",
+      "enlace": "Enlace a portafolio u hoja de vida",
+      "mensajeHoja": "Cuéntanos de ti"
+    },
+    "ayudas": {
+      "fecha": "Cuándo le gustaría grabar, emitir o entregar.",
+      "presupuesto": "En pesos colombianos. Nos ayuda a proponer el alcance adecuado.",
+      "mensajeCotizacion": "Objetivo, público, duración, lugar y cualquier referencia útil.",
+      "enlace": "Debe empezar por https://"
+    },
+    "tipos": {
+      "programa": "Programa o serie",
+      "documental": "Documental",
+      "transmision": "Transmisión en vivo",
+      "marca": "Contenido para marcas",
+      "posproduccion": "Posproducción",
+      "alquiler": "Alquiler de estudio y equipos",
+      "agencia": "Cobertura de agencia de noticias",
+      "academia": "Academia y talleres",
+      "otro": "Otro"
+    },
+    "presupuestos": {
+      "por_definir": "Aún no lo sé",
+      "hasta_20": "Hasta $ 20 millones",
+      "20_50": "Entre $ 20 y $ 50 millones",
+      "50_150": "Entre $ 50 y $ 150 millones",
+      "mas_150": "Más de $ 150 millones"
+    },
+    "areas": {
+      "periodismo": "Periodismo",
+      "produccion": "Producción",
+      "camara": "Cámara e iluminación",
+      "edicion": "Edición y posproducción",
+      "digital": "Contenido digital",
+      "comercial": "Comercial",
+      "otra": "Otra"
+    },
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "min": "Es muy corto. Agregue un poco más de detalle.",
+      "max": "Es demasiado largo.",
+      "email": "Escriba un correo válido, por ejemplo nombre@empresa.com.",
+      "url": "Escriba un enlace válido que empiece por https://.",
+      "consent": "Debe autorizar el tratamiento de datos para enviar el formulario.",
+      "option": "Elija una opción de la lista."
+    },
+    "status": {
+      "validacion": "Revise los campos marcados.",
+      "limite": "Recibimos varios envíos seguidos desde su conexión. Intente de nuevo en unos minutos.",
+      "servidor": "No pudimos guardar su solicitud en este momento. Intente de nuevo más tarde o escríbanos al correo de contacto."
+    },
+    "ok": {
+      "cotizacion": {
+        "titulo": "Recibimos su solicitud",
+        "texto": "Gracias por escribirnos. Un productor de RPTV la revisará y le responderá al correo que nos dejó."
+      },
+      "hoja": {
+        "titulo": "Recibimos tu hoja de vida",
+        "texto": "Gracias por tu interés en RPTV. La revisaremos y te contactaremos si tu perfil encaja con una vacante."
+      },
+      "otra": "Enviar otra solicitud"
+    }
+  }
+}

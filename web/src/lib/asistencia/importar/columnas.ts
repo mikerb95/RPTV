@@ -37,7 +37,8 @@ export function normalizar(texto: unknown): string {
 }
 
 const ALIAS: Record<Campo, string[]> = {
-  codigo: ["no", "ac no", "acno", "en no", "enno", "id de usuario", "id usuario", "user id", "userid", "id", "codigo", "cod", "numero", "no empleado", "id empleado", "employee id", "personnel id", "pin", "codigo reloj", "no de usuario"],
+  // Orden = prioridad: "No." suele ser solo un consecutivo cuando también viene "ID de Usuario".
+  codigo: ["ac no", "acno", "en no", "enno", "id de usuario", "id usuario", "user id", "userid", "codigo reloj", "no de usuario", "no empleado", "id empleado", "employee id", "personnel id", "pin", "codigo", "cod", "numero", "id", "no"],
   nombre: ["nombre", "name", "nombre completo", "empleado", "employee", "nombres", "usuario", "user name", "full name"],
   documento: ["documento", "cedula", "cc", "identificacion", "no documento", "numero de documento", "id card"],
   departamento: ["departamento", "department", "dept", "area", "seccion"],
@@ -50,11 +51,11 @@ const ALIAS: Record<Campo, string[]> = {
   salida: ["salida", "hora salida", "hora de salida", "ultima marcacion", "ultima", "clock out", "check out", "out", "ultimo registro"],
 };
 
-const INDICE = new Map<string, Campo>();
-for (const c of CAMPOS) for (const a of ALIAS[c]) INDICE.set(a, c);
+const INDICE = new Map<string, { campo: Campo; prioridad: number }>();
+for (const c of CAMPOS) ALIAS[c].forEach((a, i) => INDICE.set(a, { campo: c, prioridad: i }));
 
 export function campoDeEncabezado(celda: unknown): Campo | null {
-  return INDICE.get(normalizar(celda)) ?? null;
+  return INDICE.get(normalizar(celda))?.campo ?? null;
 }
 
 /** Busca la fila de encabezados en las primeras 20 filas (los reportes suelen traer un título arriba). */
@@ -62,12 +63,16 @@ export function detectarEncabezado(filas: unknown[][]): { fila: number; mapeo: M
   let mejor: { fila: number; mapeo: Mapeo; puntaje: number } | null = null;
   for (let i = 0; i < Math.min(filas.length, 20); i++) {
     const mapeo: Mapeo = {};
+    const prioridad: Partial<Record<Campo, number>> = {};
     let puntaje = 0;
     (filas[i] ?? []).forEach((celda, col) => {
-      const c = campoDeEncabezado(celda);
-      if (c && mapeo[c] === undefined) {
-        mapeo[c] = col;
-        puntaje++;
+      const hit = INDICE.get(normalizar(celda));
+      if (!hit) return;
+      const { campo, prioridad: p } = hit;
+      if (mapeo[campo] === undefined) puntaje++;
+      if (mapeo[campo] === undefined || p < prioridad[campo]!) {
+        mapeo[campo] = col;
+        prioridad[campo] = p;
       }
     });
     if (puntaje >= 2 && (mapeo.codigo !== undefined || mapeo.nombre !== undefined) && (!mejor || puntaje > mejor.puntaje)) {

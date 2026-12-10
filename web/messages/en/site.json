@@ -1,1 +1,296 @@
-{}
+{
+  "cifrasNota": "Figures taken from RPTV's website, as of {fecha}. Being verified.",
+  "producciones": {
+    "meta": {
+      "title": "Productions",
+      "description": "Testigo Directo, Impacto Mundo, Impacto Venezuela, Noticias RPTV and Kurda Konducta: Rafael Poveda Televisión's own brands."
+    },
+    "kicker": "Original productions",
+    "title": "Five brands, one way of telling stories",
+    "lead": "Investigations, current affairs, comedy and news made in Bogotá and aired on channels and platforms around the world.",
+    "catalogo": "Productions catalog",
+    "filtros": {
+      "label": "Filter by type",
+      "resultado": "{count, plural, =0 {No productions} one {# production} other {# productions}}"
+    },
+    "tipos": {
+      "todas": "All",
+      "investigacion": "Investigative",
+      "actualidad": "Current affairs",
+      "humor": "Comedy",
+      "agencia": "Agency",
+      "documental": "Documentary"
+    },
+    "cta": {
+      "title": "Have a story that deserves to be told?",
+      "text": "We develop formats for broadcasters and platforms, from research to delivery.",
+      "button": "Pitch a project"
+    }
+  },
+  "ficha": {
+    "pendiente": "To be confirmed",
+    "formato": "Format",
+    "generos": "Genres",
+    "temporadas": "Seasons",
+    "emision": "Where it airs",
+    "estreno": "Premiere",
+    "volver": "All productions",
+    "sinopsis": "Synopsis",
+    "tecnica": "Fact sheet",
+    "creditos": "Credits",
+    "otras": "More from RPTV",
+    "video": {
+      "label": "Video",
+      "pendiente": "Video coming soon",
+      "iframe": "{titulo} video",
+      "reproducir": "Play {titulo} video"
+    },
+    "cta": {
+      "title": "Let's make the next one",
+      "text": "Tell us your idea and we will propose a format, crew and schedule.",
+      "button": "Request a quote"
+    }
+  },
+  "servicios": {
+    "meta": {
+      "title": "Services",
+      "description": "Series and documentary production, live broadcasts, news agency, branded content, post-production and studio rental in Bogotá."
+    },
+    "kicker": "Services",
+    "title": "From format to screen, with a journalist's craft",
+    "lead": "Six services delivered by the same team that makes our shows. You decide how far we go with you.",
+    "indice": "Services on this page",
+    "cotizar": "Get a quote for this",
+    "incluye": "Includes",
+    "proceso": {
+      "kicker": "How we work",
+      "title": "Four stages, one dedicated producer"
+    },
+    "cta": {
+      "title": "Let's talk about your project",
+      "text": "We reply with specific questions and a phased proposal.",
+      "button": "Request a quote"
+    }
+  },
+  "estudio": {
+    "meta": {
+      "title": "Studio and equipment",
+      "description": "TV studio, camera, lens, lighting, audio, drone and editing suite rental in Bogotá, backed by RPTV's technical crew."
+    },
+    "kicker": "Studio and equipment",
+    "title": "The studio where we shoot, ready for your production",
+    "lead": "Studio, gear and editing suites backed by RPTV's technical team. Quotes depend on dates, hours and equipment.",
+    "usos": "Great for",
+    "equipos": {
+      "kicker": "Inventory",
+      "title": "Gear for every stage",
+      "lead": "Rent with or without an operator. We confirm availability and models with your quote.",
+      "nota": "A detailed list of makes and models comes with your quote."
+    },
+    "reserva": {
+      "kicker": "Booking",
+      "title": "How booking works"
+    },
+    "cta": {
+      "title": "Book the studio and gear",
+      "text": "Send us your dates and needs and we will reply with availability and terms.",
+      "button": "Book the studio"
+    }
+  },
+  "agencia": {
+    "meta": {
+      "title": "News agency",
+      "description": "Broadcast-ready news stories distributed to a network of partner outlets and radio stations across Colombia."
+    },
+    "kicker": "News agency",
+    "title": "Your story, reported as news and aired by partner outlets",
+    "lead": "We cover, produce and distribute stories in video, audio and text to a network of outlets and stations nationwide.",
+    "como": {
+      "kicker": "How it works",
+      "title": "From pitch to broadcast in four steps"
+    },
+    "cifras": "The agency network in numbers",
+    "paraQuien": {
+      "kicker": "Who it is for",
+      "title": "Built for anyone who needs coverage"
+    },
+    "noticias": {
+      "title": "Noticias RPTV, the agency's showcase",
+      "button": "See Noticias RPTV"
+    },
+    "cta": {
+      "title": "Bring your story to the network",
+      "text": "Tell us what happened and we will propose a coverage format.",
+      "button": "Request coverage"
+    }
+  },
+  "nosotros": {
+    "meta": {
+      "title": "About",
+      "description": "Rafael Poveda Televisión: a Bogotá production company with 10 Emmy Awards, 2 Simón Bolívar awards and shows aired on 35 channels."
+    },
+    "kicker": "About us",
+    "title": "A production company built by journalists",
+    "lead": "Since 2008 we have told true stories from Bogotá for channels and platforms around the world.",
+    "premios": {
+      "title": "The work speaks through <em>awards</em>",
+      "text": "Recognition for the company's journalism and production.",
+      "emmy": "10 Emmy Awards",
+      "bolivar": "2 Simón Bolívar awards"
+    },
+    "principios": {
+      "kicker": "How we work",
+      "title": "Four principles we never trade away"
+    },
+    "audiencia": "RPTV's reach in numbers",
+    "cta": {
+      "title": "Let's work together",
+      "text": "Production, broadcast, agency or studio: we reply with a concrete proposal.",
+      "button": "Request a quote"
+    }
+  },
+  "academia": {
+    "meta": {
+      "title": "Academy",
+      "description": "Hands-on training in journalism, camera, editing and presenting with the Rafael Poveda Televisión team."
+    },
+    "kicker": "RPTV Academy",
+    "title": "Learn television from the people who make it",
+    "lead": "Hands-on training in our studio and suites, with the team that produces our own shows.",
+    "lineas": {
+      "kicker": "Programs",
+      "title": "What we teach"
+    },
+    "calendario": {
+      "kicker": "Calendar",
+      "title": "Upcoming sessions",
+      "text": "We are putting together the workshop calendar. Leave us your details and we will let you know when registration opens."
+    },
+    "cta": {
+      "title": "Keep me informed",
+      "text": "We also design custom workshops for communications and media teams.",
+      "button": "Request information"
+    }
+  },
+  "trabaja": {
+    "meta": {
+      "title": "Careers",
+      "description": "Send your résumé to Rafael Poveda Televisión: journalism, production, camera, editing, digital and sales."
+    },
+    "kicker": "Careers",
+    "title": "Make television with an award-winning team",
+    "lead": "We are looking for journalists, producers, technicians and creators who want to tell stories with rigor.",
+    "areas": {
+      "kicker": "Teams",
+      "title": "Where you could fit in"
+    },
+    "vacantes": {
+      "title": "Open positions",
+      "text": "When we open a position we will post it here. In the meantime, send us your profile and we will keep you in mind."
+    },
+    "form": {
+      "title": "Send your résumé",
+      "text": "No file uploads: share a link to your portfolio, reel or résumé (Drive, LinkedIn, Vimeo, YouTube or similar)."
+    }
+  },
+  "contacto": {
+    "meta": {
+      "title": "Contact",
+      "description": "Request a quote from Rafael Poveda Televisión: production, live broadcasts, news agency, branded content and studio rental."
+    },
+    "kicker": "Contact",
+    "title": "Tell us about your project",
+    "lead": "The more detail you share, the sharper our proposal will be.",
+    "datos": {
+      "title": "Contact details"
+    },
+    "respuesta": {
+      "title": "What happens next?",
+      "text": "A producer reviews your request and replies by email with questions or an initial proposal."
+    },
+    "form": {
+      "title": "Request a quote",
+      "text": "Fields marked with an asterisk are required."
+    }
+  },
+  "forms": {
+    "opcional": "(optional)",
+    "elegir": "Choose an option",
+    "requeridos": "* Required",
+    "enviando": "Sending...",
+    "enviarCotizacion": "Send request",
+    "enviarHoja": "Send résumé",
+    "consent": "I authorize the processing of my personal data under Rafael Poveda Televisión's <link>data protection policy</link>.",
+    "campos": {
+      "nombre": "Full name",
+      "email": "Email",
+      "telefono": "Phone or WhatsApp",
+      "empresa": "Company or organization",
+      "tipoProyecto": "Project type",
+      "fecha": "Target date",
+      "presupuesto": "Approximate budget",
+      "mensajeCotizacion": "Tell us about your project",
+      "area": "Area of interest",
+      "enlace": "Link to portfolio or résumé",
+      "mensajeHoja": "Tell us about yourself"
+    },
+    "ayudas": {
+      "fecha": "When you would like to shoot, air or deliver.",
+      "presupuesto": "In Colombian pesos. It helps us scope the right proposal.",
+      "mensajeCotizacion": "Goal, audience, length, location and any useful references.",
+      "enlace": "Must start with https://"
+    },
+    "tipos": {
+      "programa": "Show or series",
+      "documental": "Documentary",
+      "transmision": "Live broadcast",
+      "marca": "Branded content",
+      "posproduccion": "Post-production",
+      "alquiler": "Studio and equipment rental",
+      "agencia": "News agency coverage",
+      "academia": "Academy and workshops",
+      "otro": "Other"
+    },
+    "presupuestos": {
+      "por_definir": "Not sure yet",
+      "hasta_20": "Up to COP 20 million",
+      "20_50": "COP 20 to 50 million",
+      "50_150": "COP 50 to 150 million",
+      "mas_150": "Over COP 150 million"
+    },
+    "areas": {
+      "periodismo": "Journalism",
+      "produccion": "Production",
+      "camara": "Camera and lighting",
+      "edicion": "Editing and post",
+      "digital": "Digital content",
+      "comercial": "Sales",
+      "otra": "Other"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "min": "That is too short. Please add a bit more detail.",
+      "max": "That is too long.",
+      "email": "Enter a valid email, for example name@company.com.",
+      "url": "Enter a valid link starting with https://.",
+      "consent": "You need to authorize data processing to send the form.",
+      "option": "Choose an option from the list."
+    },
+    "status": {
+      "validacion": "Please check the highlighted fields.",
+      "limite": "We received several submissions in a row from your connection. Please try again in a few minutes.",
+      "servidor": "We could not save your request right now. Please try again later or email us."
+    },
+    "ok": {
+      "cotizacion": {
+        "titulo": "We got your request",
+        "texto": "Thanks for reaching out. An RPTV producer will review it and reply to the email you provided."
+      },
+      "hoja": {
+        "titulo": "We got your résumé",
+        "texto": "Thanks for your interest in RPTV. We will review it and get in touch if your profile fits an opening."
+      },
+      "otra": "Send another request"
+    }
+  }
+}

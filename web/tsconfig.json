@@ -39,7 +39,9 @@
     ".next-base/types/**/*.ts",
     ".next-base/dev/types/**/*.ts",
     ".next-a1/types/**/*.ts",
-    ".next-a1/dev/types/**/*.ts"
+    ".next-a1/dev/types/**/*.ts",
+    ".next-a2/types/**/*.ts",
+    ".next-a2/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

@@ -48,7 +48,7 @@ export function CatalogoProducciones({ items, tipos }: { items: ItemCatalogo[]; 
         {t("filtros.resultado", { count: visibles.length })}
       </p>
 
-      <motion.ul layout className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+      <motion.ul layout className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-5">
         <AnimatePresence mode="popLayout" initial={false}>
           {visibles.map((p) => (
             <motion.li

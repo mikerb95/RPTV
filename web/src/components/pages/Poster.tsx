@@ -29,8 +29,8 @@ export function Poster({
         className="absolute inset-0 -z-10 opacity-[0.07] mix-blend-overlay"
         style={{ backgroundImage: "repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px)" }}
       />
-      <div className="absolute -right-[18%] top-[12%] -z-10 size-[70%] rounded-full border border-white/15" />
-      <div className="absolute -right-[6%] top-[22%] -z-10 size-[46%] rounded-full border border-white/10" />
+      <div className="absolute -right-[18%] top-[12%] -z-10 aspect-square w-[70%] rounded-full border border-white/15" />
+      <div className="absolute -right-[6%] top-[22%] -z-10 aspect-square w-[46%] rounded-full border border-white/10" />
       <div className="flex h-full flex-col justify-between p-5 md:p-6">
         <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">RPTV</span>
         <div>

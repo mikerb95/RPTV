@@ -1,1 +1,568 @@
-{}
+{
+  "common": {
+    "kicker": "Legal",
+    "pending": "Pending",
+    "toConfirm": "to be confirmed",
+    "fields": {
+      "legalName": "company name",
+      "nit": "tax ID (NIT)",
+      "address": "address for notices",
+      "city": "city",
+      "email": "contact email",
+      "privacyEmail": "data protection email",
+      "phone": "phone number",
+      "siteUrl": "website"
+    },
+    "version": "Version",
+    "effective": "Effective since",
+    "print": "Print or save as PDF",
+    "toc": "In this document",
+    "otherDocs": "Other legal documents",
+    "languageNote": "This document is governed by its Spanish version, which is the only legally binding one. This English version is a courtesy translation."
+  },
+  "index": {
+    "short": "Legal center",
+    "title": "Legal center",
+    "lead": "How we handle your data, the rules for using this site and our accessibility commitment, in clear documents that are easy to print.",
+    "metaDescription": "Data protection policy, privacy notice, terms and conditions, cookies, biometric data and accessibility at Rafael Poveda Televisión.",
+    "docsTitle": "Documents",
+    "read": "Read document",
+    "contactTitle": "Have a question or complaint about your data?",
+    "contactBody": "Write to our data protection inbox. We answer inquiries within 10 business days and complaints within 15 business days, as required by Colombian Law 1581 of 2012.",
+    "reviewNote": "These documents are published as a working draft and are under legal review. Items marked Pending will be completed once RPTV confirms them."
+  },
+  "consent": {
+    "title": "Cookies and analytics",
+    "body": "We use technical cookies so the site works (language, theme and session). With your permission, we would also use analytics to learn which content people watch most.",
+    "policy": "Cookie policy",
+    "accept": "Accept analytics",
+    "reject": "Essential only"
+  },
+  "errors": {
+    "kicker": "Error {code}",
+    "notFound": {
+      "metaTitle": "Page not found",
+      "title": "This scene didn't make the final cut",
+      "body": "The page you're looking for doesn't exist, has moved or never went on air. Check the address or try one of these instead.",
+      "home": "Back to home",
+      "contact": "Contact us",
+      "suggestions": "Maybe you were looking for",
+      "producciones": "Productions",
+      "servicios": "Services",
+      "agencia": "News agency",
+      "legal": "Legal center"
+    },
+    "error": {
+      "title": "We lost the signal",
+      "body": "Something went wrong while loading this page. It has been logged. Please try again in a moment.",
+      "retry": "Try again",
+      "home": "Back to home",
+      "digest": "Reference code"
+    }
+  },
+  "og": {
+    "alt": "Rafael Poveda Televisión: production, broadcasting and journalism from Bogotá",
+    "tagline": "Production, broadcasting and journalism",
+    "place": "Bogotá, Colombia"
+  },
+  "privacidad": {
+    "title": "Personal Data Protection Policy",
+    "short": "Data protection",
+    "lead": "Who processes your data, why, what your rights are and how to exercise them, under Colombian Law 1581 of 2012.",
+    "summary": "Controller, purposes, rights, inquiries and complaints, transfers and validity.",
+    "metaDescription": "Rafael Poveda Televisión's personal data protection policy under Colombian Law 1581 of 2012 and Decree 1074 of 2015.",
+    "sections": [
+      {
+        "id": "marco",
+        "title": "Legal framework and scope",
+        "blocks": [
+          "This policy complies with Article 15 of the Colombian Constitution, Statutory Law 1581 of 2012 and its regulations, Decree 1377 of 2013, now compiled in Chapter 25, Title 2, Part 2, Book 2 of Single Regulatory Decree 1074 of 2015 (Article 2.2.2.25.3.1 et seq.).",
+          "It applies to all personal data that {legalName} collects through this website, by email, by phone, at its premises, on shoots and in its dealings with clients, candidates, employees, suppliers and audiences.",
+          { "note": "Under Article 2(d) of Law 1581, journalistic databases and files and other editorial content are not governed by that law. RPTV's journalistic material is handled under freedom of the press (Article 20 of the Constitution) and the image releases described in section 4." }
+        ]
+      },
+      {
+        "id": "responsable",
+        "title": "Data controller",
+        "blocks": [
+          {
+            "list": [
+              "Company name: {legalName}",
+              "Tax ID (NIT): {nit}",
+              "Domicile: {city}",
+              "Address for notices: {address}",
+              "Data protection email: {privacyEmail}",
+              "Phone: {phone}",
+              "Website: {siteUrl}"
+            ]
+          },
+          "Inquiries and complaints are handled by RPTV's data protection officer, who can be reached at the email above."
+        ]
+      },
+      {
+        "id": "definiciones",
+        "title": "Definitions",
+        "blocks": [
+          "We use the definitions in Article 3 of Law 1581 of 2012 and Article 2.2.2.25.1.3 of Decree 1074 of 2015. The key ones:",
+          {
+            "list": [
+              "Data subject: the individual whose data is processed.",
+              "Personal data: any information that identifies or could identify an individual.",
+              "Sensitive data: data that affects the subject's privacy or whose misuse could lead to discrimination, such as health or biometric data (Article 5).",
+              "Processing: any operation on personal data: collection, storage, use, circulation or deletion.",
+              "Controller: whoever decides on the database and its processing. Here, RPTV.",
+              "Processor: whoever processes data on the controller's behalf, such as a cloud provider.",
+              "Transmission: sharing data with a processor, inside or outside Colombia, so it can process it on the controller's behalf.",
+              "Transfer: sending data to another controller, inside or outside Colombia."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "finalidades",
+        "title": "What data we process and why",
+        "blocks": [
+          "We only ask for the data each purpose needs and never use it for purposes other than those we tell you about.",
+          {
+            "table": {
+              "caption": "Processing purposes by group of data subjects",
+              "head": ["Data subjects", "Data", "Purposes"],
+              "rows": [
+                ["Clients", "Name, company, job title, email, phone, billing details", "Perform production, broadcasting, news agency and studio rental contracts; invoice; handle warranties; send marketing only if you agree."],
+                ["Quotes and contact", "Name, email, phone, company, message, budget and tentative dates", "Answer your request, prepare the quote and follow up. Stored with the version of this policy you accepted."],
+                ["Candidates", "CV, portfolio link, education, experience and contact details", "Current or future hiring processes. If you are not hired, we keep your data for up to 2 years unless you ask us to delete it sooner."],
+                ["Employees", "ID, contact, social security, payroll, entry and exit records and, if you agree, fingerprint", "Perform the employment contract and meet labor, social security, tax and occupational health obligations; track working hours. Biometrics have their own {doc:biometricos}."],
+                ["Suppliers and contractors", "ID, contact, tax and bank details", "Contract, pay and evaluate goods and services; meet accounting and tax obligations."],
+                ["Audiences and community", "Name, email and whatever you share when writing to us or joining open calls and the academy", "Answer messages and manage sign-ups, open calls and training activities."],
+                ["People who appear in productions", "Image, voice, name and testimony", "Record, edit, broadcast, distribute and archive audiovisual content, under the image release signed for each production, or under journalistic rules where they apply."],
+                ["Site visitors", "Technical browsing data and preferences", "Keep the site working and secure. Analytics only with your consent, as explained in the {doc:cookies}."]
+              ]
+            }
+          },
+          { "h3": "Sensitive data and data about children" },
+          "You are not required to provide sensitive data (Article 6 of Law 1581). When we ask for it, we tell you which data it is, why we need it and that answering is optional. Data about children and teenagers is only processed in their best interest and with their legal guardian's authorization (Article 7 of Law 1581 and Article 2.2.2.25.2.9 of Decree 1074 of 2015), for example in productions they take part in."
+        ]
+      },
+      {
+        "id": "autorizacion",
+        "title": "Authorization",
+        "blocks": [
+          "We process your data with your prior, express and informed authorization (Article 9 of Law 1581), except in the cases listed in Article 10, such as public data, medical emergencies or requests from authorities.",
+          "Authorization may be given in writing, orally or through unequivocal conduct, such as ticking the consent box on our forms. We keep proof of each authorization, with the date and the version of this policy accepted."
+        ]
+      },
+      {
+        "id": "derechos",
+        "title": "Your rights",
+        "blocks": [
+          "Under Article 8 of Law 1581 of 2012, as a data subject you may:",
+          {
+            "list": [
+              "Access, update and correct your data, including when it is partial, inaccurate or misleading.",
+              "Request proof of the authorization you gave us.",
+              "Find out, on request, how we have used your data.",
+              "File complaints with the Superintendence of Industry and Commerce (SIC), after first going through the inquiry or complaint process with RPTV (Article 16).",
+              "Revoke your authorization or request deletion of your data, unless there is a legal or contractual duty to keep it.",
+              "Access the personal data we process free of charge."
+            ]
+          },
+          "These rights may be exercised by the data subject, their successors, their representative or attorney, or anyone acting under a stipulation in favor of another (Article 2.2.2.25.4.1 of Decree 1074 of 2015)."
+        ]
+      },
+      {
+        "id": "consultas-reclamos",
+        "title": "Inquiries and complaints",
+        "blocks": [
+          "Write to {privacyEmail} or send a letter to {address}. Include your name, ID number, contact details and what you are requesting.",
+          { "h3": "Inquiries (Article 14 of Law 1581)" },
+          "To find out what data we hold about you. We answer within 10 business days of receipt. If that isn't possible, we tell you why and when we will answer, which will be no more than 5 additional business days.",
+          { "h3": "Complaints (Article 15 of Law 1581)" },
+          "To correct, update or delete data, revoke your authorization or report non-compliance. The process is:",
+          {
+            "ol": [
+              "If the complaint is incomplete, we ask you to complete it within 5 days. If 2 months pass without you doing so, we consider it withdrawn.",
+              "Within 2 business days of receiving the complete complaint, we tag your data as “complaint in progress”.",
+              "We answer within 15 business days from the day after receipt. If that isn't possible, we tell you why and when we will answer, which will be no more than 8 additional business days."
+            ]
+          },
+          { "note": "If you are not satisfied with our answer, you can contact the Superintendence of Industry and Commerce at sic.gov.co." }
+        ]
+      },
+      {
+        "id": "transferencias",
+        "title": "Cloud processors and international transmission",
+        "blocks": [
+          "To run this site and its internal panel we use cloud providers that act as data processors and store data on servers outside Colombia:",
+          {
+            "list": [
+              "Vercel Inc. (United States): website hosting and delivery.",
+              "Neon (Databricks, United States): the database that stores form submissions and the employee panel data."
+            ]
+          },
+          "This is an international data transmission. It is carried out under contracts that require these processors to handle data only on our instructions and with security measures, as permitted by Article 2.2.2.25.5.2 of Decree 1074 of 2015 and in line with Article 26 of Law 1581. By accepting this policy you authorize that transmission.",
+          "We do not sell or assign your data to third parties. We only share it with authorities that request it under the law, or with partners on a production when needed to carry it out and after informing you."
+        ]
+      },
+      {
+        "id": "seguridad",
+        "title": "Security and retention",
+        "blocks": [
+          "We apply technical, human and administrative measures to protect your data: encryption in transit (HTTPS), panel access only with an authorized user and role, a log of panel actions and backups by the database provider.",
+          "We keep data for as long as the purpose it was collected for lasts and, afterwards, for the periods required by labor, accounting, tax and commercial rules. Once that period ends, we delete or anonymize it.",
+          "If a security incident affects your data, we will report it to the SIC as required by its Single Circular and notify you where appropriate."
+        ]
+      },
+      {
+        "id": "rnbd",
+        "title": "National Database Registry",
+        "blocks": [
+          "Registration in the SIC's National Database Registry (RNBD) is mandatory for companies and non-profits with total assets above 100,000 UVT (Article 2.2.2.26.3.1 of Decree 1074 of 2015, as amended by Decree 090 of 2018). When RPTV is required to, it will register its databases and update them every year.",
+          { "note": "{legalName} must confirm whether it exceeds the asset threshold and, if so, the status of its RNBD registration. Pending confirmation." }
+        ]
+      },
+      {
+        "id": "vigencia",
+        "title": "Validity and changes",
+        "blocks": [
+          "This policy is effective from the date shown above. The databases will remain in place for as long as the purposes described apply.",
+          "If we make a substantial change, such as to the controller or the purposes, we will publish it here with a new version and date and, where the law requires, ask for your authorization again (Article 2.2.2.25.2.2 of Decree 1074 of 2015). See also the {doc:aviso-de-privacidad}."
+        ]
+      }
+    ]
+  },
+  "aviso-de-privacidad": {
+    "title": "Privacy Notice",
+    "short": "Privacy notice",
+    "lead": "The short version of how we handle your data, to read in a minute before sending us a form.",
+    "summary": "The essentials: who, why, your rights and where to read the full policy.",
+    "metaDescription": "Rafael Poveda Televisión's privacy notice: controller, purposes, data subject rights and a link to the full policy.",
+    "sections": [
+      {
+        "id": "quien",
+        "title": "Who handles your data",
+        "blocks": [
+          "{legalName}, tax ID {nit}, domiciled in {city}, is the controller of the data you give us. Email: {privacyEmail}.",
+          "This notice complies with Articles 2.2.2.25.3.2 and 2.2.2.25.3.3 of Decree 1074 of 2015 (formerly Articles 14 and 15 of Decree 1377 of 2013)."
+        ]
+      },
+      {
+        "id": "para-que",
+        "title": "What we use it for",
+        "blocks": [
+          {
+            "list": [
+              "Answering your messages, quote requests and service inquiries.",
+              "Managing hiring processes if you send us your CV.",
+              "Performing contracts with clients, suppliers and employees.",
+              "Producing and broadcasting audiovisual content with the corresponding image releases.",
+              "Sending you marketing only if you agree."
+            ]
+          },
+          "Data is stored with cloud providers outside Colombia (Vercel and Neon) acting as data processors."
+        ]
+      },
+      {
+        "id": "derechos",
+        "title": "Your rights",
+        "blocks": [
+          "You can access, update, correct and delete your data, request proof of your authorization, revoke it and file complaints with the Superintendence of Industry and Commerce. Answering questions about sensitive data or data about minors is optional.",
+          "We answer inquiries within 10 business days and complaints within 15 business days."
+        ]
+      },
+      {
+        "id": "politica",
+        "title": "Full policy",
+        "blocks": [
+          "Read the {doc:privacidad} for full details on purposes, procedures and deadlines. It is also available at our premises on request."
+        ]
+      }
+    ]
+  },
+  "terminos": {
+    "title": "Terms and Conditions of Use",
+    "short": "Terms and conditions",
+    "lead": "The rules for using this site and Rafael Poveda Televisión's content.",
+    "summary": "Site use, audiovisual intellectual property, news agency and governing law.",
+    "metaDescription": "Terms and conditions for using the Rafael Poveda Televisión website: intellectual property, news agency, liability and governing law.",
+    "sections": [
+      {
+        "id": "aceptacion",
+        "title": "Acceptance",
+        "blocks": [
+          "This site, {siteUrl}, is operated by {legalName}, tax ID {nit}, domiciled in {city}. By using it you accept these terms. If you don't agree, please don't use it.",
+          "Data messages and forms on this site are valid under Colombian Law 527 of 1999 on electronic commerce."
+        ]
+      },
+      {
+        "id": "uso",
+        "title": "Permitted use of the site",
+        "blocks": [
+          "You may browse, view the content and contact us for personal purposes or to hire our services. You may not:",
+          {
+            "list": [
+              "Try to gain unauthorized access to the internal panel, other people's accounts or the site's infrastructure.",
+              "Send false information, unlawful content or malicious code through the forms.",
+              "Scrape content automatically and at scale, except search engines that respect robots.txt.",
+              "Use the site in ways that affect how it works or the rights of others."
+            ]
+          },
+          "The employee panel is only for people with a user account assigned by RPTV."
+        ]
+      },
+      {
+        "id": "propiedad-intelectual",
+        "title": "Audiovisual intellectual property",
+        "blocks": [
+          "The programs, documentaries, reports, photographs, music, text, logos and other content on this site belong to {legalName} or to third parties who authorized their use. They are protected by Colombian Law 23 of 1982 on copyright, Andean Community Decision 351 of 1993 (Common Regime on Copyright and Related Rights) and Law 1915 of 2018.",
+          "Viewing content here does not grant you any license to reproduce, broadcast, adapt, distribute or make it available to the public. Any of those uses requires RPTV's prior written permission. You may share a link to a page or embed videos using YouTube's official tools, as long as you don't alter the work or its credits.",
+          "Authors' moral rights, such as attribution and the integrity of the work, cannot be waived (Article 30 of Law 23 of 1982 and Article 11 of Decision 351).",
+          "The names “Rafael Poveda Televisión”, “RPTV” and the titles of its programs may not be used without permission."
+        ]
+      },
+      {
+        "id": "agencia",
+        "title": "News agency",
+        "blocks": [
+          "Material from RPTV's news agency (footage, interviews, stories and live feeds) is licensed to media outlets and clients by contract. The contract sets the territory, term, authorized outlets and how credit must be given.",
+          "That material may not be used without a contract in force. When it is used, the credit must read “Rafael Poveda Televisión” or “RPTV” unless the contract says otherwise.",
+          "Journalistic content reflects the information available when it was published. If you spot an error, write to {email} so we can review it and correct it where appropriate."
+        ]
+      },
+      {
+        "id": "terceros",
+        "title": "Third-party content and links",
+        "blocks": [
+          "Some videos are shown with YouTube's player in privacy-enhanced mode (youtube-nocookie.com). When you play them, Google's terms also apply. Links to other sites are provided for reference and we are not responsible for their content."
+        ]
+      },
+      {
+        "id": "responsabilidad",
+        "title": "Liability",
+        "blocks": [
+          "We do our best to keep the site available and its information accurate, but there may be interruptions for maintenance or failures beyond our control. Information about services and equipment is for guidance only: what binds the parties is the accepted quote or the signed contract.",
+          "Nothing in these terms limits your rights under the Colombian Consumer Statute (Law 1480 of 2011) when you act as a consumer."
+        ]
+      },
+      {
+        "id": "datos",
+        "title": "Personal data and cookies",
+        "blocks": [
+          "We process your data under the {doc:privacidad} and use cookies under the {doc:cookies}."
+        ]
+      },
+      {
+        "id": "ley",
+        "title": "Governing law and changes",
+        "blocks": [
+          "These terms are governed by the laws of the Republic of Colombia. Any dispute will first be addressed directly; if that fails, it will go to the competent courts of Bogotá, without prejudice to consumer rights.",
+          "We may update these terms. The version in force is the one published on this page, with its date."
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Cookie Policy",
+    "short": "Cookie policy",
+    "lead": "What this site stores in your browser, why, and how to decide about analytics.",
+    "summary": "Technical cookies, saved preferences and analytics only with your consent.",
+    "metaDescription": "Rafael Poveda Televisión's cookie policy: technical cookies, local storage, panel session and analytics with consent.",
+    "prefsButton": "Change my cookie preferences",
+    "sections": [
+      {
+        "id": "que-son",
+        "title": "What cookies are",
+        "blocks": [
+          "Cookies and local storage are small files or records that a site saves in your browser to remember information between visits.",
+          "Colombia has no specific cookie law. When a cookie can identify you, Law 1581 of 2012 and our {doc:privacidad} apply. That's why we ask for your consent for anything that isn't strictly necessary."
+        ]
+      },
+      {
+        "id": "cuales",
+        "title": "What we use",
+        "blocks": [
+          {
+            "table": {
+              "caption": "Cookies and local storage on this site",
+              "head": ["Name", "Type", "Purpose and duration"],
+              "rows": [
+                ["NEXT_LOCALE", "First-party technical cookie", "Remembers the language you chose (Spanish or English). Session cookie: deleted when you close the browser."],
+                ["theme", "Local storage", "Remembers whether you prefer the light or dark theme. Stays until you clear it."],
+                ["rptv-consentimiento", "Local storage", "Stores your answer to this cookie notice and its date. Stays until you clear or change it."],
+                ["Panel session", "First-party technical cookie, secure and HTTP-only", "Keeps employees signed in to the internal panel. Only created when signing in; ends on sign-out or expiry."],
+                ["Analytics", "Measurement, consent only", "Not active today. If we enable it, it will only load if you accept analytics, and we will list the provider and duration here."]
+              ]
+            }
+          },
+          "Technical cookies don't require consent because without them the site doesn't work as you expect. We don't use advertising or cross-site tracking cookies."
+        ]
+      },
+      {
+        "id": "youtube",
+        "title": "YouTube videos",
+        "blocks": [
+          "Videos are embedded from youtube-nocookie.com, YouTube's privacy-enhanced mode, which doesn't set tracking cookies until you play the video. Once you play it, Google's policies apply."
+        ]
+      },
+      {
+        "id": "decidir",
+        "title": "How to decide",
+        "blocks": [
+          "The first time you visit, we show a notice to accept or reject analytics. You can change your choice at any time with this button:",
+          { "prefs": true },
+          "You can also clear cookies and local storage in your browser settings. If you do, the site will forget your language, your theme and your answer to the notice."
+        ]
+      },
+      {
+        "id": "cambios",
+        "title": "Changes",
+        "blocks": [
+          "If we add new cookies, we'll update this table and, if they require consent, ask you again."
+        ]
+      }
+    ]
+  },
+  "biometricos": {
+    "title": "Biometric Data Processing Authorization",
+    "short": "Biometric data",
+    "lead": "How we use fingerprints for staff time tracking, why it's voluntary and what alternative you have.",
+    "summary": "Fingerprint for attendance: sensitive data, optional consent and a no-fingerprint alternative.",
+    "metaDescription": "Authorization for processing employees' biometric data at Rafael Poveda Televisión, under Articles 5 and 6 of Colombian Law 1581 of 2012.",
+    "sections": [
+      {
+        "id": "alcance",
+        "title": "Who this applies to",
+        "blocks": [
+          "Employees and staff of {legalName} who clock in and out on the biometric reader at our premises.",
+          { "note": "Giving us your fingerprint is voluntary. If you'd rather not, you record your attendance another way, with no consequence for your contract or your evaluation." }
+        ]
+      },
+      {
+        "id": "dato-sensible",
+        "title": "Why a fingerprint is sensitive data",
+        "blocks": [
+          "Article 5 of Law 1581 of 2012 lists biometric data as sensitive data. Article 6 prohibits processing it except, among other cases, when the data subject gives explicit authorization.",
+          "That's why, under Article 2.2.2.25.2.3 of Decree 1074 of 2015, we inform you that you are not required to authorize this processing, which data is sensitive and what we use it for, and we ask for explicit authorization, separate from any other."
+        ]
+      },
+      {
+        "id": "finalidad",
+        "title": "Purpose",
+        "blocks": [
+          "We use your fingerprint only to identify you at the reader when recording your entry and exit times, so we can track working hours, overtime and payroll changes. We don't use it for anything else or share it with third parties."
+        ]
+      },
+      {
+        "id": "como",
+        "title": "How it works and where it's kept",
+        "blocks": [
+          {
+            "list": [
+              "The reader turns your fingerprint into an encrypted numeric template and stores it inside the device itself, at RPTV's premises.",
+              "Neither the image of your fingerprint nor its template is uploaded to the website, the panel or the cloud.",
+              "All the attendance panel receives is your employee number and the date and time of each record, imported from the reader or clocked from the panel.",
+              "Only authorized HR staff manage the reader."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "alternativa",
+        "title": "No-fingerprint alternative",
+        "blocks": [
+          "If you don't authorize the use of your fingerprint, or revoke it, you can record your attendance with a personal code on the reader or with the clock-in button in the employee panel, using your username and password. You have the same rights and treatment as those who use their fingerprint."
+        ]
+      },
+      {
+        "id": "conservacion",
+        "title": "Retention",
+        "blocks": [
+          "We keep your template for as long as you work with RPTV. We delete it from the reader within 30 days of your departure or of revoking your authorization.",
+          "Time records (without biometric data) are kept for as long as labor and social security rules require."
+        ]
+      },
+      {
+        "id": "derechos",
+        "title": "Your rights",
+        "blocks": [
+          "You can access, update and correct your data, request proof of this authorization, revoke it at any time and ask us to delete your template by writing to {privacyEmail} or to HR. The procedure and deadlines are in the {doc:privacidad}."
+        ]
+      },
+      {
+        "id": "modelo",
+        "title": "Authorization form",
+        "blocks": [
+          "Print this form, fill it in and hand it signed to HR. Tick only one option.",
+          { "modelo": true }
+        ]
+      }
+    ],
+    "modelo": {
+      "title": "Authorization for biometric data processing",
+      "intro": "I, the person identified below, declare that Rafael Poveda Televisión informed me that fingerprints are sensitive data, that I am not required to authorize their processing, that their only purpose is tracking entry and exit, that the template is stored only on the reader at the premises, that I have a no-fingerprint alternative and that I may revoke this authorization at any time.",
+      "fields": ["Full name", "ID number", "Job title", "Date", "Email or phone"],
+      "options": [
+        "YES, I authorize the processing of my fingerprint for entry and exit tracking.",
+        "NO, I do not authorize it. I will record my attendance with a personal code or from the employee panel."
+      ],
+      "closing": "I have read the company's Personal Data Protection Policy and understand my rights under Law 1581 of 2012.",
+      "signature": "Data subject's signature"
+    }
+  },
+  "accesibilidad": {
+    "title": "Accessibility Statement",
+    "short": "Accessibility",
+    "lead": "We want anyone to be able to use this site, however they browse.",
+    "summary": "WCAG 2.2 AA target, what we did, known limitations and how to report barriers.",
+    "metaDescription": "Rafael Poveda Televisión's accessibility statement: WCAG 2.2 level AA target and a channel to report barriers.",
+    "sections": [
+      {
+        "id": "compromiso",
+        "title": "Our commitment",
+        "blocks": [
+          "We designed this site aiming to meet the W3C's Web Content Accessibility Guidelines (WCAG) 2.2 level AA.",
+          "Resolution 1519 of 2020 of Colombia's Ministry of Information and Communications Technologies requires WCAG 2.1 AA from public entities and other parties bound by Law 1712 of 2014. RPTV is a private company, but voluntarily adopts that standard, in its latest version, as a guide, together with the spirit of Law 1618 of 2013 on the rights of people with disabilities."
+        ]
+      },
+      {
+        "id": "medidas",
+        "title": "What we did",
+        "blocks": [
+          {
+            "list": [
+              "Semantic structure with ordered headings and a skip-to-content link.",
+              "Full keyboard navigation with focus always visible.",
+              "AA color contrast in both light and dark themes.",
+              "Alternative text on informative images.",
+              "Animations respect the system's “reduce motion” setting.",
+              "Forms with visible labels and errors announced to screen readers.",
+              "Site available in Spanish and English, with printable legal documents.",
+              "Text can be enlarged up to 200% without losing content."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "limitaciones",
+        "title": "Known limitations",
+        "blocks": [
+          "Some archive videos don't yet have full captions or audio description. We're reviewing the catalog to add them, starting with the most-watched productions.",
+          "YouTube players depend on Google and may have barriers outside our control."
+        ]
+      },
+      {
+        "id": "reportar",
+        "title": "Report a barrier",
+        "blocks": [
+          "If something prevents you from using the site, write to {email} with the subject “Accessibility”. Tell us the page, what you were trying to do and, if you like, the technology you use. We reply within 10 business days and, while we fix it, provide the information another way."
+        ]
+      },
+      {
+        "id": "revision",
+        "title": "Review",
+        "blocks": [
+          "This statement was prepared using manual reviews and automated tools. We review it at least once a year or whenever the site changes significantly."
+        ]
+      }
+    ]
+  }
+}

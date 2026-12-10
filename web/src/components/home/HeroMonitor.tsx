@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { timecode } from "./data";
-import { useEnPantalla } from "./useEnPantalla";
+import { useEnPantalla, useReducirMovimiento } from "./useEnPantalla";
 import s from "./home.module.css";
 
 const EASE = [0.2, 0, 0, 1] as const;
@@ -25,7 +25,7 @@ export function HeroMonitor() {
   const rotulos = t.raw("rotulos") as Rotulo[];
   const ref = useRef<HTMLDivElement>(null);
   const tcRef = useRef<HTMLSpanElement>(null);
-  const reducir = useReducedMotion();
+  const reducir = useReducirMovimiento();
   const activo = useEnPantalla(ref) && !reducir;
   const [indice, setIndice] = useState(0);
 
@@ -225,6 +225,9 @@ function Escena() {
           <stop offset="0" stopColor="#2a2118" />
           <stop offset="1" stopColor="#0b0907" />
         </linearGradient>
+        <filter id="hm-difuso" x="-30%" y="-10%" width="160%" height="120%">
+          <feGaussianBlur stdDeviation="28" />
+        </filter>
         <linearGradient id="hm-panel" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fbb040" stopOpacity="0" />
           <stop offset="0.5" stopColor="#fbb040" stopOpacity="0.5" />
@@ -267,7 +270,7 @@ function Escena() {
 
       {/* Foco principal que barre el set. */}
       <g className={s.foco} style={{ mixBlendMode: "screen" }}>
-        <path d="M250 -60 L380 -60 L1180 900 L-200 900 Z" fill="url(#hm-foco)" />
+        <path d="M250 -60 L380 -60 L1180 900 L-200 900 Z" fill="url(#hm-foco)" filter="url(#hm-difuso)" opacity="0.85" />
       </g>
     </svg>
   );
