@@ -84,11 +84,14 @@ async function huellaIp() {
   return createHash("sha256").update(`${sal}:${ip}`).digest("hex").slice(0, 32);
 }
 
-/** Bots: campo trampa lleno o envío en menos de 2 segundos desde que se pintó el formulario. */
-function esBot(form: FormData) {
+/**
+ * Bots: campo trampa lleno, o primer envío en menos de 2 segundos desde que se pintó el formulario.
+ * La prueba de tiempo solo aplica al primer intento: al corregir errores el formulario se vuelve a montar y la marca se reinicia.
+ */
+function esBot(form: FormData, intentoPrevio: number) {
   const trampa = String(form.get("sitio_web") ?? "");
   const desde = Number(form.get("t") ?? 0);
-  return trampa.length > 0 || (desde > 0 && Date.now() - desde < 2000);
+  return trampa.length > 0 || (intentoPrevio === 0 && desde > 0 && Date.now() - desde < 2000);
 }
 
 function valores(form: FormData, campos: string[]) {
@@ -123,7 +126,7 @@ const CAMPOS_HOJA = ["nombre", "email", "telefono", "area", "enlace", "mensaje",
 
 export async function enviarCotizacion(prev: EstadoFormulario, form: FormData): Promise<EstadoFormulario> {
   const intento = prev.intento + 1;
-  if (esBot(form)) return { status: "ok", intento };
+  if (esBot(form, prev.intento)) return { status: "ok", intento };
   const values = valores(form, CAMPOS_COTIZACION);
   const parsed = cotizacionSchema.safeParse({ ...values, idioma: form.get("idioma") });
   if (!parsed.success) return { status: "error", message: "validacion", errors: erroresPorCampo(parsed.error), values, intento };
@@ -157,7 +160,7 @@ export async function enviarCotizacion(prev: EstadoFormulario, form: FormData): 
 
 export async function enviarHojaDeVida(prev: EstadoFormulario, form: FormData): Promise<EstadoFormulario> {
   const intento = prev.intento + 1;
-  if (esBot(form)) return { status: "ok", intento };
+  if (esBot(form, prev.intento)) return { status: "ok", intento };
   const values = valores(form, CAMPOS_HOJA);
   const parsed = hojaDeVidaSchema.safeParse({ ...values, idioma: form.get("idioma") });
   if (!parsed.success) return { status: "error", message: "validacion", errors: erroresPorCampo(parsed.error), values, intento };

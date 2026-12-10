@@ -39,7 +39,7 @@ export async function Hero() {
                 {t("cta")}
                 <ArrowRight aria-hidden size={18} strokeWidth={1.75} />
               </Link>
-              <Link href="/producciones" className={buttonClass("texto")}>
+              <Link href="/producciones" className="text-[15px] font-semibold text-enlace underline decoration-1 underline-offset-4 hover:decoration-2">
                 {t("secondary")}
               </Link>
             </div>
