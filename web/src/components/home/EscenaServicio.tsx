@@ -37,7 +37,7 @@ function Produccion() {
         <text x="16" y="164" fillOpacity="0.55">CAM A  25P</text>
       </g>
       <line x1="0" y1="100" x2="240" y2="100" stroke="#f5f5f4" strokeOpacity="0.15" />
-      <g style={{ transformOrigin: "0px 50px", transformBox: "view-box" }} className={s.claqueta}>
+      <g style={{ transformOrigin: "0% 100%", transformBox: "fill-box" }} className={s.claqueta}>
         <rect x="0" y="22" width="240" height="28" fill="#f5f5f4" />
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <path key={i} d={`M${i * 44 + 8} 22 L${i * 44 + 30} 22 L${i * 44 + 14} 50 L${i * 44 - 8} 50 Z`} fill="#111114" />

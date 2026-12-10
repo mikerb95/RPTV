@@ -101,6 +101,7 @@
 /* Señal satelital que se expande (escena de transmisión en vivo). */
 .onda {
   transform-origin: center;
+  transform-box: fill-box;
   animation: onda 2.4s ease-out infinite;
 }
 @keyframes onda {
