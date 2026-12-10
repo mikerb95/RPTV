@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm";
 import type { NeonHttpDatabase } from "drizzle-orm/neon-http";
 import type * as schema from "@/db/schema";
 import { auditoria, cuentas, limitesTasa, sesiones, usuarios, verificaciones } from "@/db/schema/auth";
-import { bloqueadoHasta, claveBloqueo, limpiarFallos, registrarFallo } from "./bloqueo";
+import { claveBloqueo, claveIp, ipBloqueada, limpiarFallos, registrarFalloIp, registrarIntento } from "./bloqueo";
 
 type DB = NeonHttpDatabase<typeof schema>;
 
@@ -24,8 +24,8 @@ function urlBase() {
  * tanto el servidor de Next (src/lib/auth/server.ts) como el script crear-admin.ts, que corre fuera de Next.
  *
  * - Solo correo y contraseña, sin registro público: las cuentas las crea un admin (src/lib/auth/usuarios.ts).
- * - Límite de tasa en la base para las rutas HTTP de /api/auth y bloqueo por intentos fallidos por correo
- *   (5 fallos en 15 minutos bloquean 15 minutos), que también cubre el acceso desde server actions.
+ * - Límite de tasa en la base para las rutas HTTP de /api/auth y, también para el acceso desde server actions,
+ *   bloqueo por correo (más de 5 intentos en 15 minutos bloquean 15 minutos) y por IP (30 fallos en 15 minutos).
  * - Una cuenta desactivada no puede abrir sesión.
  */
 export function crearAuth(db: DB) {
@@ -84,16 +84,22 @@ export function crearAuth(db: DB) {
       },
     },
     hooks: {
+      // Si un hook "before" lanza el error, Better Auth no corre el "after": un intento bloqueado no se cuenta como fallo.
       before: createAuthMiddleware(async (ctx) => {
         if (ctx.path !== RUTA_INGRESO) return;
-        const hasta = await bloqueadoHasta(db, claveBloqueo(ctx.body?.email));
-        if (hasta) throw new APIError("TOO_MANY_REQUESTS", { message: "BLOQUEADO", code: "BLOQUEADO" });
+        const ip = claveIp(ctx.headers);
+        const bloqueada = ip ? await ipBloqueada(db, ip) : false;
+        const { permitido } = bloqueada ? { permitido: false } : await registrarIntento(db, claveBloqueo(ctx.body?.email));
+        if (!permitido) throw new APIError("TOO_MANY_REQUESTS", { message: "BLOQUEADO", code: "BLOQUEADO" });
       }),
       after: createAuthMiddleware(async (ctx) => {
         if (ctx.path !== RUTA_INGRESO) return;
-        const clave = claveBloqueo(ctx.body?.email);
-        if (ctx.context.newSession) await limpiarFallos(db, clave);
-        else await registrarFallo(db, clave);
+        if (ctx.context.newSession) {
+          await limpiarFallos(db, claveBloqueo(ctx.body?.email));
+          return;
+        }
+        const ip = claveIp(ctx.headers);
+        if (ip) await registrarFalloIp(db, ip);
       }),
     },
     advanced: { database: { generateId: () => crypto.randomUUID() } },

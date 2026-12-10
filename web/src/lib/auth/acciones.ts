@@ -4,9 +4,10 @@ import { headers } from "next/headers";
 import { getLocale } from "next-intl/server";
 import { isAPIError } from "better-auth/api";
 import { z } from "zod";
-import { dbConfigured } from "@/db";
+import { db, dbConfigured } from "@/db";
 import { redirect } from "@/i18n/navigation";
-import { audit, getUser } from "./guard";
+import { claveBloqueo, limpiarFallos, registrarIntento } from "./bloqueo";
+import { audit, getUser, requireUser } from "./guard";
 import { getAuth } from "./server";
 
 export type EstadoIngreso = { error?: "credenciales" | "bloqueado" | "servicio" | "datos"; email?: string };
@@ -40,6 +41,41 @@ export async function ingresar(_prev: EstadoIngreso, formData: FormData): Promis
 
   const locale = await getLocale();
   return redirect({ href: "/panel", locale });
+}
+
+export type EstadoClave = { ok?: boolean; error?: "actual" | "nueva" | "igual" | "servicio" | "bloqueado" };
+
+const esquemaClave = z.object({
+  actual: z.string().min(1).max(128),
+  nueva: z.string().min(12).max(128),
+});
+
+/**
+ * La persona cambia su propia contraseña (por ejemplo, la temporal que le dio el admin).
+ * Pide la actual y cierra sus otras sesiones abiertas.
+ */
+export async function cambiarMiClave(_prev: EstadoClave, formData: FormData): Promise<EstadoClave> {
+  const user = await requireUser();
+  const datos = esquemaClave.safeParse({ actual: formData.get("actual"), nueva: formData.get("nueva") });
+  if (!datos.success) return { error: datos.error.issues.some((i) => i.path[0] === "nueva") ? "nueva" : "actual" };
+  if (datos.data.actual === datos.data.nueva) return { error: "igual" };
+  if (!dbConfigured) return { error: "servicio" };
+  // Mismo límite que el acceso: así esta acción no sirve para adivinar la contraseña de una sesión abierta.
+  const { permitido } = await registrarIntento(db, claveBloqueo(user.email));
+  if (!permitido) return { error: "bloqueado" };
+  try {
+    await getAuth().api.changePassword({
+      body: { currentPassword: datos.data.actual, newPassword: datos.data.nueva, revokeOtherSessions: true },
+      headers: await headers(),
+    });
+  } catch (error) {
+    if (isAPIError(error) && error.statusCode < 500) return { error: "actual" };
+    console.error("[auth] fallo al cambiar la clave:", error instanceof Error ? error.message : error);
+    return { error: "servicio" };
+  }
+  await limpiarFallos(db, claveBloqueo(user.email));
+  await audit({ userId: user.id, accion: "usuario.clavePropia", entidad: "usuario", entidadId: user.id });
+  return { ok: true };
 }
 
 export async function salir() {
