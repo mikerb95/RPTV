@@ -40,7 +40,6 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
         />
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 14, background: "#fbb040" }} />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "72px 80px 90px", width: "100%" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoSrc} width={205} height={180} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 80, lineHeight: 1.02, letterSpacing: -1.5 }}>Rafael Poveda Televisión</div>

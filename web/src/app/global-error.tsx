@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useParams } from "next/navigation";
 import es from "../../messages/es/legal.json";
 import en from "../../messages/en/legal.json";
 import "./globals.css";
@@ -9,15 +10,15 @@ const TEXTOS = { es: es.errors, en: en.errors };
 
 /**
  * Error del layout raíz: reemplaza todo el documento, así que no hay proveedor de idioma ni de tema.
- * El idioma sale de la URL y el tema del localStorage de next-themes (oscuro por defecto).
+ * El idioma sale del parámetro [locale] de la URL y el tema del localStorage de next-themes (oscuro por defecto).
  */
 export default function GlobalError({ error, retry }: { error: unknown; retry: () => void }) {
-  const [locale, setLocale] = useState<"es" | "en">("es");
+  const params = useParams<{ locale?: string }>();
+  const locale = params?.locale === "en" ? "en" : "es";
   const t = TEXTOS[locale];
 
   useEffect(() => {
     console.error(error);
-    if (window.location.pathname.startsWith("/en")) setLocale("en");
     try {
       const tema = localStorage.getItem("theme");
       if (tema === "light" || tema === "dark") document.documentElement.dataset.theme = tema;
@@ -50,7 +51,6 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
                 {t.error.retry}
               </button>
               {/* Recarga completa a propósito: el layout raíz falló y hay que reconstruirlo. */}
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a href={`/${locale}`} className="inline-flex items-center justify-center rounded-xs border border-line-strong px-7 py-3.5 font-semibold text-ink hover:border-ink">
                 {t.error.home}
               </a>

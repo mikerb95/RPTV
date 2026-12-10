@@ -1,0 +1,91 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { clsx } from "clsx";
+import type { JornadaCalculada } from "@/lib/asistencia/calculo/jornada";
+import { diaSemana } from "@/lib/asistencia/calculo/tiempo";
+import { fechaLarga, hm } from "./formato";
+import { Punto, type Tono } from "./ui";
+
+export const TONO_JORNADA: Record<JornadaCalculada["estado"], Tono> = {
+  completa: "disponible",
+  incompleta: "alerta",
+  ausente: "critico",
+  novedad: "uso",
+  descanso: "inactivo",
+  festivo: "inactivo",
+};
+
+/** Calendario mensual (lunes a domingo) con estado y horas de cada día. */
+export async function CalendarioMes({ dias, titulo }: { dias: JornadaCalculada[]; titulo: string }) {
+  const t = await getTranslations("panel.asistencia");
+  const locale = await getLocale();
+  const hoy = new Date(Date.now() - 5 * 3600_000).toISOString().slice(0, 10);
+  const relleno = dias.length ? (diaSemana(dias[0].fecha) + 6) % 7 : 0;
+  const celdas: (JornadaCalculada | null)[] = [...Array(relleno).fill(null), ...dias];
+  while (celdas.length % 7) celdas.push(null);
+  const semanas = Array.from({ length: celdas.length / 7 }, (_, i) => celdas.slice(i * 7, i * 7 + 7));
+  const cab = [1, 2, 3, 4, 5, 6, 0];
+  const extras = (d: JornadaCalculada) => d.extrasDiurnas + d.extrasNocturnas + d.extrasDominicalesDiurnas + d.extrasDominicalesNocturnas;
+  return (
+    <div>
+      <table className="w-full table-fixed border-collapse">
+        <caption className="sr-only">{titulo}</caption>
+        <thead>
+          <tr>
+            {cab.map((d) => (
+              <th key={d} scope="col" className="pb-2 text-left text-[12px] font-semibold uppercase tracking-wide text-ink-muted">
+                {t(`empleados.dias.${d}` as "empleados.dias.0")}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {semanas.map((s, i) => (
+            <tr key={i}>
+              {s.map((d, j) =>
+                d ? (
+                  <td key={j} className="p-0.5 align-top">
+                    <div
+                      className={clsx(
+                        "flex h-full min-h-20 flex-col rounded-sm border p-1.5 text-[12px] md:min-h-24 md:p-2",
+                        d.fecha === hoy ? "border-accion" : "border-line",
+                        d.estado === "descanso" || d.estado === "festivo" ? "bg-surface-sunken" : "bg-surface-raised",
+                        d.fecha > hoy && "opacity-50",
+                      )}
+                    >
+                      <span className="flex items-center justify-between gap-1">
+                        <span className={clsx("font-semibold tabular-nums", d.festivo ? "text-destacado" : "text-ink")}>{Number(d.fecha.slice(8))}</span>
+                        {d.fecha <= hoy && <Punto tono={TONO_JORNADA[d.estado]} />}
+                      </span>
+                      <span className="sr-only">{t("empleado.diaDetalle", { fecha: fechaLarga(d.fecha, locale), estado: t(`estados.${d.estado}`) })}</span>
+                      {d.fecha <= hoy && (
+                        <span aria-hidden className="mt-auto hidden truncate text-ink-muted sm:block">{d.novedad ? t(`novedades.tipos.${d.novedad}` as "novedades.tipos.otro") : t(`estados.${d.estado}`)}</span>
+                      )}
+                      {d.minutosTrabajados > 0 && (
+                        <span className="tabular-nums font-medium text-ink">
+                          {hm(d.minutosTrabajados)}
+                          {extras(d) > 0 && <span className="ml-1 text-estado-alerta">+{hm(extras(d))}</span>}
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                ) : (
+                  <td key={j} />
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <ul aria-label={t("empleado.leyenda")} className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-ink-muted">
+        {(["completa", "incompleta", "ausente", "novedad", "descanso"] as const).map((e) => (
+          <li key={e} className="flex items-center gap-1.5">
+            <Punto tono={TONO_JORNADA[e]} /> {t(`estados.${e}`)}
+          </li>
+        ))}
+        <li className="flex items-center gap-1.5">
+          <span className="font-semibold text-destacado">15</span> {t("estados.festivo")}
+        </li>
+      </ul>
+    </div>
+  );
+}

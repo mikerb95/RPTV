@@ -28,7 +28,7 @@ export async function BandejaSolicitudes({ filas, filtros, nombres }: { filas: S
         </time>
       ),
       nombre: (
-        <div className="min-w-[180px]">
+        <div className="min-w-[150px]">
           <Link
             href={{ pathname: "/panel/solicitudes", query: aQuery(filtros, { id: s.id }) }}
             scroll={false}
@@ -37,6 +37,7 @@ export async function BandejaSolicitudes({ filas, filtros, nombres }: { filas: S
             {s.nombre}
           </Link>
           <p className="truncate text-[13px] text-ink-muted">{s.empresa || s.email}</p>
+          <p className="text-[12px] text-ink-muted md:hidden">{f.dateTime(s.createdAt, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</p>
         </div>
       ),
       tipo: <span className="whitespace-nowrap">{t(`tipos.${s.tipo}`)}</span>,
@@ -54,7 +55,7 @@ export async function BandejaSolicitudes({ filas, filtros, nombres }: { filas: S
     <Tabla
       titulo={t("tabla")}
       columnas={[
-        { clave: "fecha", titulo: t("col.fecha"), ordenable: true, ancho: "120px" },
+        { clave: "fecha", titulo: t("col.fecha"), ordenable: true, ancho: "120px", ocultaEnMovil: true },
         { clave: "nombre", titulo: t("col.nombre"), ordenable: true },
         { clave: "tipo", titulo: t("col.tipo"), ordenable: true, ocultaEnMovil: true },
         { clave: "asunto", titulo: t("col.asunto"), ocultaEnMovil: true },

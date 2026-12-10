@@ -74,7 +74,7 @@ export async function Bitacora({
           <label htmlFor="b-entidad" className="text-[13px] font-semibold">
             {t("entidad")}
           </label>
-          <select id="b-entidad" name="entidad" defaultValue={filtros.entidad ?? ""} className={controlClass}>
+          <select id="b-entidad" name="entidad" defaultValue={filtros.entidad ?? ""} className={clsx(controlClass, "h-10")}>
             <option value="">{t("todas")}</option>
             {entidades.map((e) => (
               <option key={e} value={e}>
@@ -87,7 +87,7 @@ export async function Bitacora({
           <label htmlFor="b-usuario" className="text-[13px] font-semibold">
             {t("usuario")}
           </label>
-          <select id="b-usuario" name="usuario" defaultValue={filtros.usuario ?? ""} className={controlClass}>
+          <select id="b-usuario" name="usuario" defaultValue={filtros.usuario ?? ""} className={clsx(controlClass, "h-10")}>
             <option value="">{t("todos")}</option>
             {usuarios.map((u) => (
               <option key={u.id} value={u.id}>
@@ -100,16 +100,16 @@ export async function Bitacora({
           <label htmlFor="b-desde" className="text-[13px] font-semibold">
             {t("desde")}
           </label>
-          <input id="b-desde" name="desde" type="date" defaultValue={filtros.desde} className={clsx(controlClass, "tabular-nums")} />
+          <input id="b-desde" name="desde" type="date" defaultValue={filtros.desde} className={clsx(controlClass, "h-10 tabular-nums")} />
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="b-hasta" className="text-[13px] font-semibold">
             {t("hasta")}
           </label>
-          <input id="b-hasta" name="hasta" type="date" defaultValue={filtros.hasta} className={clsx(controlClass, "tabular-nums")} />
+          <input id="b-hasta" name="hasta" type="date" defaultValue={filtros.hasta} className={clsx(controlClass, "h-10 tabular-nums")} />
         </div>
         <div className="flex items-center gap-3">
-          <button type="submit" className="h-[42px] rounded-xs bg-accion px-4 text-[14px] font-semibold text-on-accion hover:bg-accion-hover">
+          <button type="submit" className="h-10 rounded-xs bg-accion px-4 text-[14px] font-semibold text-on-accion hover:bg-accion-hover">
             {t("aplicar")}
           </button>
           {hayFiltros && (

@@ -33,7 +33,7 @@ export async function TableroInicio({ datos: d }: { datos: DatosInicio }) {
   return (
     <>
       <header className="mb-8 border-b border-line pb-6">
-        <p className="text-[13px] font-medium capitalize text-ink-muted">{f.dateTime(ahora, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+        <p className="text-[13px] font-medium text-ink-muted first-letter:uppercase">{f.dateTime(ahora, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
         <h1 className="mt-1 font-serif text-4xl leading-tight tracking-[-0.01em] md:text-5xl">
           {t(`inicio.saludo.${saludo}`)}, <span className="italic text-destacado">{d.nombre.split(" ")[0]}</span>
         </h1>
@@ -45,7 +45,7 @@ export async function TableroInicio({ datos: d }: { datos: DatosInicio }) {
           <h2 id="ini-indicadores" className="sr-only">
             {t("inicio.indicadores")}
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {d.verSolicitudes && (
               <Indicador
                 rotulo={t("inicio.nuevas")}
