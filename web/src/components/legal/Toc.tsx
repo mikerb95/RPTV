@@ -45,7 +45,7 @@ export function Toc({ items, label }: { items: { id: string; title: string }[]; 
         </nav>
       </details>
       <nav aria-label={label} className="sticky top-28 hidden max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 lg:block print:hidden">
-        <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">{label}</p>
+        <p className="mb-3 px-2 text-sm font-semibold text-ink-muted">{label}</p>
         {list}
       </nav>
     </>

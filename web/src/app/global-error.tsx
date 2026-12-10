@@ -36,8 +36,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
             style={{ background: "radial-gradient(circle, rgba(251,176,64,.55), rgba(251,176,64,0) 65%)" }}
           />
           <div className="relative mx-auto w-full max-w-[1280px]">
-            <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-destacado">
-              <span aria-hidden className="size-2 rounded-full bg-envivo" />
+            <p className="mb-5 flex items-center gap-2 text-sm font-semibold text-destacado">
               {t.kicker.replace("{code}", "500")}
             </p>
             <h1 className="max-w-3xl font-titular text-5xl leading-[1.04] text-balance md:text-7xl">{t.error.title}</h1>

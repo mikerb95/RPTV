@@ -1,3 +1,4 @@
+import { aniosTrayectoria } from "@/lib/site-config";
 import type { L } from "./types";
 
 /**
@@ -13,7 +14,7 @@ export const cifrasEmpresa: Cifra[] = [
   { valor: "10", texto: { es: "premios Emmy", en: "Emmy Awards" } },
   { valor: "2", texto: { es: "premios Simón Bolívar", en: "Simón Bolívar journalism awards" } },
   { valor: "35", texto: { es: "canales emiten Testigo Directo", en: "channels air Testigo Directo" }, pendiente: true },
-  { valor: "17", texto: { es: "años de trayectoria", en: "years on air" } },
+  { valor: String(aniosTrayectoria()), texto: { es: "años de trayectoria", en: "years on air" } },
 ];
 
 export const cifrasAudiencia: Cifra[] = [

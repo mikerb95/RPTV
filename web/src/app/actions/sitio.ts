@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { z } from "zod";
+import { and, count, eq, gt, sql } from "drizzle-orm";
 import { db, dbConfigured } from "@/db";
 import { solicitudes, type NuevaSolicitud } from "@/db/schema/sitio";
 import { POLITICA_DATOS_VERSION } from "@/lib/legal";
@@ -59,22 +60,36 @@ const hojaDeVidaSchema = z.object({
   mensaje: texto(10, 2000),
 });
 
-/* Límite básico de reenvíos por IP: 5 envíos cada 10 minutos por instancia. */
-const VENTANA_MS = 10 * 60 * 1000;
+/*
+ * Límite de envíos por IP: 5 cada 10 minutos. Se cuenta en la base (las solicitudes guardan una huella
+ * de la IP), así vale para todas las instancias de Vercel y no solo para la que atiende la petición.
+ * Si la base no responde, cae a un contador en memoria para no dejar el formulario sin freno.
+ */
+const VENTANA_MIN = 10;
 const MAX_ENVIOS = 5;
 const envios = new Map<string, number[]>();
 
-function superaLimite(clave: string) {
+function superaLimiteLocal(clave: string) {
   const ahora = Date.now();
-  const recientes = (envios.get(clave) ?? []).filter((t) => ahora - t < VENTANA_MS);
-  if (recientes.length >= MAX_ENVIOS) {
-    envios.set(clave, recientes);
-    return true;
-  }
+  const recientes = (envios.get(clave) ?? []).filter((t) => ahora - t < VENTANA_MIN * 60_000);
+  if (recientes.length >= MAX_ENVIOS) return true;
   recientes.push(ahora);
   envios.set(clave, recientes);
   if (envios.size > 5000) envios.clear();
   return false;
+}
+
+async function superaLimite(clave: string) {
+  if (!dbConfigured) return superaLimiteLocal(clave);
+  try {
+    const [fila] = await db
+      .select({ n: count() })
+      .from(solicitudes)
+      .where(and(eq(solicitudes.ipHash, clave), gt(solicitudes.createdAt, sql`now() - make_interval(mins => ${VENTANA_MIN})`)));
+    return Number(fila?.n ?? 0) >= MAX_ENVIOS;
+  } catch {
+    return superaLimiteLocal(clave);
+  }
 }
 
 async function huellaIp() {
@@ -132,7 +147,7 @@ export async function enviarCotizacion(prev: EstadoFormulario, form: FormData): 
   if (!parsed.success) return { status: "error", message: "validacion", errors: erroresPorCampo(parsed.error), values, intento };
 
   const ipHash = await huellaIp();
-  if (superaLimite(ipHash)) return { status: "error", message: "limite", values, intento };
+  if (await superaLimite(ipHash)) return { status: "error", message: "limite", values, intento };
 
   const d = parsed.data;
   try {
@@ -166,7 +181,7 @@ export async function enviarHojaDeVida(prev: EstadoFormulario, form: FormData): 
   if (!parsed.success) return { status: "error", message: "validacion", errors: erroresPorCampo(parsed.error), values, intento };
 
   const ipHash = await huellaIp();
-  if (superaLimite(ipHash)) return { status: "error", message: "limite", values, intento };
+  if (await superaLimite(ipHash)) return { status: "error", message: "limite", values, intento };
 
   const d = parsed.data;
   try {

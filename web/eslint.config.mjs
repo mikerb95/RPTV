@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // Compilaciones paralelas (NEXT_DIST_DIR=.next-xx).
+    ".next-*/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

@@ -47,7 +47,6 @@ export default async function AgenciaPage({ params }: PageProps<"/[locale]/agenc
           {paraQuien.map((p) => (
             <StaggerItem key={p.titulo.es} className="h-full rounded-xs bg-surface-raised p-8">
               <h3 className="flex items-center gap-3 text-xl font-semibold">
-                <span aria-hidden className="size-2 rounded-full bg-destacado" />
                 {pick(p.titulo, locale)}
               </h3>
               <p className="mt-3 text-[15px] text-ink-muted">{pick(p.texto, locale)}</p>

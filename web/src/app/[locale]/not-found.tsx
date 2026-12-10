@@ -36,8 +36,7 @@ export default async function NotFound() {
             404
           </div>
           <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
-            <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-destacado">
-              <span aria-hidden className="size-2 rounded-full bg-envivo motion-safe:animate-pulse" />
+            <p className="mb-5 flex items-center gap-2 text-sm font-semibold text-destacado">
               {t("kicker", { code: 404 })}
             </p>
             <h1 className="max-w-3xl font-titular text-5xl leading-[1.04] tracking-[-0.015em] text-balance md:text-7xl">{t("notFound.title")}</h1>
@@ -49,7 +48,7 @@ export default async function NotFound() {
           </div>
         </section>
         <nav aria-labelledby="sugerencias-t" className="mx-auto max-w-[1280px] px-5 py-14 md:px-8 md:py-20">
-          <h2 id="sugerencias-t" className="mb-6 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">{t("notFound.suggestions")}</h2>
+          <h2 id="sugerencias-t" className="mb-6 text-sm font-semibold text-ink-muted">{t("notFound.suggestions")}</h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SUGERENCIAS.map((s) => (
               <li key={s.href}>
@@ -57,7 +56,6 @@ export default async function NotFound() {
                   href={s.href}
                   className="flex items-center gap-3 rounded-md border border-line bg-surface-raised px-5 py-4 font-titular text-xl transition-colors hover:border-line-strong hover:text-destacado"
                 >
-                  <span aria-hidden className="size-2 rounded-full bg-ambar" />
                   {t(`notFound.${s.key}`)}
                 </Link>
               </li>

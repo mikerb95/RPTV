@@ -33,7 +33,7 @@ export default async function NovedadesPage({ params }: PageProps<"/[locale]/pan
       ) : !gestion && !user.empleadoId ? (
         <EstadoBase motivo="sinFicha" />
       ) : (
-        <div className="grid gap-8 2xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 2xl:grid-cols-[minmax(0,1fr)_24rem]">
           <section aria-label={t("titulo")}>
             <TablaNovedades
               gestion={gestion}

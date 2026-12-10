@@ -64,7 +64,7 @@ export function DetalleSolicitud({
         </div>
 
         <section aria-labelledby="det-mensaje">
-          <h3 id="det-mensaje" className="mb-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
+          <h3 id="det-mensaje" className="mb-2 text-[13px] font-semibold text-ink-muted">
             {t("detalle.mensaje")}
           </h3>
           {s.asunto && <p className="mb-1 font-semibold">{etiquetaAsunto(ts, s.tipo, s.asunto)}</p>}
@@ -72,7 +72,7 @@ export function DetalleSolicitud({
         </section>
 
         <section aria-labelledby="det-datos">
-          <h3 id="det-datos" className="mb-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
+          <h3 id="det-datos" className="mb-1 text-[13px] font-semibold text-ink-muted">
             {t("detalle.datos")}
           </h3>
           <dl className="divide-y divide-line">

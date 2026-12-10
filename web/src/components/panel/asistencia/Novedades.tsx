@@ -77,7 +77,7 @@ export function TablaNovedades({ novedades, gestion }: { novedades: NovedadVista
   const visibles = novedades.filter((n) => filtro === "todos" || n.estado === filtro);
   return (
     <div>
-      <div role="group" aria-label={t("comun.filtrar")} className="mb-3 inline-flex rounded-sm border border-line bg-surface-raised p-0.5">
+      <div role="group" aria-label={t("comun.filtrar")} className="mb-3 inline-flex max-w-full flex-wrap rounded-sm border border-line bg-surface-raised p-0.5">
         {(["todos", "pendiente", "aprobada", "rechazada"] as const).map((v) => (
           <button key={v} type="button" aria-pressed={filtro === v} onClick={() => setFiltro(v)} className={clsx("rounded-xs px-3 py-1.5 text-[14px] font-medium", filtro === v ? "bg-accion text-on-accion" : "text-ink-muted hover:text-ink")}>
             {v === "todos" ? t("comun.todos") : t(`novedades.estados.${v}`)}

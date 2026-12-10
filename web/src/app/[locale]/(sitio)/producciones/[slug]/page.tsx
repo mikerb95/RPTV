@@ -84,7 +84,7 @@ export default async function FichaPage({ params }: PageProps<"/[locale]/producc
 
         <aside aria-labelledby="ficha-tecnica" className="flex flex-col gap-10">
           <Reveal>
-            <h2 id="ficha-tecnica" className="text-xs font-semibold uppercase tracking-[0.16em] text-destacado">
+            <h2 id="ficha-tecnica" className="text-sm font-semibold text-destacado">
               {t("ficha.tecnica")}
             </h2>
             <dl className="mt-5 divide-y divide-line border-y border-line">
@@ -97,11 +97,11 @@ export default async function FichaPage({ params }: PageProps<"/[locale]/producc
             </dl>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-destacado">{t("ficha.creditos")}</h2>
+            <h2 className="text-sm font-semibold text-destacado">{t("ficha.creditos")}</h2>
             <dl className="mt-5 flex flex-col gap-4">
               {p.creditos.map((c) => (
                 <div key={c.nombre + c.rol.es}>
-                  <dt className="text-[13px] uppercase tracking-[0.08em] text-ink-muted">{pick(c.rol, locale)}</dt>
+                  <dt className="text-[13px] text-ink-muted">{pick(c.rol, locale)}</dt>
                   <dd className="font-titular text-xl">{c.nombre}</dd>
                 </div>
               ))}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion } from "motion/react";
 import { AlertCircle, Loader2, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -70,15 +69,13 @@ export function PieFormulario({ state, pending, enviar }: { state: EstadoFormula
     <div className="flex flex-col gap-5">
       <div aria-live="assertive" role="status">
         {aviso && (
-          <motion.p
+          <p
             key={state.intento}
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex items-start gap-2 rounded-xs bg-estado-critico-fondo px-4 py-3 text-[15px] text-estado-critico"
+            className="entrar flex items-start gap-2 rounded-xs bg-estado-critico-fondo px-4 py-3 text-[15px] text-estado-critico"
           >
             <AlertCircle aria-hidden size={20} className="mt-0.5 shrink-0" />
             {aviso}
-          </motion.p>
+          </p>
         )}
       </div>
       <div className="flex flex-wrap items-center gap-4">
@@ -108,24 +105,21 @@ export function Confirmacion({ titulo, texto, otra, onOtra }: { titulo: string; 
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => ref.current?.focus(), []);
   return (
-    <motion.div
+    <div
       ref={ref}
       tabIndex={-1}
       role="status"
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.2, 0, 0, 1] }}
-      className="flex flex-col items-start gap-5 rounded-xs bg-surface-raised p-8 outline-none md:p-12"
+      className="entrar flex flex-col items-start gap-5 rounded-xs bg-surface-raised p-8 outline-none md:p-12"
     >
       <svg viewBox="0 0 64 64" className="size-16 text-destacado" aria-hidden>
-        <motion.circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" strokeWidth="2.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, ease: [0.2, 0, 0, 1] }} />
-        <motion.path d="M20 33 l8 8 l16 -18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: 0.55, ease: [0.2, 0, 0, 1] }} />
+        <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" strokeWidth="2.5" pathLength={1} className="trazar" />
+        <path d="M20 33 l8 8 l16 -18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="trazar [animation-delay:550ms] [animation-duration:450ms]" />
       </svg>
       <h3 className="font-titular text-3xl leading-tight md:text-4xl">{titulo}</h3>
       <p className="max-w-prose text-lg text-ink-muted">{texto}</p>
       <button type="button" onClick={onOtra} className={buttonClass("texto")}>
         {otra}
       </button>
-    </motion.div>
+    </div>
   );
 }

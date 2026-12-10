@@ -34,7 +34,7 @@ export function MenuPanel({ entradas, compacto = false, onNavegar }: { entradas:
             <span className="sr-only">{t(`grupos.${g}`)}</span>
           ) : (
             g !== "general" && (
-              <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted/80">{t(`grupos.${g}`)}</p>
+              <p className="mb-1.5 px-3 text-[13px] font-semibold text-ink-muted/80">{t(`grupos.${g}`)}</p>
             )
           )}
           <ul className="flex flex-col gap-0.5">
@@ -56,7 +56,6 @@ export function MenuPanel({ entradas, compacto = false, onNavegar }: { entradas:
                   >
                     <Icono aria-hidden size={18} className={clsx("shrink-0", actual ? "text-destacado" : "text-ink-muted group-hover:text-ink")} />
                     <span className={compacto ? "sr-only" : "truncate"}>{t(e.clave)}</span>
-                    {actual && !compacto && <span aria-hidden className="ml-auto size-1.5 rounded-full bg-ambar" />}
                   </Link>
                 </li>
               );

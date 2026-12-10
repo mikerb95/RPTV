@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { and, count, countDistinct, eq, gte, sql } from "drizzle-orm";
+import { and, count, gte, sql } from "drizzle-orm";
 import { db, dbConfigured } from "@/db";
-import { empleados, jornadas, marcaciones } from "@/db/schema/asistencia";
-import { requireUser } from "@/lib/auth/guard";
+import { jornadas } from "@/db/schema/asistencia";
+import { alcanceUsuario, calcularEmpleados, hoyBogota, listarEmpleados } from "@/lib/asistencia/datos";
+import { minutosLocales, sumarDias } from "@/lib/asistencia/calculo/tiempo";
+import { estadoTablero, jornadaDelTablero, resumenTablero } from "@/lib/asistencia/tablero";
+import { empleadoAVista } from "@/lib/asistencia/vista";
+import { requireUser, type SessionUser } from "@/lib/auth/guard";
 import { menuPara, ROLES_SOLICITUDES } from "@/lib/auth/roles";
 import { TableroInicio } from "@/components/panel/shell/TableroInicio";
 import { contarNuevas, ultimasSolicitudes } from "./solicitudes/_datos";
@@ -15,29 +19,32 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/panel">)
 }
 
 /**
- * Indicadores de asistencia del día (módulo del Agente 3). Si las tablas aún no existen o no hay
- * empleados cargados, devuelve null y el tablero muestra "pendiente de datos".
+ * Indicadores de asistencia del día. Usa el mismo cálculo que el tablero de asistencia (turnos nocturnos
+ * incluidos) para que las dos pantallas den la misma cifra. Si no hay tablas o empleados, devuelve null.
  */
-async function indicadoresAsistencia(): Promise<{ presentes: number | null; activos: number | null; alertas: number | null }> {
+async function indicadoresAsistencia(user: SessionUser): Promise<{ presentes: number | null; activos: number | null; alertas: number | null }> {
   const vacio = { presentes: null, activos: null, alertas: null };
   if (!dbConfigured) return vacio;
   try {
-    const inicioHoy = sql`(date_trunc('day', now() at time zone 'America/Bogota') at time zone 'America/Bogota')`;
+    const hoy = hoyBogota();
+    const ahoraMin = minutosLocales(new Date());
     const haceUnaSemana = sql`((now() at time zone 'America/Bogota')::date - 7)`;
-    const [[act], [pres], [ale]] = await Promise.all([
-      db.select({ n: count() }).from(empleados).where(eq(empleados.activo, true)),
-      db
-        .select({ n: countDistinct(marcaciones.empleadoId) })
-        .from(marcaciones)
-        .where(and(gte(marcaciones.instante, inicioHoy), eq(marcaciones.anulada, false))),
+    const lista = await listarEmpleados(await alcanceUsuario(user));
+    if (lista.length === 0) return vacio;
+    const [calculos, [ale]] = await Promise.all([
+      calcularEmpleados(lista, sumarDias(hoy, -1), hoy),
       db
         .select({ n: count() })
         .from(jornadas)
         .where(and(gte(jornadas.fecha, haceUnaSemana), sql`jsonb_array_length(${jornadas.alertas}) > 0`)),
     ]);
-    const activos = Number(act?.n ?? 0);
-    if (activos === 0) return vacio;
-    return { presentes: Number(pres?.n ?? 0), activos, alertas: Number(ale?.n ?? 0) };
+    const estados = calculos.flatMap(({ empleado, dias }) => {
+      const horario = empleadoAVista(empleado, false).horario;
+      const d = jornadaDelTablero(dias, horario, hoy, ahoraMin);
+      return d ? [estadoTablero(d, horario, ahoraMin)] : [];
+    });
+    const { presentes, conTurno } = resumenTablero(estados);
+    return { presentes, activos: conTurno, alertas: Number(ale?.n ?? 0) };
   } catch {
     return vacio;
   }
@@ -55,7 +62,7 @@ export default async function PanelInicioPage({ params }: PageProps<"/[locale]/p
   const [nuevas, ultimas, asistencia] = await Promise.all([
     verSolicitudes ? contarNuevas() : Promise.resolve(null),
     verSolicitudes ? ultimasSolicitudes(5) : Promise.resolve(null),
-    verAsistencia ? indicadoresAsistencia() : Promise.resolve({ presentes: null, activos: null, alertas: null }),
+    verAsistencia ? indicadoresAsistencia(user) : Promise.resolve({ presentes: null, activos: null, alertas: null }),
   ]);
 
   return (

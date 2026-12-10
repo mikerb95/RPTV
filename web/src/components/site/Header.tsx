@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routing";
@@ -22,16 +21,30 @@ export const NAV: { href: StaticPathname; key: string }[] = [
 export function Header() {
   const t = useTranslations("common.nav");
   const pathname = usePathname();
-  const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const abierto = useRef(open);
+  useEffect(() => {
+    abierto.current = open;
+  }, [open]);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setSolid(y > 24);
-    setHidden(y > 320 && y > prev && !open);
-  });
+  // Un solo listener pasivo, resuelto por cuadro: sin librería de animación.
+  useEffect(() => {
+    let prev = window.scrollY;
+    let raf = 0;
+    const leer = () => {
+      raf = 0;
+      const y = window.scrollY;
+      setSolid(y > 24);
+      setHidden(y > 320 && y > prev && !abierto.current);
+      prev = y;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(leer); };
+    leer();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -47,11 +60,8 @@ export function Header() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <motion.header
-      initial={false}
-      animate={{ y: hidden ? "-100%" : "0%" }}
-      transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color,border-color,backdrop-filter] duration-300 ease-[cubic-bezier(.2,0,0,1)] ${hidden ? "-translate-y-full" : ""} ${
         solid || open ? "border-b border-line bg-surface/85 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
@@ -70,9 +80,7 @@ export function Header() {
                   className="relative py-2 text-ink transition-colors hover:text-destacado aria-[current=page]:text-destacado"
                 >
                   {t(item.key)}
-                  {isActive(item.href) && (
-                    <motion.span layoutId="nav-underline" className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-ambar" />
-                  )}
+                  {isActive(item.href) && <span className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-ambar" />}
                 </Link>
               </li>
             ))}
@@ -101,26 +109,15 @@ export function Header() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.nav
+      {open && (
+          <nav
             id="menu-movil"
             aria-label={t("label")}
-            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
-            className="h-[calc(100dvh-72px)] overflow-y-auto bg-surface px-5 pb-10 lg:hidden"
+            className="entrar h-[calc(100dvh-72px)] [--entrar-y:-8px] overflow-y-auto bg-surface px-5 pb-10 lg:hidden"
           >
             <ul className="flex flex-col pt-4">
               {[...NAV, { href: "/contacto" as const, key: "contacto" }].map((item, i) => (
-                <motion.li
-                  key={item.href}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 + i * 0.04, duration: 0.3 }}
-                  className="border-b border-line"
-                >
+                <li key={item.href} className="entrar border-b border-line" style={{ animationDelay: `${50 + i * 40}ms` }}>
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
@@ -129,13 +126,12 @@ export function Header() {
                   >
                     {t(item.key)}
                   </Link>
-                </motion.li>
+                </li>
               ))}
             </ul>
             <LocaleSwitcher className="mt-8 text-base" />
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </motion.header>
+          </nav>
+      )}
+    </header>
   );
 }

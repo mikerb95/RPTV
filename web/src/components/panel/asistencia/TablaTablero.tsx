@@ -33,7 +33,7 @@ export function TablaTablero({ filas, enlazar }: { filas: FilaTablero[]; enlazar
   );
   return (
     <>
-      <div role="group" aria-label={t("tablero.filtros.etiqueta")} className="mb-3 inline-flex rounded-sm border border-line bg-surface-raised p-0.5">
+      <div role="group" aria-label={t("tablero.filtros.etiqueta")} className="mb-3 inline-flex max-w-full flex-wrap rounded-sm border border-line bg-surface-raised p-0.5">
         {(["todos", "alerta", "faltan"] as const).map((v) => (
           <button
             key={v}

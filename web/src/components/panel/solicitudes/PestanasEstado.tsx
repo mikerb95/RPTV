@@ -3,13 +3,6 @@ import { clsx } from "clsx";
 import { Link } from "@/i18n/navigation";
 import { aQuery, TONO_ESTADO, type Filtros } from "./tonos";
 
-const PUNTO = {
-  alerta: "bg-estado-alerta",
-  uso: "bg-estado-uso",
-  disponible: "bg-estado-disponible",
-  inactivo: "bg-estado-inactivo",
-} as const;
-
 /** Pestañas por estado con su conteo (los demás filtros se conservan). */
 export async function PestanasEstado({ filtros, conteos }: { filtros: Filtros; conteos: Record<keyof typeof TONO_ESTADO, number> }) {
   const t = await getTranslations("panel.solicitudes");
@@ -19,7 +12,7 @@ export async function PestanasEstado({ filtros, conteos }: { filtros: Filtros; c
     ...(Object.keys(TONO_ESTADO) as (keyof typeof TONO_ESTADO)[]).map((e) => ({ clave: e, label: t(`estados.${e}`), n: conteos[e] })),
   ];
   return (
-    <nav aria-label={t("porEstado")} className="-mx-1 mb-4 overflow-x-auto">
+    <nav aria-label={t("porEstado")} className="-mx-1 mb-4 relative overflow-x-auto">
       <ul className="flex min-w-max gap-1 px-1">
         {items.map((it) => {
           const actual = (filtros.estado ?? undefined) === it.clave;
@@ -33,7 +26,6 @@ export async function PestanasEstado({ filtros, conteos }: { filtros: Filtros; c
                   actual ? "border-ink bg-ink text-surface" : "border-line text-ink-muted hover:border-line-strong hover:text-ink",
                 )}
               >
-                {it.clave && <span aria-hidden className={clsx("size-1.5 rounded-full", PUNTO[TONO_ESTADO[it.clave] as keyof typeof PUNTO])} />}
                 {it.label}
                 <span className={clsx("tabular-nums text-[13px]", actual ? "text-surface/70" : "text-ink-muted")}>{it.n}</span>
               </Link>

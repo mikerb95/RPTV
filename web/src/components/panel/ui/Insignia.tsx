@@ -16,7 +16,6 @@ export function Insignia({ tono = "inactivo", children, className }: { tono?: To
   const t = TONOS[tono];
   return (
     <span className={clsx("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13px] font-medium leading-5", t.caja, className)}>
-      <span aria-hidden className={clsx("size-1.5 rounded-full", t.punto)} />
       {children}
     </span>
   );

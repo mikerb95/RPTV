@@ -1,6 +1,6 @@
 import type { HorarioCalculo, JornadaCalculada } from "./calculo/jornada";
 import { duracionTurno } from "./calculo/jornada";
-import { horaAMinutos, inicioDia } from "./calculo/tiempo";
+import { horaAMinutos, inicioDia, sumarDias, type FechaISO } from "./calculo/tiempo";
 
 /** Estado de una persona en el tablero del día (puro: lo usan la página y la vista de demostración). */
 export type EstadoTablero = "presente" | "salio" | "pendiente" | "sinLlegar" | "novedad" | "descanso" | "incompleta";
@@ -32,3 +32,22 @@ export const TONO_TABLERO: Record<EstadoTablero, "disponible" | "uso" | "alerta"
   descanso: "inactivo",
   incompleta: "alerta",
 };
+
+/**
+ * Jornada que el tablero muestra para una persona en la fecha dada. Un turno nocturno que empezó ayer
+ * sigue siendo "el de hoy" hasta 2 h después de su salida. La usan el tablero y el inicio del panel,
+ * para que los dos cuenten igual.
+ */
+export function jornadaDelTablero(dias: JornadaCalculada[], horario: HorarioCalculo | null, fecha: FechaISO, ahoraMin: number): JornadaCalculada | undefined {
+  const ayer = dias.find((x) => x.fecha === sumarDias(fecha, -1));
+  const sigueAyer = horario?.cruzaMedianoche && ayer && ayer.entrada !== null && ahoraMin < inicioDia(fecha) + horaAMinutos(horario.horaSalida) + 120;
+  return sigueAyer ? ayer : dias.find((x) => x.fecha === fecha);
+}
+
+/** Presentes hoy (llegaron, aunque ya hayan salido) sobre quienes tienen turno hoy. */
+export function resumenTablero(estados: EstadoTablero[]) {
+  return {
+    presentes: estados.filter((e) => e === "presente" || e === "salio" || e === "incompleta").length,
+    conTurno: estados.filter((e) => e !== "descanso").length,
+  };
+}

@@ -98,18 +98,13 @@ de sus URL antiguas a las nuevas antes de cambiar el DNS.
 
 `vercel.ts` aplica HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`,
 `Permissions-Policy` (permite autoplay y pantalla completa solo a
-`youtube-nocookie.com`) y una Content Security Policy en modo
-**Report-Only**.
+`youtube-nocookie.com`) y una Content Security Policy **aplicada**.
 
-Está en Report-Only porque Next.js y next-themes usan scripts en línea.
-Para aplicarla:
-
-1. Despliega y navega todo el sitio y el panel con la consola abierta.
-   Cualquier recurso bloqueado aparece como aviso de CSP.
-2. Agrega a la lista los orígenes legítimos que falten (por ejemplo, la
-   analítica si se activa).
-3. Cambia la clave `Content-Security-Policy-Report-Only` por
-   `Content-Security-Policy`.
+Se verificó navegando el sitio y el panel desplegados sin avisos de CSP en la
+consola. Si se agrega un servicio externo (por ejemplo, analítica), hay que
+sumar su origen a la lista de `vercel.ts` antes de publicarlo, o quedará
+bloqueado. Para probar un cambio sin riesgo, se puede volver temporalmente a
+la clave `Content-Security-Policy-Report-Only`.
 
 Para una CSP estricta sin `'unsafe-inline'` habría que generar un nonce
 por petición en `src/proxy.ts`, lo que vuelve dinámicas todas las páginas.

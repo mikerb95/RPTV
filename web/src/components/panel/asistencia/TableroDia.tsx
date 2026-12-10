@@ -2,8 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Users } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buttonClass } from "@/components/ui/Button";
-import { estadoTablero } from "@/lib/asistencia/tablero";
-import { horaAMinutos, inicioDia, minutosAHora, sumarDias, type FechaISO } from "@/lib/asistencia/calculo/tiempo";
+import { estadoTablero, jornadaDelTablero } from "@/lib/asistencia/tablero";
+import { minutosAHora, type FechaISO } from "@/lib/asistencia/calculo/tiempo";
 import { Encabezado, Indicador, Seccion, SinDatos } from "./ui";
 import { TablaTablero, type FilaTablero } from "./TablaTablero";
 import { AvisoApoyo } from "./AvisoApoyo";
@@ -14,10 +14,7 @@ export async function TableroDia({ fecha, ahoraMin, calculos, gestion }: { fecha
   const t = await getTranslations("panel.asistencia");
   const locale = await getLocale();
   const filas: FilaTablero[] = calculos.map(({ empleado: e, dias }) => {
-    // Un turno nocturno que empezó ayer sigue siendo "el de hoy" hasta 2 h después de su salida.
-    const ayer = dias.find((x) => x.fecha === sumarDias(fecha, -1));
-    const sigueAyer = e.horario?.cruzaMedianoche && ayer && ayer.entrada !== null && ahoraMin < inicioDia(fecha) + horaAMinutos(e.horario.horaSalida) + 120;
-    const d = sigueAyer ? ayer : dias.find((x) => x.fecha === fecha)!;
+    const d = jornadaDelTablero(dias, e.horario, fecha, ahoraMin)!;
     const estado = estadoTablero(d, e.horario, ahoraMin);
     return {
       id: e.id,

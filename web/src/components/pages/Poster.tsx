@@ -32,9 +32,9 @@ export function Poster({
       <div className="absolute -right-[18%] top-[12%] -z-10 aspect-square w-[70%] rounded-full border border-white/15" />
       <div className="absolute -right-[6%] top-[22%] -z-10 aspect-square w-[46%] rounded-full border border-white/10" />
       <div className="flex h-full flex-col justify-between p-5 md:p-6">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">RPTV</span>
+        <span className="text-[13px] font-semibold tracking-[0.2em] text-white/80">RPTV</span>
         <div>
-          {kicker && <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#fbb040]">{kicker}</p>}
+          {kicker && <p className="mb-2 text-[13px] font-semibold text-[#fbb040]">{kicker}</p>}
           <p className={clsx("font-titular leading-[0.98] tracking-[-0.01em] text-balance", formato === "vertical" ? "text-[clamp(26px,2.6vw,38px)]" : "text-[clamp(30px,4vw,56px)]")}>
             {titulo}
           </p>

@@ -83,7 +83,7 @@ export function Tabla({
 
   return (
     <div className="rounded-md border border-line bg-surface">
-      <div role="region" aria-label={titulo} tabIndex={0} className="overflow-x-auto rounded-t-md focus-visible:outline-offset-[-2px]">
+      <div role="region" aria-label={titulo} tabIndex={0} className="relative overflow-x-auto rounded-t-md focus-visible:outline-offset-[-2px]">
         <table className="w-full border-collapse text-left text-[14px] leading-5">
           <caption className="sr-only">{titulo}</caption>
           <thead>
@@ -98,7 +98,7 @@ export function Tabla({
                     aria-sort={ariaSort}
                     style={c.ancho ? { width: c.ancho } : undefined}
                     className={clsx(
-                      "whitespace-nowrap px-3 py-2.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-muted",
+                      "whitespace-nowrap px-3 py-2.5 text-[13px] font-semibold text-ink-muted",
                       c.alinear === "derecha" && "text-right",
                       c.alinear === "centro" && "text-center",
                       c.ocultaEnMovil && "hidden md:table-cell",
@@ -110,7 +110,7 @@ export function Tabla({
                       <button
                         type="button"
                         onClick={() => alternar(c.clave)}
-                        className={clsx("-mx-1 inline-flex items-center gap-1 rounded-xs px-1 py-0.5 uppercase hover:text-ink", activa && "text-ink")}
+                        className={clsx("-mx-1 inline-flex items-center gap-1 rounded-xs px-1 py-0.5 hover:text-ink", activa && "text-ink")}
                       >
                         {c.titulo}
                         {activa ? (

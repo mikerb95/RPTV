@@ -35,7 +35,7 @@ export async function CalendarioMes({ dias, titulo, hoy }: { dias: JornadaCalcul
         <thead>
           <tr>
             {cab.map((d) => (
-              <th key={d} scope="col" className="pb-2 text-left text-[12px] font-semibold uppercase tracking-wide text-ink-muted">
+              <th key={d} scope="col" className="pb-2 text-left text-[13px] font-semibold text-ink-muted">
                 {t(`empleados.dias.${d}` as "empleados.dias.0")}
               </th>
             ))}

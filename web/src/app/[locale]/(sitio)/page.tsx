@@ -12,6 +12,7 @@ import { Clientes } from "@/components/portada/Clientes";
 import { Director } from "@/components/portada/Director";
 import { Cierre } from "@/components/portada/Cierre";
 import { ultimosEpisodios } from "@/components/portada/episodios";
+import { aniosTrayectoria } from "@/lib/site-config";
 
 // Los episodios vienen del RSS de YouTube: la portada se regenera cada hora.
 export const revalidate = 3600;
@@ -19,7 +20,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home.meta" });
-  return { title: { absolute: t("title") }, description: t("description") };
+  return { title: { absolute: t("title") }, description: t("description", { anios: aniosTrayectoria() }) };
 }
 
 /** Portada "Al aire": cada sección muestra material real de RPTV (videos, rodajes, programas, clientes). */

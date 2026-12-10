@@ -32,7 +32,7 @@ export async function PantallaIngreso({ children }: { children: React.ReactNode 
         </svg>
         <div className="relative flex h-full flex-col justify-between p-12 xl:p-16">
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/80">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-[13px] font-semibold text-white/80">
               <span className="size-1.5 rounded-full bg-[#ff2d20] motion-safe:animate-pulse" />
               {t("banda.rotulo")}
             </span>
@@ -66,7 +66,7 @@ export async function PantallaIngreso({ children }: { children: React.ReactNode 
         <main id="contenido" tabIndex={-1} className="flex flex-1 items-center justify-center px-5 pb-16 pt-6 outline-none md:px-8">
           <div className="w-full max-w-[400px]">
             <Logo height={56} priority />
-            <p className="mt-8 text-[12px] font-semibold uppercase tracking-[0.16em] text-destacado">{t("antetitulo")}</p>
+            <p className="mt-8 text-[13px] font-semibold text-destacado">{t("antetitulo")}</p>
             <h1 className="mt-2 font-titular text-4xl leading-tight tracking-[-0.01em] md:text-[44px]">{t("titulo")}</h1>
             <p className="mt-2 text-[15px] text-ink-muted">{t("entradilla")}</p>
             <div className="mt-8">{children}</div>

@@ -81,3 +81,43 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Apariciones (components/motion/Reveal.tsx). Solo ocultan si hay JS y se permite el movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-revelar],
+  .js [data-revelar-grupo] > [data-revelar-item] {
+    opacity: 0;
+    translate: 0 var(--revelar-y, 24px);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0, 0, 1),
+      translate 700ms cubic-bezier(0.2, 0, 0, 1);
+    transition-delay: var(--revelar-retraso, 0ms);
+  }
+  .js [data-revelar-grupo] > [data-revelar-item] {
+    transition-delay: calc(var(--revelar-i, 0) * var(--revelar-paso, 80ms));
+  }
+  .js [data-revelar][data-visible],
+  .js [data-revelar-grupo][data-visible] > [data-revelar-item] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .js [data-revelar-palabras] > span > span {
+    translate: 0 105%;
+    transition: translate 750ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .js [data-revelar-palabras][data-visible] > span > span {
+    translate: 0 0;
+  }
+}
+
+/* Entradas puntuales (avisos, confirmaciones, iframes): CSS en lugar de una librería de animación. */
+@keyframes entrar {
+  from { opacity: 0; translate: 0 var(--entrar-y, 12px); }
+}
+@keyframes trazar {
+  from { stroke-dashoffset: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entrar { animation: entrar 600ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .trazar { stroke-dasharray: 1; animation: trazar 700ms cubic-bezier(0.2, 0, 0, 1) both; }
+}

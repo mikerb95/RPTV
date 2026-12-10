@@ -65,13 +65,12 @@ function Block({ b, labels, extra }: { b: LegalBlock; labels: RichLabels; extra:
           {rows.map((row, i) => (
             <li key={i} className="rounded-sm border border-line bg-surface-raised p-4 text-[15px] leading-snug">
               <p className={`flex items-center gap-2 text-ink ${rowHead(row[0])}`}>
-                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-ambar" />
                 {row[0]}
               </p>
               <dl className="mt-3 space-y-2.5">
                 {row.slice(1).map((c, j) => (
                   <div key={j}>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">{head[j + 1]}</dt>
+                    <dt className="text-sm font-semibold text-ink-muted">{head[j + 1]}</dt>
                     <dd className="mt-0.5 text-ink"><Rich text={c} labels={labels} /></dd>
                   </div>
                 ))}
@@ -79,7 +78,7 @@ function Block({ b, labels, extra }: { b: LegalBlock; labels: RichLabels; extra:
             </li>
           ))}
         </ul>
-        <div className="hidden overflow-x-auto rounded-sm border border-line md:block print:block">
+        <div className="hidden relative overflow-x-auto rounded-sm border border-line md:block print:block">
           <table className="w-full border-collapse text-left text-[15px] leading-snug">
             {caption && <caption className="sr-only">{caption}</caption>}
             <thead className="bg-surface-raised">
@@ -177,7 +176,7 @@ export async function LegalDocument({ doc, enPanel = false }: { doc: LegalDocKey
             </section>
           ))}
           <nav aria-label={t("common.otherDocs")} className="mt-16 border-t border-line pt-8 print:hidden">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">{t("common.otherDocs")}</p>
+            <p className="mb-4 text-sm font-semibold text-ink-muted">{t("common.otherDocs")}</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-3 text-[15px]">
               <li>
                 <Link href="/legal" className="text-enlace underline decoration-1 underline-offset-4 hover:decoration-2">{t("index.short")}</Link>

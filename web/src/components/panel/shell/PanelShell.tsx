@@ -29,7 +29,7 @@ function Marca({ compacto = false }: { compacto?: boolean }) {
       <Logo height={30} />
       {!compacto && (
         <span className="flex flex-col leading-none">
-          <span className="text-[13px] font-semibold uppercase tracking-[0.16em] text-ink">{t("marca")}</span>
+          <span className="text-[13px] font-semibold text-ink">{t("marca")}</span>
           <span className="mt-1 text-[11px] text-ink-muted">{t("marcaSub")}</span>
         </span>
       )}

@@ -7,6 +7,7 @@ import { Play, ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { gsap, SplitText, MQ, useIsoLayoutEffect } from "./gsap";
 import { useVideo } from "./VideoModal";
+import { aniosTrayectoria } from "@/lib/site-config";
 import { VIDEO_REEL, ytThumb } from "./datos";
 
 /** Planos reales de rodaje de RPTV que forman el reel del hero. */
@@ -126,7 +127,7 @@ export function Hero() {
           <h1 id="hero-titulo" data-titulo className="max-w-[13ch] font-titular text-[clamp(3.2rem,7.4vw,7.6rem)] uppercase leading-[0.88] [text-wrap:balance]">
             {t("titulo1")} <span className="text-ambar">{t("titulo2")}</span> {t("titulo3")}
           </h1>
-          <p data-sube className="mt-7 max-w-[46ch] text-lg leading-relaxed text-white/85 md:text-xl">{t("entradilla")}</p>
+          <p data-sube className="mt-7 max-w-[46ch] text-lg leading-relaxed text-white/85 md:text-xl">{t("entradilla", { anios: aniosTrayectoria() })}</p>
           <div data-sube className="mt-9 flex flex-wrap items-center gap-4">
             <Link href="/contacto" className={s.botonPrimario}>
               {t("cta")}
@@ -143,7 +144,7 @@ export function Hero() {
             </li>
             <li><b className="font-titular text-3xl text-white">10</b> {t("emmys")}</li>
             <li><b className="font-titular text-3xl text-white">2</b> {t("simon")}</li>
-            <li><b className="font-titular text-3xl text-white">17</b> {t("anios")}</li>
+            <li><b className="font-titular text-3xl text-white">{aniosTrayectoria()}</b> {t("anios")}</li>
           </ul>
         </div>
 

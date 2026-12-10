@@ -29,8 +29,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
         </Link>
       </div>
       <div className="relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-5 py-20 md:px-8">
-        <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-destacado">
-          <span aria-hidden className="size-2 rounded-full bg-envivo" />
+        <p className="mb-5 flex items-center gap-2 text-sm font-semibold text-destacado">
           {t("kicker", { code: 500 })}
         </p>
         <h1 className="max-w-3xl font-titular text-5xl leading-[1.04] tracking-[-0.015em] text-balance md:text-7xl">{t("error.title")}</h1>

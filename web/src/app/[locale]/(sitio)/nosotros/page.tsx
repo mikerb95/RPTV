@@ -54,7 +54,7 @@ export default async function NosotrosPage({ params }: PageProps<"/[locale]/noso
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-destacado">{pick(director.cargo, locale)}</p>
+            <p className="text-sm font-semibold text-destacado">{pick(director.cargo, locale)}</p>
             <h2 className="mt-4 font-titular text-[clamp(32px,4vw,52px)] leading-[1.05]">{director.nombre}</h2>
             <div className="mt-6 flex max-w-[60ch] flex-col gap-4 text-lg text-ink-muted">
               {pick(director.bio, locale).map((p) => (
@@ -67,13 +67,10 @@ export default async function NosotrosPage({ params }: PageProps<"/[locale]/noso
 
       <Seccion id="principios" kicker={t("nosotros.principios.kicker")} title={t("nosotros.principios.title")}>
         <Stagger className="grid gap-x-10 gap-y-12 md:grid-cols-2">
-          {principios.map((p, i) => (
-            <StaggerItem key={p.titulo.es} className="grid grid-cols-[3rem_1fr] gap-4">
-              <span className="font-titular text-3xl leading-none text-destacado tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 className="text-xl font-semibold">{pick(p.titulo, locale)}</h3>
-                <p className="mt-2 text-[15px] text-ink-muted">{pick(p.texto, locale)}</p>
-              </div>
+          {principios.map((p) => (
+            <StaggerItem key={p.titulo.es} className="border-t border-line pt-6">
+              <h3 className="font-titular text-3xl uppercase leading-[0.95]">{pick(p.titulo, locale)}</h3>
+              <p className="mt-3 text-[15px] text-ink-muted">{pick(p.texto, locale)}</p>
             </StaggerItem>
           ))}
         </Stagger>

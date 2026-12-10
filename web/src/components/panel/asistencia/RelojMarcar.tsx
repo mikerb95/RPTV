@@ -53,7 +53,7 @@ export function RelojMarcar({ servidorMs, siguiente, ultimas, marcar }: { servid
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
       <div className="flex flex-col items-center rounded-lg border border-line bg-surface-raised px-6 py-10 text-center shadow-[0_1px_3px_rgb(0_0_0/0.08)]">
-        <p className="text-[13px] font-medium uppercase tracking-wide text-ink-muted">{t("marcar.horaServidor")}</p>
+        <p className="text-[13px] font-medium text-ink-muted">{t("marcar.horaServidor")}</p>
         <p className="mt-2 text-6xl font-semibold tabular-nums text-ink md:text-7xl">
           {formatoReloj(ahora, locale)}
         </p>

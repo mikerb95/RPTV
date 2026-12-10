@@ -34,7 +34,7 @@ export async function DatosEmpresa() {
           ))}
         </dl>
         <div>
-          <h3 className="mb-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-muted">{t("redes")}</h3>
+          <h3 className="mb-2 text-[13px] font-semibold text-ink-muted">{t("redes")}</h3>
           <dl className="divide-y divide-line rounded-md border border-line">
             {redes.map(([red, url]) => (
               <div key={red} className="grid grid-cols-[110px_minmax(0,1fr)] items-center gap-3 px-4 py-2.5 text-[14px]">

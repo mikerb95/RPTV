@@ -58,7 +58,7 @@ export default async function ConfiguracionPage({ params, searchParams }: PagePr
         texto={t("configuracion.entradilla")}
         migas={<Migas items={[{ label: t("menu.inicio"), href: "/panel" }, { label: t("menu.configuracion") }]} />}
       />
-      <nav aria-label={t("configuracion.secciones")} className="-mx-1 mb-6 overflow-x-auto border-b border-line">
+      <nav aria-label={t("configuracion.secciones")} className="-mx-1 mb-6 relative overflow-x-auto border-b border-line">
         <ul className="flex min-w-max gap-1 px-1">
           {SECCIONES.map((s) => (
             <li key={s}>

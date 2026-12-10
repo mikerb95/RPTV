@@ -57,7 +57,6 @@ export function CookieConsent() {
       className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-md border border-line bg-surface-raised p-4 text-ink md:p-5 shadow-[var(--shadow-2)] md:inset-x-auto md:right-6 md:bottom-6 print:hidden"
     >
       <h2 id="aviso-cookies-titulo" className="flex items-center gap-2 text-sm font-semibold md:text-base">
-        <span aria-hidden className="size-2 rounded-full bg-ambar" />
         {t("title")}
       </h2>
       <p className="mt-1.5 text-[13px] leading-snug text-ink-muted md:mt-2 md:text-[15px] md:leading-relaxed">

@@ -41,7 +41,7 @@ export default async function AcademiaPage({ params }: PageProps<"/[locale]/acad
 
       <Seccion id="calendario" tono="hundido">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-destacado">{t("calendario.kicker")}</p>
+          <p className="text-sm font-semibold text-destacado">{t("calendario.kicker")}</p>
           <h2 className="mt-4 font-titular text-[clamp(28px,3.4vw,44px)] leading-[1.08]">{t("calendario.title")}</h2>
           <p className="mt-5 text-lg text-ink-muted">{t("calendario.text")}</p>
         </Reveal>

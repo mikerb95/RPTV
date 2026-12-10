@@ -33,7 +33,7 @@ export default async function EstudioPage({ params }: PageProps<"/[locale]/estud
             <div className="absolute left-[12%] top-0 h-full w-[38%] origin-top -skew-x-12 bg-gradient-to-b from-[rgba(251,176,64,.45)] to-transparent blur-2xl" />
             <div className="absolute right-[10%] top-0 h-full w-[30%] origin-top skew-x-12 bg-gradient-to-b from-[rgba(255,255,255,.18)] to-transparent blur-2xl" />
             <div className="absolute bottom-[18%] left-1/2 h-[28%] w-[34%] -translate-x-1/2 rounded-t-full bg-[#161618]" />
-            <span className="absolute left-5 top-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">
+            <span className="absolute left-5 top-5 flex items-center gap-2 text-[13px] font-semibold tracking-[0.2em] text-white/80">
               <span className="size-2 rounded-full bg-[#ff2d20] motion-safe:animate-pulse" />
               REC
             </span>
@@ -48,7 +48,7 @@ export default async function EstudioPage({ params }: PageProps<"/[locale]/estud
               <p key={p}>{p}</p>
             ))}
           </div>
-          <h3 className="mt-10 text-xs font-semibold uppercase tracking-[0.16em] text-destacado">{t("usos")}</h3>
+          <h3 className="mt-10 text-sm font-semibold text-destacado">{t("usos")}</h3>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {pick(estudio.usos, locale).map((u) => (
               <li key={u} className="flex gap-3 text-[15px]">

@@ -19,5 +19,10 @@ export const siteConfig = {
     x: "https://twitter.com/RafaelPovedaTv" as string | null,
     linkedin: null as string | null,
   },
-  foundedYear: 2008, // 17 años de trayectoria según el sitio actual (2025)
+  foundedYear: 2008, // el sitio actual (2025) dice 17 años de trayectoria
 } as const;
+
+/** Años de trayectoria, calculados desde la fundación para que la cifra no envejezca. */
+export function aniosTrayectoria(hoy = new Date()) {
+  return hoy.getFullYear() - siteConfig.foundedYear;
+}

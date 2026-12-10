@@ -4,17 +4,18 @@ import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routing";
 import type { Tono } from "./Insignia";
 
-const PUNTO: Record<Tono, string> = {
-  disponible: "bg-estado-disponible",
-  uso: "bg-estado-uso",
-  alerta: "bg-estado-alerta",
-  critico: "bg-estado-critico",
-  inactivo: "bg-estado-inactivo",
-  acento: "bg-ambar",
+/** La cifra toma el color del estado solo cuando pide atención; si no, va en tinta normal. */
+const CIFRA: Record<Tono, string> = {
+  disponible: "text-ink",
+  uso: "text-ink",
+  alerta: "text-estado-alerta",
+  critico: "text-estado-critico",
+  inactivo: "text-ink-muted",
+  acento: "text-ink",
 };
 
 /**
- * Tarjeta de indicador: rótulo con punto de color, cifra grande con números tabulares y nota.
+ * Tarjeta de indicador: rótulo, cifra grande (en color de estado si pide atención) con números tabulares y nota.
  * Si `valor` es null muestra `pendiente` (texto ya traducido) en vez de un cero engañoso.
  */
 export function Indicador({
@@ -36,14 +37,13 @@ export function Indicador({
 }) {
   const contenido = (
     <>
-      <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
-        <span aria-hidden className={clsx("size-2 rounded-full", PUNTO[tono])} />
+      <p className="text-[13px] font-semibold text-ink-muted">
         {rotulo}
       </p>
       {valor === null ? (
         <p className="mt-3 text-[15px] font-medium text-ink-muted">{pendiente}</p>
       ) : (
-        <p className="mt-2 font-sans text-4xl font-semibold leading-none tracking-tight tabular-nums text-ink">{valor}</p>
+        <p className={clsx("mt-2 font-sans text-4xl font-semibold leading-none tracking-tight tabular-nums", CIFRA[tono])}>{valor}</p>
       )}
       {nota && <p className="mt-2 text-[13px] leading-snug text-ink-muted">{nota}</p>}
       {href && accion && (

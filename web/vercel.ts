@@ -1,10 +1,9 @@
 /**
  * Configuración de Vercel en TypeScript (reemplaza a vercel.json). Dueño: Agente 5.
  *
- * CSP: va en modo "Report-Only" porque Next.js inyecta scripts en línea para hidratar y next-themes
- * usa un script en línea para evitar el parpadeo del tema; una CSP estricta sin nonce los bloquearía.
- * Para aplicarla de verdad, revisa la consola en producción unos días y luego cambia la clave a
- * "Content-Security-Policy" (ver docs/DESPLIEGUE.md).
+ * CSP aplicada (no solo informe). Permite scripts en línea porque Next.js los inyecta para hidratar y
+ * next-themes y el layout usan uno para el tema y la marca "js"; una CSP sin 'unsafe-inline' exigiría
+ * nonce por petición y volvería dinámicas todas las páginas (ver docs/DESPLIEGUE.md).
  */
 
 import type { VercelConfig } from "@vercel/config/v1";
@@ -38,7 +37,7 @@ const securityHeaders = [
       'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=(), autoplay=(self "https://www.youtube-nocookie.com"), fullscreen=(self "https://www.youtube-nocookie.com"), picture-in-picture=(self "https://www.youtube-nocookie.com")',
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
-  { key: "Content-Security-Policy-Report-Only", value: csp },
+  { key: "Content-Security-Policy", value: csp },
 ];
 
 export const config: VercelConfig = {

@@ -1,67 +1,74 @@
 "use client";
 
-import { motion, type HTMLMotionProps } from "motion/react";
+import { useEffect, useRef, type ComponentProps } from "react";
 
-const EASE = [0.2, 0, 0, 1] as const;
+/*
+ * Apariciones al entrar en pantalla con CSS y un solo IntersectionObserver compartido, sin librería de
+ * animación: las páginas internas no cargan JS de motion. Fail-open: el contenido solo se oculta cuando
+ * <html> tiene la clase "js" (la pone un script en el layout) y el usuario no pidió reducir movimiento;
+ * los estilos están en globals.css (sección "Apariciones").
+ */
 
-/** Aparece al entrar en pantalla (sube y se aclara). Con "reducir movimiento" solo cambia la opacidad. */
-export function Reveal({ delay = 0, y = 24, children, ...rest }: HTMLMotionProps<"div"> & { delay?: number; y?: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
-      {...rest}
-    >
-      {children}
-    </motion.div>
+let observador: IntersectionObserver | null = null;
+function observar(el: Element) {
+  if (typeof IntersectionObserver === "undefined") {
+    el.setAttribute("data-visible", "");
+    return () => {};
+  }
+  observador ??= new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        e.target.setAttribute("data-visible", "");
+        observador!.unobserve(e.target);
+      }
+    },
+    { rootMargin: "0px 0px -10% 0px" },
   );
+  observador.observe(el);
+  return () => observador?.unobserve(el);
+}
+
+function useRevelar<T extends Element>() {
+  const ref = useRef<T>(null);
+  useEffect(() => (ref.current ? observar(ref.current) : undefined), []);
+  return ref;
+}
+
+const ms = (s: number) => `${Math.round(s * 1000)}ms`;
+
+/** Aparece al entrar en pantalla (sube y se aclara). */
+export function Reveal({ delay = 0, y = 24, style, ...rest }: ComponentProps<"div"> & { delay?: number; y?: number }) {
+  const ref = useRevelar<HTMLDivElement>();
+  return <div ref={ref} data-revelar="" style={{ ...style, ["--revelar-retraso" as string]: ms(delay), ["--revelar-y" as string]: `${y}px` }} {...rest} />;
 }
 
 /** Contenedor que escalona a sus hijos <StaggerItem>. */
-export function Stagger({ gap = 0.08, children, ...rest }: HTMLMotionProps<"div"> & { gap?: number }) {
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: gap } } }}
-      {...rest}
-    >
-      {children}
-    </motion.div>
-  );
+export function Stagger({ gap = 0.08, style, ...rest }: ComponentProps<"div"> & { gap?: number }) {
+  const ref = useRevelar<HTMLDivElement>();
+  // Cada hijo recibe su turno en la escalera.
+  useEffect(() => {
+    ref.current?.querySelectorAll<HTMLElement>(":scope > [data-revelar-item]").forEach((h, i) => h.style.setProperty("--revelar-i", String(i)));
+  }, [ref]);
+  return <div ref={ref} data-revelar-grupo="" style={{ ...style, ["--revelar-paso" as string]: ms(gap) }} {...rest} />;
 }
 
-export function StaggerItem({ children, ...rest }: HTMLMotionProps<"div">) {
-  return (
-    <motion.div
-      variants={{ hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
-      {...rest}
-    >
-      {children}
-    </motion.div>
-  );
+export function StaggerItem(props: ComponentProps<"div">) {
+  return <div data-revelar-item="" {...props} />;
 }
 
 /** Titular que se revela palabra por palabra, como un rótulo al aire. */
 export function SplitHeading({ text, as: Tag = "h2", className = "", delay = 0 }: { text: string; as?: "h1" | "h2" | "h3"; className?: string; delay?: number }) {
+  const ref = useRevelar<HTMLHeadingElement>();
   const words = text.split(" ");
   return (
-    <Tag className={className} aria-label={text}>
+    <Tag ref={ref} className={className} aria-label={text} data-revelar-palabras="">
       {words.map((w, i) => (
-        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={{ y: "105%" }}
-            whileInView={{ y: "0%" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.75, delay: delay + i * 0.06, ease: EASE }}
-          >
+        <span key={i} aria-hidden className="inline-block overflow-hidden pt-[0.12em] -mt-[0.12em] pb-[0.08em] align-bottom">
+          <span className="inline-block" style={{ transitionDelay: ms(delay + i * 0.06) }}>
             {w}
-            {i < words.length - 1 ? " " : ""}
-          </motion.span>
+            {i < words.length - 1 ? " " : ""}
+          </span>
         </span>
       ))}
     </Tag>

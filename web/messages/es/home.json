@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Rafael Poveda Televisión: productora de televisión en Bogotá",
-    "description": "17 años produciendo programas, documentales, transmisiones y noticias. Testigo Directo, Impacto Mundo, Impacto Venezuela, Noticias RPTV y Kurda Konducta. 10 premios Emmy."
+    "description": "{anios} años produciendo programas, documentales, transmisiones y noticias. Testigo Directo, Impacto Mundo, Impacto Venezuela, Noticias RPTV y Kurda Konducta. 10 premios Emmy."
   },
   "video": {
     "dialogo": "Reproductor de video",
@@ -11,7 +11,7 @@
     "titulo1": "Historias que",
     "titulo2": "merecen",
     "titulo3": "ser vistas.",
-    "entradilla": "Producimos programas, documentales, transmisiones y noticias con el rigor de una sala de redacción y el oficio de 17 años en televisión.",
+    "entradilla": "Producimos programas, documentales, transmisiones y noticias con el rigor de una sala de redacción y el oficio de {anios} años en televisión.",
     "cta": "Solicitar cotización",
     "reel": "Ver lo que hacemos",
     "reelTitulo": "¿Qué hacemos en Rafael Poveda Televisión?",

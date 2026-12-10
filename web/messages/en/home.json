@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Rafael Poveda Televisión: television production company in Bogotá",
-    "description": "17 years producing shows, documentaries, live broadcasts and news. Testigo Directo, Impacto Mundo, Impacto Venezuela, Noticias RPTV and Kurda Konducta. 10 Emmy Awards."
+    "description": "{anios} years producing shows, documentaries, live broadcasts and news. Testigo Directo, Impacto Mundo, Impacto Venezuela, Noticias RPTV and Kurda Konducta. 10 Emmy Awards."
   },
   "video": {
     "dialogo": "Video player",
@@ -11,7 +11,7 @@
     "titulo1": "Stories that",
     "titulo2": "deserve",
     "titulo3": "to be seen.",
-    "entradilla": "We produce shows, documentaries, live broadcasts and news with the rigor of a newsroom and 17 years of craft in television.",
+    "entradilla": "We produce shows, documentaries, live broadcasts and news with the rigor of a newsroom and {anios} years of craft in television.",
     "cta": "Request a quote",
     "reel": "See what we do",
     "reelTitulo": "What we do at Rafael Poveda Televisión",

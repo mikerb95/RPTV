@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
 import { Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Poster } from "./Poster";
@@ -26,23 +25,17 @@ export function VideoFachada({ youtubeId, titulo, kicker, color }: { youtubeId: 
 
   return (
     <div className="relative aspect-video overflow-hidden bg-black">
-      <AnimatePresence mode="wait">
         {activo ? (
-          <motion.iframe
-            key="iframe"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="absolute inset-0 size-full"
+          <iframe
+            className="entrar absolute inset-0 size-full [--entrar-y:0px]"
             src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0&cc_load_policy=1`}
             title={t("iframe", { titulo })}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
         ) : (
-          <motion.button
-            key="fachada"
+          <button
             type="button"
-            exit={{ opacity: 0 }}
             onClick={() => setActivo(true)}
             className="group absolute inset-0 size-full text-white"
             aria-label={t("reproducir", { titulo })}
@@ -52,9 +45,8 @@ export function VideoFachada({ youtubeId, titulo, kicker, color }: { youtubeId: 
             <span className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#fbb040] text-[#111114] shadow-xl transition-transform motion-safe:group-hover:scale-110">
               <Play aria-hidden size={30} fill="currentColor" className="translate-x-0.5" />
             </span>
-          </motion.button>
+          </button>
         )}
-      </AnimatePresence>
     </div>
   );
 }

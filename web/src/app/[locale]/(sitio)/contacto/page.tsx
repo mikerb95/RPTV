@@ -30,7 +30,7 @@ export default async function ContactoPage({ params, searchParams }: PageProps<"
       <div className={`${CONTENEDOR} grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
         <aside aria-labelledby="datos" className="flex flex-col gap-10">
           <Reveal>
-            <h2 id="datos" className="text-xs font-semibold uppercase tracking-[0.16em] text-destacado">
+            <h2 id="datos" className="text-sm font-semibold text-destacado">
               {t("datos.title")}
             </h2>
             <ul className="mt-6 flex flex-col gap-5 text-[16px]">

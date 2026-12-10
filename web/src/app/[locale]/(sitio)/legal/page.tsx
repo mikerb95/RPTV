@@ -34,7 +34,6 @@ export default async function LegalIndexPage({ params }: PageProps<"/[locale]/le
                 >
                   <span className="flex items-start justify-between gap-4">
                     <span className="flex items-center gap-2.5 font-titular text-2xl leading-tight">
-                      <span aria-hidden className="size-2 shrink-0 rounded-full bg-ambar" />
                       {t(`${k}.short`)}
                     </span>
                     <ArrowUpRight aria-hidden className="size-5 shrink-0 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-destacado" />

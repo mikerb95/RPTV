@@ -32,7 +32,6 @@ export default async function TrabajaPage({ params }: PageProps<"/[locale]/traba
         </Stagger>
         <Reveal className="mt-12 max-w-2xl rounded-xs bg-surface-raised p-7">
           <h3 className="flex items-center gap-3 font-semibold">
-            <span aria-hidden className="size-2 rounded-full bg-destacado" />
             {t("trabaja.vacantes.title")}
           </h3>
           <p className="mt-2 text-[15px] text-ink-muted">{t("trabaja.vacantes.text")}</p>

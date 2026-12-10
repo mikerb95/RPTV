@@ -15,7 +15,6 @@ const TONOS: Record<Tono, { caja: string; punto: string }> = {
 export function Insignia({ tono, children, className }: { tono: Tono; children: React.ReactNode; className?: string }) {
   return (
     <span className={clsx("inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm px-2 py-0.5 text-[13px] font-medium", TONOS[tono].caja, className)}>
-      <span aria-hidden className={clsx("size-1.5 rounded-full", TONOS[tono].punto)} />
       {children}
     </span>
   );
@@ -25,15 +24,12 @@ export function Punto({ tono }: { tono: Tono }) {
   return <span aria-hidden className={clsx("inline-block size-2 rounded-full", TONOS[tono].punto)} />;
 }
 
-/** Tarjeta de indicador: número grande tabular con punto de color junto a la etiqueta. */
+/** Tarjeta de indicador: número grande tabular; toma el color del estado solo si pide atención. */
 export function Indicador({ etiqueta, valor, detalle, tono }: { etiqueta: string; valor: React.ReactNode; detalle?: string; tono?: Tono }) {
   return (
     <div className="rounded-md border border-line bg-surface-raised p-4 shadow-[0_1px_2px_rgb(0_0_0/0.06)]">
-      <p className="flex items-center gap-2 text-[13px] font-medium text-ink-muted">
-        {tono && <Punto tono={tono} />}
-        {etiqueta}
-      </p>
-      <p className="mt-1 text-3xl font-semibold tabular-nums text-ink">{valor}</p>
+      <p className="text-[13px] font-medium text-ink-muted">{etiqueta}</p>
+      <p className={clsx("mt-1 text-3xl font-semibold tabular-nums", tono === "alerta" || tono === "critico" ? TONOS[tono].caja.split(" ")[1] : "text-ink")}>{valor}</p>
       {detalle && <p className="mt-0.5 text-[13px] text-ink-muted">{detalle}</p>}
     </div>
   );
@@ -81,18 +77,18 @@ export function SinDatos({ icono: Icono, titulo, texto, children }: { icono?: Lu
 /** Contenedor de tabla con desplazamiento horizontal accesible. */
 export function MarcoTabla({ etiqueta, children }: { etiqueta: string; children: React.ReactNode }) {
   return (
-    <div role="region" aria-label={etiqueta} tabIndex={0} className="overflow-x-auto rounded-md border border-line bg-surface-raised focus-visible:outline-2">
+    <div role="region" aria-label={etiqueta} tabIndex={0} className="relative overflow-x-auto rounded-md border border-line bg-surface-raised focus-visible:outline-2">
       {children}
     </div>
   );
 }
 
-export const th = "whitespace-nowrap border-b border-line bg-surface-sunken px-3 py-2 text-left text-[12px] font-semibold uppercase tracking-wide text-ink-muted";
+export const th = "whitespace-nowrap border-b border-line bg-surface-sunken px-3 py-2 text-left text-[13px] font-semibold text-ink-muted";
 export const td = "border-b border-line px-3 py-2 align-middle text-[14px] text-ink";
 export const tdNum = clsx(td, "text-right tabular-nums");
 export const thNum = clsx(th, "text-right");
 /** Encabezado numérico que sí puede partirse en dos líneas (tablas anchas como el reporte). */
-export const thNumMulti = "border-b border-line bg-surface-sunken px-3 py-2 text-right align-bottom text-[12px] font-semibold uppercase leading-tight tracking-wide text-ink-muted";
+export const thNumMulti = "border-b border-line bg-surface-sunken px-3 py-2 text-right align-bottom text-[13px] font-semibold leading-tight text-ink-muted";
 export const campo = "w-full rounded-sm border border-line-strong bg-surface px-3 py-2 text-[15px] text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-focus";
 /** Campo sin ancho fijo, para controles en línea. */
 export const campoEnLinea = campo.replace("w-full ", "");

@@ -29,7 +29,7 @@ export default async function ServiciosPage({ params }: PageProps<"/[locale]/ser
       <PageHeader kicker={t("kicker")} title={t("title")} lead={t("lead")} />
 
       <nav aria-label={t("indice")} className="hidden border-b border-line md:block">
-        <ul className={`${CONTENEDOR} flex gap-1 overflow-x-auto py-3`}>
+        <ul className={`${CONTENEDOR} flex gap-1 relative overflow-x-auto py-3`}>
           {servicios.map((s) => (
             <li key={s.id}>
               <a href={`#${s.id}`} className="block whitespace-nowrap rounded-full px-4 py-2 text-[14px] text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink">
@@ -41,12 +41,9 @@ export default async function ServiciosPage({ params }: PageProps<"/[locale]/ser
       </nav>
 
       <div className={`${CONTENEDOR} flex flex-col py-10 md:py-16`}>
-        {servicios.map((s, i) => (
-          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-titulo`} className="grid gap-8 border-b border-line py-14 last:border-b-0 md:grid-cols-[5rem_1.2fr_1fr] md:gap-10 md:py-20">
+        {servicios.map((s) => (
+          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-titulo`} className="grid gap-8 border-b border-line py-14 last:border-b-0 md:grid-cols-[1.2fr_1fr] md:gap-10 md:py-20">
             <Reveal>
-              <span className="font-titular text-5xl leading-none text-destacado tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-            </Reveal>
-            <Reveal delay={0.05}>
               <span className="mb-5 inline-flex size-12 items-center justify-center rounded-full bg-surface-raised text-destacado">
                 <Icono name={s.icono} />
               </span>
@@ -60,7 +57,7 @@ export default async function ServiciosPage({ params }: PageProps<"/[locale]/ser
               </Link>
             </Reveal>
             <Reveal delay={0.1} className="rounded-xs bg-surface-raised p-7">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">{t("incluye")}</h3>
+              <h3 className="text-sm font-semibold text-ink-muted">{t("incluye")}</h3>
               <ul className="mt-5 flex flex-col gap-3">
                 {pick(s.incluye, locale).map((item) => (
                   <li key={item} className="flex gap-3 text-[15px]">

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { clsx } from "clsx";
@@ -11,7 +10,7 @@ import { Poster } from "./Poster";
 
 export type ItemCatalogo = { slug: string; titulo: string; tipos: TipoProduccion[]; color: string; logline: string; formato: string };
 
-/** Catálogo filtrable por tipo, con transición de reordenamiento. */
+/** Catálogo filtrable por tipo; las fichas entran escalonadas al cambiar de filtro. */
 export function CatalogoProducciones({ items, tipos }: { items: ItemCatalogo[]; tipos: readonly TipoProduccion[] }) {
   const t = useTranslations("site.producciones");
   const [filtro, setFiltro] = useState<TipoProduccion | "todas">("todas");
@@ -32,12 +31,9 @@ export function CatalogoProducciones({ items, tipos }: { items: ItemCatalogo[]; 
               onClick={() => setFiltro(op)}
               className={clsx(
                 "relative inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-[15px] font-medium transition-colors",
-                activo ? "border-transparent text-on-accion" : "border-line text-ink hover:border-line-strong",
+                activo ? "border-transparent bg-accion text-on-accion" : "border-line text-ink hover:border-line-strong",
               )}
             >
-              {activo && (
-                <motion.span layoutId="filtro-activo" className="absolute inset-0 -z-0 rounded-full bg-accion" transition={{ type: "spring", bounce: 0, duration: 0.45 }} />
-              )}
               <span className="relative">{t(`tipos.${op}`)}</span>
               <span className={clsx("relative text-[13px] tabular-nums", activo ? "opacity-80" : "text-ink-muted")}>{cuenta}</span>
             </button>
@@ -48,17 +44,10 @@ export function CatalogoProducciones({ items, tipos }: { items: ItemCatalogo[]; 
         {t("filtros.resultado", { count: visibles.length })}
       </p>
 
-      <motion.ul layout className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-5">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visibles.map((p) => (
-            <motion.li
-              key={p.slug}
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
-            >
+      {/* Al cambiar de filtro la lista se vuelve a montar y cada ficha entra escalonada. */}
+      <ul key={filtro} className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-5">
+          {visibles.map((p, i) => (
+            <li key={p.slug} className={filtro === "todas" ? undefined : "entrar"} style={{ animationDelay: `${i * 50}ms` }}>
               <Link
                 href={{ pathname: "/producciones/[slug]", params: { slug: p.slug } }}
                 className="group block rounded-xs focus-visible:outline-offset-4"
@@ -72,13 +61,12 @@ export function CatalogoProducciones({ items, tipos }: { items: ItemCatalogo[]; 
                   <span className="group-hover:text-destacado">{p.titulo}</span>
                   <ArrowUpRight aria-hidden size={20} className="mt-1 shrink-0 text-ink-muted transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                 </h3>
-                <p className="mt-1 text-[13px] font-medium uppercase tracking-[0.08em] text-ink-muted">{p.formato}</p>
+                <p className="mt-1 text-[13px] font-medium text-ink-muted">{p.formato}</p>
                 <p className="mt-2 line-clamp-3 text-[15px] text-ink-muted">{p.logline}</p>
               </Link>
-            </motion.li>
+            </li>
           ))}
-        </AnimatePresence>
-      </motion.ul>
+      </ul>
     </div>
   );
 }

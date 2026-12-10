@@ -48,6 +48,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     <html lang={locale} suppressHydrationWarning className={`${archivo.variable} ${instrument.variable}`}>
+      <head>
+        {/* Marca que hay JS antes de pintar: las apariciones solo ocultan contenido si esta clase existe. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <a href="#contenido" className="skip-link">{t("a11y.skip")}</a>
         <NextIntlClientProvider messages={messages}>
