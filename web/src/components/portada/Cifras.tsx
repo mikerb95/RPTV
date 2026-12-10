@@ -54,8 +54,8 @@ export function Cifras() {
         </div>
         <dl className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it) => (
-            <div key={it.etiqueta} className="border-t border-current/25 pt-6">
-              <dt data-etiqueta className="order-2 mt-4 text-[15px] leading-snug opacity-80">{it.etiqueta}</dt>
+            <div key={it.etiqueta} className="flex flex-col-reverse border-t border-current/25 pt-6">
+              <dt data-etiqueta className="mt-4 text-[15px] leading-snug opacity-80">{it.etiqueta}</dt>
               <dd className="font-serif text-[clamp(2.8rem,5vw,4.6rem)] tracking-[-0.02em]"><Odometro valor={it.valor} /></dd>
             </div>
           ))}
