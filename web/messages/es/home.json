@@ -74,7 +74,6 @@
     "eyebrow": "Cómo trabajamos",
     "title": "Del brief a la emisión, en una sola línea de tiempo",
     "text": "Cada proyecto avanza como un montaje: etapas claras, un responsable y entregas que usted puede revisar.",
-    "track": "Línea de tiempo del proyecto",
     "steps": {
       "brief": { "title": "Brief", "text": "Escuchamos el objetivo, el público y el presupuesto. Le devolvemos una propuesta clara con tiempos y costos." },
       "preproduccion": { "title": "Preproducción", "text": "Investigación, guion, locaciones, permisos y plan de rodaje. Nada se improvisa el día de grabación." },

@@ -82,6 +82,15 @@ function LineaDeTiempo() {
 
   return (
     <div ref={ref} className="relative h-[320vh]">
+      {/* Las cinco etapas completas para lectores de pantalla; lo visual de abajo es decorativo. */}
+      <ol className="sr-only">
+        {PASOS.map((p) => (
+          <li key={p}>
+            <h3>{t(`steps.${p}.title`)}</h3>
+            <p>{t(`steps.${p}.text`)}</p>
+          </li>
+        ))}
+      </ol>
       <div className="sticky top-0 flex h-svh flex-col justify-center">
         <div className="mx-auto w-full max-w-[1280px] px-8">
           {/* Monitor de la etapa actual. */}
@@ -89,7 +98,7 @@ function LineaDeTiempo() {
             <div className="col-span-3 font-serif text-[clamp(120px,10vw,168px)] leading-[0.8] font-medium text-destacado tabular-nums [font-variation-settings:'opsz'_72]" aria-hidden>
               {String(indice + 1).padStart(2, "0")}
             </div>
-            <div className="col-span-9 min-h-[170px]" aria-live="polite">
+            <div className="col-span-9 min-h-[170px]" aria-hidden>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={paso}
@@ -98,7 +107,7 @@ function LineaDeTiempo() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.35, ease: EASE }}
                 >
-                  <h3 className="font-serif text-[44px] leading-[1.08] font-medium text-ink">{t(`steps.${paso}.title`)}</h3>
+                  <p className="font-serif text-[44px] leading-[1.08] font-medium text-ink">{t(`steps.${paso}.title`)}</p>
                   <p className="mt-3 max-w-[56ch] text-lg text-ink-muted">{t(`steps.${paso}.text`)}</p>
                 </motion.div>
               </AnimatePresence>
@@ -106,7 +115,7 @@ function LineaDeTiempo() {
           </div>
 
           {/* Mesa de edición. */}
-          <div aria-label={t("track")} role="img" className="mt-14 rounded-sm border border-line bg-surface p-4 shadow-[var(--shadow-1)]">
+          <div aria-hidden className="mt-14 rounded-sm border border-line bg-surface p-4 shadow-[var(--shadow-1)]">
             <div className="grid grid-cols-[48px_minmax(0,1fr)] gap-x-3">
               <div aria-hidden className="flex flex-col font-mono text-xs text-ink-muted">
                 <span className="h-7" />
