@@ -7,16 +7,16 @@ export const siteConfig = {
   shortName: "RPTV",
   nit: null as string | null, // PENDIENTE
   city: "Bogotá, Colombia",
-  address: null as string | null, // PENDIENTE
-  email: "contacto@rafaelpovedatv.com", // PENDIENTE: confirmar buzón
+  address: "Carrera 15 # 31B-33, Bogotá" as string | null, // del sitio actual
+  email: "comercial@rafaelpovedatv.com", // del sitio actual
   privacyEmail: "datos@rafaelpovedatv.com", // PENDIENTE: buzón para habeas data (Ley 1581 de 2012)
-  phone: null as string | null, // PENDIENTE
+  phone: "+57 601 288 8512" as string | null, // del sitio actual: "+(57) 288-85-12"; se agrega el indicativo 601 de Bogotá
   whatsapp: null as string | null, // PENDIENTE, formato 57XXXXXXXXXX
   social: {
-    youtube: "https://www.youtube.com/@RafaelPovedaTV", // PENDIENTE: verificar URL del canal
+    youtube: "https://www.youtube.com/channel/UC-z6uDo1E3yukXn6cLQ86qQ", // canal enlazado en el sitio actual
     instagram: null as string | null,
-    facebook: null as string | null,
-    x: null as string | null,
+    facebook: "https://www.facebook.com/RafaelPovedaTelevision" as string | null,
+    x: "https://twitter.com/RafaelPovedaTv" as string | null,
     linkedin: null as string | null,
   },
   foundedYear: 2008, // 17 años de trayectoria según el sitio actual (2025)
