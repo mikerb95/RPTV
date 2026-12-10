@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta RPTV 2027</title>
+<meta name="claude:search" content="Propuesta de renovación digital para una productora de televisión colombiana: diagnóstico verificado del sitio actual, nuevo sitio con catálogo de producciones y reproductor de video, plan de accesibilidad y una plataforma interna de gestión de equipos, flota, asistencia biométrica y producciones. Se ve como una sala de control con multiviewer, tablas de hallazgos y una escaleta con el cronograma por fases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: propuesta formal para la gerencia de una productora, densa y escaneable
+   IDEA la sala de control: multiviewer con señales PGM/PVW y una escaleta de emisión como cronograma
+   PICTURE multiviewer con cuatro monitores: sitio nuevo al aire, panel en previo, asistencia e inventario QR
+   COLOUR blanco y grafito de estudio, rojo tally para lo que está al aire o es grave, azul croma de apoyo
+   TYPE Archivo condensado 800 para titulares de rótulo, Archivo normal para el texto
+   LAYOUT banda grafito con título arriba y multiviewer a todo el ancho debajo; en móvil se apilan los monitores */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#111216,#eceef2);--mut:light-dark(#555a66,#a4a8b3);--line:light-dark(#e2e3e8,#2a2c33);--soft:light-dark(#f4f4f6,#17181c);--red:#e0201b;--blue:light-dark(#1846d6,#7b96ff);--studio:#121317;--studio2:#1b1d23}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:72%;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px)}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mut)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+/* hero */
+.hero{background:var(--studio);color:#eef0f4}
+.hero .lead{color:#b8bcc7;max-width:62ch}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#2a2c33;border-radius:10px;overflow:hidden}
+.facts div{background:var(--studio2);padding:14px 16px}
+.facts b{display:block;font-size:28px;font-stretch:72%;font-weight:800;line-height:1.1}
+.facts span{font-size:13px;color:#a9aeb9}
+.mv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto auto;gap:10px;background:#08090b;padding:10px;border-radius:12px}
+.mon{position:relative;background:#1c1e24;border:3px solid #2c2f37;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.mon.pgm{grid-row:span 2;border-color:var(--red)}
+.mon.pvw{border-color:#21a35a}
+.tag{position:absolute;left:0;bottom:0;z-index:2;font-size:13px;font-weight:700;padding:3px 10px;background:#000;color:#fff}
+.pgm .tag{background:var(--red)}.pvw .tag{background:#21a35a}
+.smalls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+/* mockup sitio */
+.site{background:#0b0c0f;flex:1;display:flex;flex-direction:column}
+.snav{display:flex;align-items:center;gap:14px;padding:10px 14px;font-size:13px;color:#c9ccd4;flex-wrap:wrap}
+.logo{font-stretch:72%;font-weight:800;font-size:18px;color:#fff;margin-right:auto}
+.logo i{font-style:normal;color:var(--red)}
+.snav .btn{background:var(--red);color:#fff;padding:4px 10px;border-radius:4px}
+.shero{position:relative;flex:1;min-height:220px;background:radial-gradient(120% 90% at 75% 30%,#3a4a7a 0%,#161a26 55%,#0b0c0f 100%);display:flex;align-items:flex-end;padding:18px}
+.shero svg{position:absolute;inset:0;width:100%;height:100%}
+.shero .cap{position:relative;max-width:30ch}
+.shero .cap b{display:block;font-stretch:72%;font-weight:800;font-size:clamp(22px,2.6vw,32px);line-height:1.05;color:#fff}
+.shero .cap span{font-size:13px;color:#c9ccd4}
+.play{position:absolute;right:18px;top:18px;display:flex;align-items:center;gap:8px;font-size:13px;color:#fff;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:20px}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 14px 34px}
+.poster{aspect-ratio:2/3;border-radius:4px;display:flex;align-items:flex-end;padding:8px;font-stretch:72%;font-weight:800;font-size:14px;line-height:1.05;color:#fff}
+/* mockup panel */
+.pan{background:#f5f6f8;color:#16181d;flex:1;padding:10px 10px 34px;display:grid;gap:8px;align-content:start}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kpis div{background:#fff;border-radius:6px;padding:6px 8px;font-size:13px;line-height:1.2}
+.kpis b{display:block;font-size:20px;font-stretch:72%}
+.row{display:flex;justify-content:space-between;gap:8px;background:#fff;border-radius:6px;padding:5px 8px;font-size:13px}
+.pill{font-size:13px;padding:0 6px;border-radius:9px;white-space:nowrap}
+.out{background:#ffe3e2;color:#a3110d}.ok{background:#dcf5e6;color:#11643a}.warn{background:#fff1cc;color:#7a5300}
+.att{background:#f5f6f8;color:#16181d;flex:1;padding:10px 8px 34px;font-size:13px}
+.att .row{padding:4px 6px}
+.qr{background:#1c1e24;flex:1;display:grid;place-items:center;padding:10px 8px 34px}
+.phone{width:min(120px,100%);background:#fff;color:#16181d;border-radius:14px;padding:10px 8px;text-align:center;font-size:13px;line-height:1.25;border:4px solid #000}
+.phone svg{width:64px;height:64px;display:block;margin:4px auto}
+.note{font-size:13px;color:#8d929e;margin-top:10px}
+/* nav secciones */
+.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .in{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto}
+.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:20px;min-height:40px;display:flex;align-items:center}
+.toc a:hover{background:var(--soft)}
+@media(max-width:899px){.toc{position:static}}
+/* generales */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{background:var(--soft);border-radius:10px;padding:20px}
+.box ul,.mod ul{margin:8px 0 0;padding-left:18px}
+.box li,.mod li{margin-bottom:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.alt{background:var(--soft)}
+.alt .box{background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+.sev{font-size:13px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.s-alta{background:var(--red);color:#fff}.s-media{background:var(--blue);color:#fff}.s-baja{background:var(--line);color:var(--ink)}
+.tally{display:grid;gap:8px;margin:18px 0 26px}
+.tr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.strengths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:16px;margin-top:8px}
+.strengths b{display:block;font-size:clamp(30px,3.4vw,42px);font-stretch:72%;font-weight:800;line-height:1}
+.strengths span{font-size:14px;color:var(--mut)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.map div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.map b{display:block;font-size:17px;margin-bottom:6px}
+.map span{font-size:14px;color:var(--mut);display:block}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:18px 0 8px;counter-reset:st}
+.st{position:relative;padding:44px 10px 0 0;font-size:14px}
+.st::before{content:"";position:absolute;top:15px;left:0;right:0;height:4px;background:var(--line)}
+.st::after{content:"";position:absolute;top:6px;left:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--blue)}
+.st.hot::after{border-color:var(--red)}
+.st b{display:block;font-size:16px}
+.mod{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.mod h3{display:flex;align-items:center}
+.rules td:last-child{white-space:nowrap}
+.gantt{display:grid;gap:6px;margin-top:16px}
+.gr{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:12px;align-items:center}
+.track{position:relative;height:30px;background:var(--soft);border-radius:4px}
+.track i{position:absolute;top:0;bottom:0;border-radius:4px;display:flex;align-items:center;padding:0 8px;color:#fff;font-size:13px;font-style:normal;white-space:nowrap;overflow:hidden}
+.weeks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.escaleta td:first-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.cta{background:var(--studio);color:#eef0f4}
+.cta .lead{color:#b8bcc7}
+.cta ol{padding-left:20px;max-width:68ch}
+.cta li{margin-bottom:8px}
+footer{font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:900px){.hero-top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.mv{grid-template-columns:minmax(0,1fr)}.mon.pgm{grid-row:auto}.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:minmax(0,1fr)}.st{padding:0 0 18px 40px}.st::before{top:0;bottom:0;left:9px;width:4px;height:auto;right:auto}.st::after{top:0}.gr{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:7.5em minmax(0,1fr) 2.5em}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
+@media(prefers-reduced-motion:no-preference){.rec{animation:blink 1.6s steps(1) infinite}}
+@keyframes blink{50%{opacity:.25}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Rafael Poveda Televisión: un sitio a la altura de 10 Emmy y una plataforma para operar la productora</h1>
+        <p class="lead" style="margin-top:16px">El sitio actual esconde lo mejor que tiene la empresa y arrastra fallas de accesibilidad, contenido y video. Proponemos renovarlo por completo y construir, sobre la misma base, un panel interno para inventario de equipos, flota, asistencia biométrica y producciones.</p>
+      </div>
+      <div class="facts" aria-label="Lo que ya tiene RPTV">
+        <div><b class="num">17 años</b><span>de trayectoria</span></div>
+        <div><b class="num">10 Emmy</b><span>y 2 premios Simón Bolívar</span></div>
+        <div><b class="num">35 canales</b><span>emiten Testigo Directo</span></div>
+        <div><b class="num">+700 medios</b><span>descargan su contenido</span></div>
+      </div>
+    </div>
+
+    <div class="mv" role="img" aria-label="Multiviewer con cuatro maquetas: el sitio nuevo al aire, el panel de gestión en previo, el control de asistencia y la ficha de un equipo con código QR">
+      <div class="mon pgm">
+        <div class="site">
+          <div class="snav"><span class="logo">RP<i>TV</i></span><span>Producciones</span><span>Servicios</span><span>Estudio</span><span>Noticias</span><span>Nosotros</span><span class="btn">Cotizar</span></div>
+          <div class="shero">
+            <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+              <polygon points="430,0 470,0 560,300 330,300" fill="url(#beam)"/>
+              <rect x="0" y="250" width="600" height="50" fill="#0b0c0f" opacity=".7"/>
+              <g transform="translate(400 150)">
+                <rect x="-6" y="40" width="12" height="70" fill="#2a2d36"/>
+                <path d="M-40 110 L0 60 L40 110" stroke="#2a2d36" stroke-width="6" fill="none"/>
+                <rect x="-50" y="0" width="100" height="44" rx="6" fill="#30343f"/>
+                <rect x="-50" y="0" width="100" height="10" rx="4" fill="#454a57"/>
+                <circle cx="62" cy="22" r="20" fill="#20232b" stroke="#454a57" stroke-width="4"/>
+                <circle cx="62" cy="22" r="9" fill="#5e7bd6" opacity=".8"/>
+                <circle cx="-38" cy="-6" r="5" fill="#e0201b" class="rec"/>
+              </g>
+            </svg>
+            <span class="play"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="#fff"/></svg>Reel 2026, 1:30</span>
+            <div class="cap"><b>Historias que llegan a 35 canales en el mundo</b><span>Producción, transmisión y noticias desde Bogotá</span></div>
+          </div>
+          <div class="rail">
+            <div class="poster" style="background:linear-gradient(160deg,#7a1512,#2a0807)">Testigo Directo</div>
+            <div class="poster" style="background:linear-gradient(160deg,#1d4fd8,#0b1a4a)">Impacto Mundo</div>
+            <div class="poster" style="background:linear-gradient(160deg,#c77a00,#4a2500)">Kurda Konducta</div>
+            <div class="poster" style="background:linear-gradient(160deg,#0f7a4a,#04291a)">Noticias RPTV</div>
+          </div>
+        </div>
+        <span class="tag">PGM Sitio nuevo</span>
+      </div>
+      <div class="mon pvw">
+        <div class="pan">
+          <div class="kpis"><div><b class="num">14</b>equipos fuera</div><div><b class="num">87/104</b>presentes</div><div><b class="num">3</b>alertas</div></div>
+          <div class="row"><span>Sony FX6 A-0142</span><span class="pill out">En rodaje</span></div>
+          <div class="row"><span>Camioneta JKL-482</span><span class="pill warn">SOAT 12 días</span></div>
+          <div class="row"><span>Dron DJI Inspire 3</span><span class="pill ok">Disponible</span></div>
+        </div>
+        <span class="tag">PVW Panel</span>
+      </div>
+      <div class="smalls">
+        <div class="mon">
+          <div class="att">
+            <div class="row"><span>Camarógrafo</span><span class="num">6:02</span></div>
+            <div class="row"><span>Editora</span><span class="num">7:58</span></div>
+            <div class="row"><span>Conductor</span><span class="pill warn">Sin salida</span></div>
+          </div>
+          <span class="tag">CAM 3 Asistencia</span>
+        </div>
+        <div class="mon">
+          <div class="qr"><div class="phone"><svg viewBox="0 0 21 21" aria-hidden="true" id="qr"></svg>FX6 A-0142<br><b>Entregar</b></div></div>
+          <span class="tag">CAM 4 QR</span>
+        </div>
+      </div>
+    </div>
+    <p class="note">Maquetas ilustrativas con datos de ejemplo. Las cifras de la parte superior salen del sitio actual de RPTV.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Secciones de la propuesta"><div class="in">
+  <a href="#diagnostico">Diagnóstico</a><a href="#sitio">Sitio nuevo</a><a href="#video">Video</a><a href="#accesibilidad">Accesibilidad</a><a href="#plataforma">Plataforma interna</a><a href="#asistencia">Asistencia</a><a href="#tecnologia">Tecnología</a><a href="#plan">Plan por fases</a><a href="#pasos">Próximos pasos</a>
+</div></nav>
+
+<main>
+<section class="band" id="diagnostico">
+  <div class="wrap">
+    <h2>El sitio actual tiene 20 problemas verificables, 8 de ellos graves</h2>
+    <p class="lead">Revisamos las 10 páginas públicas, su código y sus videos el 7 de diciembre de 2026. Cada hallazgo tiene evidencia que se puede comprobar hoy.</p>
+    <div class="tally" id="tally"></div>
+    <div class="legend"><span><i class="dot" style="background:var(--red)"></i>Grave</span><span><i class="dot" style="background:var(--blue)"></i>Medio</span><span><i class="dot" style="background:var(--line)"></i>Menor</span></div>
+    <h3 style="margin-top:32px">Hallazgos con evidencia y solución</h3>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar hallazgos por gravedad"></div>
+    <div class="scroll"><table class="stack" id="ftable"><thead><tr><th>Gravedad</th><th>Área</th><th>Hallazgo</th><th>Evidencia</th><th>Qué proponemos</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Lo que la empresa ya tiene y el sitio no está contando</h2>
+    <p class="lead">Estos datos están en el sitio, pero dispersos, sin contexto o detrás de contadores que se leen como cero sin JavaScript. Son el material de la nueva narrativa.</p>
+    <div class="strengths">
+      <div><b class="num">2,8 M</b><span>seguidores de Testigo Directo</span></div>
+      <div><b class="num">6.005.281</b><span>personas alcanzadas con proyectos digitales</span></div>
+      <div><b class="num">+30</b><span>salas de edición y graficación</span></div>
+      <div><b class="num">+100</b><span>profesionales multidisciplinarios</span></div>
+      <div><b class="num">+150</b><span>emisoras transmiten Radio Colombia</span></div>
+      <div><b class="num">121</b><span>clientes, según el contador del sitio</span></div>
+    </div>
+    <p style="margin-top:20px">Además: el director general fue corresponsal de Telemundo Network y ha producido para CNN, Fox News, Univisión y ABC de Australia. Hay cinco marcas propias con audiencia real (Testigo Directo, Impacto Mundo, Impacto Venezuela, Noticias RPTV, Kurda Konducta) y una agencia de noticias con modelo propio. Nada de eso tiene hoy una página que lo demuestre con video, cifras con fecha de corte y casos.</p>
+    <p style="color:var(--mut);font-size:14px">Nota: el sitio cita a la vez +700 medios, 300 emisoras aliadas y +150 emisoras. Conviene confirmar con RPTV cuál cifra corresponde a qué servicio antes de publicarlas.</p>
+  </div>
+</section>
+
+<section class="band" id="sitio">
+  <div class="wrap">
+    <h2>Un sitio organizado como una cadena: producciones al frente, servicios para quien compra</h2>
+    <p class="lead">Hoy el menú sigue el organigrama (Producción, Agencia, Comunicación, Digital) y pone la política de datos al mismo nivel que los servicios. El sitio nuevo se organiza por lo que busca cada visitante: un canal que quiere ver el trabajo, una marca que quiere pautar, una entidad que necesita prensa, alguien que alquila estudio.</p>
+    <div class="map">
+      <div><b>Inicio</b><span>Reel con control de pausa, producciones destacadas, cifras con fecha, clientes, premios y una sola acción: cotizar.</span></div>
+      <div><b>Producciones</b><span>Catálogo tipo plataforma de streaming. Ficha por programa con temporadas, episodios, canales de emisión, premios y créditos.</span></div>
+      <div><b>Servicios</b><span>Producción, transmisiones en vivo y satelitales, contenido sonoro y pódcast, comunicación estratégica, ATL y BTL. Cada uno con casos y video.</span></div>
+      <div><b>Estudio y equipos</b><span>Catálogo de alquiler conectado al inventario real: fotos, especificaciones, disponibilidad por fecha y solicitud de reserva.</span></div>
+      <div><b>Agencia de noticias</b><span>Cómo funciona la red de medios y emisoras, para oficinas de prensa, con acceso directo a Noticias RPTV.</span></div>
+      <div><b>Marcas y pauta</b><span>Media kit descargable con audiencias por proyecto y formatos de integración de marca.</span></div>
+      <div><b>Nosotros</b><span>Historia, línea de tiempo de premios, director y equipo, recorrido por estudio y salas.</span></div>
+      <div><b>Academia</b><span>Reemplaza la página Talleres, hoy caída: calendario, inscripción y certificados.</span></div>
+      <div><b>Sala de prensa</b><span>Noticias de la empresa, lanzamientos y premios, con fechas. Mantiene el sitio vivo para buscadores.</span></div>
+      <div><b>Trabaja con nosotros</b><span>Vacantes reales, convocatorias freelance por rol y envío de CV con autorización de datos.</span></div>
+      <div><b>Contacto</b><span>Brief guiado por tipo de proyecto, WhatsApp, mapa y horarios.</span></div>
+      <div><b>English</b><span>Versión en inglés de producciones, servicios y nosotros, para canales y coproductores internacionales.</span></div>
+    </div>
+    <div class="two" style="margin-top:28px">
+      <div class="box"><h3><i class="dot" style="background:var(--red)"></i>Conversión, no solo vitrina</h3><ul><li>Formulario por pasos: tipo de proyecto, fechas, presupuesto aproximado, archivos de referencia.</li><li>Cotizador de alquiler de estudio y equipos con disponibilidad real.</li><li>Cada solicitud llega al panel interno como oportunidad, con responsable y seguimiento.</li><li>Opcional: asesor con IA que responde dudas de servicios y lleva la conversación a WhatsApp.</li></ul></div>
+      <div class="box"><h3><i class="dot" style="background:var(--blue)"></i>Contenido editable sin agencia</h3><ul><li>Gestor de contenidos en español para producciones, episodios, noticias, vacantes y talleres.</li><li>Corrección de estilo completa de los textos actuales y redacción nueva de cada servicio.</li><li>Fin de la dependencia de la agencia anterior: dominio, videos y cuentas a nombre de RPTV.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="video">
+  <div class="wrap two">
+    <div>
+      <h2>Los videos pasan a ser el producto, no un fondo decorativo</h2>
+      <p class="lead">Hoy hay siete videos en todo el sitio: un fondo en bucle subido por una cuenta personal, un video institucional, cinco promos de un minuto y un video alojado en la cuenta de la agencia que hizo el sitio. Una productora debe verse como una plataforma de contenido.</p>
+      <p>El catálogo se navega como un servicio de streaming: carriles por programa y por formato (documental, noticiero, comercial, pódcast, transmisión en vivo), vista previa muda al pasar el cursor, ficha con sinopsis, créditos y canales de emisión, y modo teatro para ver a pantalla completa.</p>
+    </div>
+    <div class="box">
+      <h3>Cómo se reproduce cada video</h3>
+      <ul>
+        <li><b>Reproductor propio</b> con transmisión adaptativa (Mux o Cloudflare Stream): carga rápida, sin anuncios ni videos sugeridos de terceros al final.</li>
+        <li><b>YouTube</b> se mantiene para alcance y monetización, con carga diferida: solo se descarga al pulsar reproducir.</li>
+        <li><b>Subtítulos y transcripción</b> en español e inglés, generados y revisados. Sirven para accesibilidad y para buscadores.</li>
+        <li><b>Capítulos</b> en piezas largas como Testigo Directo.</li>
+        <li><b>Reel de portada</b> corto, sin sonido, con botón visible de pausa y una imagen fija para quien prefiere menos movimiento.</li>
+        <li><b>Datos estructurados</b> de video para que cada pieza aparezca con miniatura en Google.</li>
+        <li><b>Cortes verticales</b> de cada producción para redes, desde el mismo gestor.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="accesibilidad">
+  <div class="wrap">
+    <h2>Meta: cumplir WCAG 2.2 nivel AA y medirlo en cada entrega</h2>
+    <p class="lead">Un medio que informa a millones de personas necesita que su sitio funcione con lector de pantalla, solo teclado, zoom al 200 % y conexión móvil lenta.</p>
+    <div class="grid3">
+      <div class="box"><h3>Percibible</h3><ul><li>Texto alternativo en todas las imágenes con información.</li><li>Subtítulos en todos los videos y transcripción en los largos.</li><li>Contraste mínimo 4,5:1 en textos.</li><li>Cifras en HTML, legibles sin JavaScript.</li></ul></div>
+      <div class="box"><h3>Operable</h3><ul><li>Todo se usa con teclado, con foco visible.</li><li>Pausa en cualquier video que se mueva más de 5 segundos.</li><li>Enlace para saltar al contenido.</li><li>Áreas de toque de al menos 24 px, idealmente 44 px.</li></ul></div>
+      <div class="box"><h3>Comprensible y robusto</h3><ul><li>Formularios con etiquetas visibles y errores que explican cómo corregir.</li><li>Un H1 por página y encabezados en orden.</li><li>Idioma declarado por página (es y en).</li><li>Respeto por la preferencia de movimiento reducido.</li></ul></div>
+    </div>
+    <h3 style="margin-top:32px">Rendimiento y buscadores</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Indicador</th><th>Hoy</th><th>Meta</th></tr></thead><tbody>
+      <tr><td data-l="Indicador">Hojas de estilo en la portada</td><td data-l="Hoy" class="num">51</td><td data-l="Meta" class="num">1 a 3</td></tr>
+      <tr><td data-l="Indicador">Scripts en la portada</td><td data-l="Hoy" class="num">17</td><td data-l="Meta">Solo los necesarios, diferidos</td></tr>
+      <tr><td data-l="Indicador">Carga del contenido principal (LCP)</td><td data-l="Hoy">Se mide en el descubrimiento</td><td data-l="Meta" class="num">menos de 2,5 s</td></tr>
+      <tr><td data-l="Indicador">Respuesta a la interacción (INP)</td><td data-l="Hoy">Se mide en el descubrimiento</td><td data-l="Meta" class="num">menos de 200 ms</td></tr>
+      <tr><td data-l="Indicador">Imagen al compartir en redes</td><td data-l="Hoy" class="num">299 × 286 px</td><td data-l="Meta" class="num">1200 × 630 px por página</td></tr>
+      <tr><td data-l="Indicador">Puntaje de accesibilidad automático</td><td data-l="Hoy">Se mide en el descubrimiento</td><td data-l="Meta">95 o más, más revisión manual</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="band alt" id="plataforma">
+  <div class="wrap">
+    <h2>RPTV Central: un panel para saber dónde está cada equipo, cada vehículo y cada persona</h2>
+    <p class="lead">Durante las capacitaciones apareció la necesidad concreta: el inventario de cámaras y camionetas no tiene un sistema propio y la asistencia sale de un Excel que exporta el lector de huellas. Proponemos una plataforma interna, en el mismo sistema del sitio, que crece por módulos.</p>
+    <h3 style="margin-top:20px">El recorrido de un equipo, de la reserva a la devolución</h3>
+    <div class="route">
+      <div class="st"><b>Reserva</b>Producción pide el kit para fechas concretas; el sistema avisa si choca con otra.</div>
+      <div class="st hot"><b>Entrega</b>Almacén escanea el QR, toma fotos del estado y quien recibe firma en el celular.</div>
+      <div class="st hot"><b>En rodaje</b>El panel muestra quién lo tiene, en qué producción y hasta cuándo.</div>
+      <div class="st"><b>Devolución</b>Se escanea de nuevo con lista de chequeo: accesorios, baterías, tarjetas.</div>
+      <div class="st"><b>Mantenimiento</b>Si hay daño se abre una orden de trabajo y el equipo sale del catálogo.</div>
+    </div>
+    <div class="grid3" style="margin-top:24px">
+      <div class="mod"><h3><i class="dot" style="background:var(--red)"></i>Inventario de activos</h3><p>Cámaras, lentes, drones, luces, audio, grúas, estudio y salas de edición.</p><ul><li>Ficha con serial, foto, valor, fecha de compra, garantía, póliza y documentos.</li><li>Código QR por equipo y por kit.</li><li>Estado, ubicación y responsable actual.</li><li>Depreciación para contabilidad bajo NIIF.</li></ul></div>
+      <div class="mod"><h3><i class="dot" style="background:var(--red)"></i>Salidas y préstamos</h3><p>El corazón operativo, usado desde el celular.</p><ul><li>Entrega y devolución con escaneo y firma digital.</li><li>Acta de entrega en PDF enviada al correo.</li><li>Alertas de equipos vencidos sin devolver.</li><li>Historial completo por equipo y por persona.</li></ul></div>
+      <div class="mod"><h3><i class="dot" style="background:var(--red)"></i>Flota vehicular</h3><p>Camionetas, unidades móviles y vehículos de producción.</p><ul><li>Alertas de vencimiento de SOAT, revisión técnico mecánica y licencias.</li><li>Kilometraje, combustible y mantenimientos.</li><li>Conductor y producción asignados por día.</li><li>Costo por kilómetro y por producción.</li></ul></div>
+      <div class="mod"><h3><i class="dot" style="background:var(--blue)"></i>Mantenimiento</h3><ul><li>Planes preventivos por horas de uso o por fecha.</li><li>Órdenes correctivas con proveedor, costo y tiempo fuera de servicio.</li><li>Indicador de equipos disponibles por categoría.</li></ul></div>
+      <div class="mod"><h3><i class="dot" style="background:var(--blue)"></i>Producciones y reservas</h3><ul><li>Calendario de rodajes, estudio y las salas de edición.</li><li>Equipo humano, equipos y vehículos asignados a cada producción.</li><li>Orden del día (call sheet) generada y enviada al equipo.</li><li>Costo real de recursos por producción.</li></ul></div>
+      <div class="mod"><h3><i class="dot" style="background:var(--blue)"></i>Personal y freelancers</h3><ul><li>Hoja de vida, contrato, roles y tarifas.</li><li>Certificaciones con vencimiento: trabajo en alturas, piloto de dron, licencia de conducción.</li><li>Disponibilidad para convocar a producciones.</li></ul></div>
+      <div class="mod"><h3><i class="dot" style="background:var(--line)"></i>Clientes y cotizaciones</h3><ul><li>Las solicitudes del sitio entran como oportunidades.</li><li>Cotizaciones con plantilla RPTV y seguimiento hasta producción.</li><li>Alquileres de estudio y equipos ligados al inventario.</li></ul></div>
+      <div class="mod"><h3><i class="dot" style="background:var(--line)"></i>Tablero y asistente</h3><ul><li>Pantalla de inicio con equipos fuera, presentes del día y alertas.</li><li>Asistente con IA para preguntar en lenguaje natural: qué cámaras están fuera, quién no marcó salida ayer.</li><li>Los cambios que propone los aprueba una persona.</li></ul></div>
+      <div class="mod"><h3><i class="dot" style="background:var(--line)"></i>Roles y auditoría</h3><ul><li>Perfiles: gerencia, producción, almacén, talento humano, conductores, colaboradores.</li><li>Cada quien ve solo lo que le corresponde.</li><li>Registro de quién cambió qué y cuándo.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="asistencia">
+  <div class="wrap two">
+    <div>
+      <h2>Asistencia: del Excel del lector de huellas a un reporte listo para nómina</h2>
+      <p class="lead">No hace falta cambiar el lector. Empezamos leyendo el archivo que ya exporta y, si el modelo lo permite, después nos conectamos directo.</p>
+      <ul>
+        <li><b>Etapa 1, importación.</b> Talento humano sube el Excel; el sistema reconoce las columnas, une a cada persona con su ficha y marca inconsistencias: entradas sin salida, marcaciones duplicadas, turnos que cruzan la medianoche.</li>
+        <li><b>Etapa 2, conexión directa.</b> Muchos lectores (por ejemplo ZKTeco) envían las marcaciones por red. Las registramos en tiempo real, sin archivos.</li>
+        <li><b>Marcación en rodaje.</b> Para equipos fuera de la sede, registro desde el celular con ubicación al inicio y fin de la jornada, aprobado por el jefe de producción.</li>
+        <li><b>Novedades.</b> Vacaciones, incapacidades, permisos y compensatorios en el mismo calendario.</li>
+        <li><b>Reportes.</b> Horas ordinarias, extra, nocturnas, dominicales y festivas por persona y periodo, exportables al sistema de nómina.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box">
+        <h3>Reglas de cálculo, configurables</h3>
+        <p style="font-size:15px">Valores de referencia de la ley colombiana a diciembre de 2026. Se parametrizan y se validan con el área de nómina o el asesor laboral de RPTV antes de salir a producción.</p>
+        <div class="scroll"><table class="rules"><tbody>
+          <tr><td>Jornada máxima semanal (Ley 2101 de 2021)</td><td class="num">42 h</td></tr>
+          <tr><td>Inicio de jornada nocturna (Ley 2466 de 2025)</td><td class="num">7:00 p. m.</td></tr>
+          <tr><td>Recargo nocturno</td><td class="num">35 %</td></tr>
+          <tr><td>Recargo dominical y festivo desde julio de 2026</td><td class="num">90 %</td></tr>
+          <tr><td>Festivos</td><td>Calendario colombiano con traslados</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="box" style="margin-top:16px">
+        <h3><i class="dot" style="background:var(--red)"></i>La huella es un dato sensible</h3>
+        <p style="font-size:15px;margin:0">Según la Ley 1581 de 2012, los datos biométricos requieren autorización previa, expresa e informada. La plataforma guarda solo las marcaciones (persona, fecha y hora), no la plantilla de la huella, y deja registro de la autorización de cada colaborador.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tecnologia">
+  <div class="wrap">
+    <h2>Una sola base para el sitio y el panel, propiedad de RPTV</h2>
+    <p class="lead">Sitio, gestor de contenidos y panel interno comparten datos: el catálogo de alquiler del sitio lee el inventario real y las solicitudes del sitio llegan al panel. Todo queda a nombre de la empresa.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Capa</th><th>Propuesta</th><th>Por qué</th></tr></thead><tbody>
+      <tr><td data-l="Capa">Sitio público</td><td data-l="Propuesta">Next.js con páginas prerenderizadas</td><td data-l="Por qué">Carga casi instantánea, excelente posicionamiento y sin los 51 archivos de estilo de la plantilla actual.</td></tr>
+      <tr><td data-l="Capa">Gestor de contenidos</td><td data-l="Propuesta">Gestor en español integrado al proyecto</td><td data-l="Por qué">El equipo de RPTV publica producciones, episodios, noticias y vacantes sin depender de nadie.</td></tr>
+      <tr><td data-l="Capa">Panel interno</td><td data-l="Propuesta">Aplicación web instalable en el celular</td><td data-l="Por qué">Almacén y producción escanean QR y firman desde el teléfono, sin instalar nada desde tiendas.</td></tr>
+      <tr><td data-l="Capa">Base de datos</td><td data-l="Propuesta">PostgreSQL administrado con copias diarias</td><td data-l="Por qué">Datos relacionales (equipos, personas, producciones) con respaldo y recuperación.</td></tr>
+      <tr><td data-l="Capa">Video</td><td data-l="Propuesta">Mux o Cloudflare Stream, más YouTube</td><td data-l="Por qué">Calidad adaptativa y control propio, sin perder el alcance de YouTube.</td></tr>
+      <tr><td data-l="Capa">Acceso</td><td data-l="Propuesta">Cuentas por rol con verificación en dos pasos</td><td data-l="Por qué">Protege datos de personal, biométricos y costos.</td></tr>
+      <tr><td data-l="Capa">Alojamiento</td><td data-l="Propuesta">Vercel con dominio y cuentas a nombre de RPTV</td><td data-l="Por qué">Despliegues sin caída, certificados automáticos y protección contra ataques.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <h2>Plan en seis fases y unas 32 semanas, con entregas usables desde la semana 12</h2>
+    <p class="lead">Cada fase termina con algo en producción. El sitio sale primero porque es la cara comercial; inventario y préstamos arrancan en paralelo porque es el dolor operativo más claro.</p>
+    <div class="gantt" id="gantt" aria-label="Cronograma por fases en semanas"></div>
+    <div class="gr" style="margin-top:4px"><span></span><div class="weeks"><span>Sem 1</span><span>8</span><span>16</span><span>24</span><span>32</span></div></div>
+    <h3 style="margin-top:32px">Escaleta de entregas</h3>
+    <div class="scroll"><table class="stack escaleta"><thead><tr><th>Semanas</th><th>Fase</th><th>Entregables</th></tr></thead><tbody id="esc"></tbody></table></div>
+    <h3 style="margin-top:32px">Cómo sabremos que funcionó</h3>
+    <div class="grid3">
+      <div class="box"><h3>Sitio</h3><ul><li>Accesibilidad automática de 95 o más y revisión manual sin fallas graves.</li><li>Solicitudes de cotización por mes, medidas desde el lanzamiento.</li><li>Tiempo de visualización del catálogo de video.</li></ul></div>
+      <div class="box"><h3>Operación</h3><ul><li>Cero equipos sin ubicar en el inventario mensual.</li><li>Cero vencimientos de SOAT o revisión sin alerta previa.</li><li>Ocupación de estudio y salas visible por semana.</li></ul></div>
+      <div class="box"><h3>Talento humano</h3><ul><li>Cierre de asistencia del periodo en minutos, no en días de Excel.</li><li>Inconsistencias de marcación detectadas antes de nómina.</li><li>Autorización de datos biométricos registrada al 100 %.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="pasos">
+  <div class="wrap two">
+    <div>
+      <h2>Próximos pasos</h2>
+      <p class="lead">La cotización se entrega por fase al cerrar el descubrimiento, cuando el alcance de cada módulo esté validado con las áreas.</p>
+      <ol>
+        <li>Reunión con gerencia para priorizar: sitio, inventario o asistencia primero.</li>
+        <li>Talleres de dos horas con almacén, producción y talento humano.</li>
+        <li>Entrega de la propuesta económica por fases.</li>
+        <li>Arranque del descubrimiento y del diseño de la nueva identidad digital.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Lo que necesitamos de RPTV</h3>
+      <ol>
+        <li>Acceso al WordPress, al dominio y a Cloudflare.</li>
+        <li>Lista actual de equipos y vehículos, aunque esté en hojas sueltas.</li>
+        <li>Un Excel real del lector de huellas y la marca y modelo del lector.</li>
+        <li>Reglas internas de turnos, horas extra y rodajes fuera de sede.</li>
+        <li>Masters o enlaces de las producciones y el reel más reciente.</li>
+        <li>Logos de clientes con autorización para publicarlos.</li>
+        <li>Confirmación de cifras: emisoras, medios, clientes y años de trayectoria.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Propuesta de renovación digital para Rafael Poveda Televisión. Diagnóstico realizado el 7 de diciembre de 2026 sobre rafaelpovedatv.com. Las maquetas usan datos de ejemplo.</div></footer>
+
+<script>
+{
+const F=[
+["alta","Técnico","La página Talleres devuelve error 500","Está enlazada desde el pie de todas las páginas","Reemplazarla por la sección Academia con calendario e inscripción"],
+["alta","Video","El video de portada está en una cuenta personal","El fondo de Inicio es «AUTO PROMO NUEVA», subido a YouTube por un tercero","Alojar todo el video en plataforma y cuentas de RPTV"],
+["alta","Video","El video de Nosotros depende de la agencia anterior","Se sirve desde el CDN de Spotlightr de Revolution Media Marketing","Migrarlo al reproductor propio"],
+["alta","Accesibilidad","Formularios sin etiquetas","Contacto y Trabaja con nosotros usan solo texto de ejemplo; no hay ningún elemento label","Etiquetas visibles, errores claros y confirmación anunciada"],
+["alta","Accesibilidad","Imágenes sin texto alternativo","15 de las 17 imágenes de Inicio tienen alt vacío, incluidos los logos de los proyectos","Texto alternativo en todo contenido con información"],
+["alta","Contenido","Restos de plantilla publicados","«[$$$$$$$$$$$$]» en Proyectos Digitales, imágenes «New Collection» e «Instashop», barras «0%» en premios, filtros que no filtran","Contenido redactado desde cero para cada página"],
+["alta","Contenido","No hay catálogo de producciones","Cada programa tiene solo un logo y una promo; no hay temporadas, episodios ni créditos","Fichas por programa con video, emisión y premios"],
+["alta","Confianza","La sección de clientes no muestra clientes","«Ya nos eligen» lista marcas propias y canales de YouTube","Logos autorizados y casos con resultados"],
+["media","Accesibilidad","Video de fondo sin control de pausa","Reproducción automática en bucle, también en móvil","Reel corto con botón de pausa y alternativa fija"],
+["media","Contenido","Cifras que dependen de JavaScript","Sin JavaScript los contadores muestran «0 +»; las cifras reales (121 clientes, 6.005.281 personas) no están en el HTML","Cifras en el HTML con fecha de corte"],
+["media","Contenido","Sitio desactualizado","Pie con © 2022, imágenes más recientes de junio de 2024, sin noticias ni fechas","Sala de prensa y contenido con fechas"],
+["media","Contenido","Errores de ortografía","«mas de 30 salas», «estratégias», «crísis», «micpro programas», «Bolivar», «PREMIOS EMY»","Corrección de estilo completa"],
+["media","Legal","Política de datos en un PDF incrustado","Se muestra con el visor de Google Docs dentro de un iframe; no es accesible ni indexable","Política en HTML y casilla de autorización en cada formulario"],
+["media","SEO","La portada no tiene H1","Inicio tiene 0 títulos H1 y Proyectos Digitales tiene 4","Un H1 por página y jerarquía ordenada"],
+["media","Rendimiento","Exceso de código de plantilla","51 hojas de estilo y 17 scripts en Inicio (Elementor, Elementor Pro, dos kits de widgets, Popup Maker)","Sitio prerenderizado con estilos mínimos"],
+["media","Conversión","Una sola acción genérica","«Contáctenos» en todas las páginas y un formulario de tres campos sin tipo de proyecto","Brief guiado, WhatsApp y cotizador de alquiler"],
+["media","Comercial","Alquiler de estudio y equipos sin catálogo","Una tarjeta de texto de una línea por servicio","Catálogo con fotos y disponibilidad desde el inventario"],
+["baja","Alcance","Solo en español, con títulos mezclados en inglés","«Creative campaign», «Influencer», «youtube production»","Versión completa en inglés para clientes internacionales"],
+["baja","SEO","Imagen para compartir pequeña y sin datos de video","og:image de 299 × 286 px; sin datos estructurados de video","Imagen de 1200 × 630 por página y marcado de video"],
+["baja","Navegación","Menú ordenado por organigrama","Política de datos en el menú principal; Talleres y Trabaja con nosotros solo en el pie","Menú por intención del visitante"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lab={alta:"Grave",media:"Medio",baja:"Menor"};
+const col={alta:"var(--red)",media:"var(--blue)",baja:"var(--line)"};
+const areas=[...new Set(F.map(f=>f[1]))];
+const max=Math.max(...areas.map(a=>F.filter(f=>f[1]===a).length));
+const tally=document.getElementById("tally");
+tally.innerHTML=areas.map(a=>{const r=F.filter(f=>f[1]===a);return `<div class="tr"><span>${esc(a)}</span><div class="bar" style="width:${r.length/max*100}%">${["alta","media","baja"].map(s=>{const n=r.filter(f=>f[0]===s).length;return n?`<i style="width:${n/r.length*100}%;background:${col[s]}" title="${lab[s]}: ${n}"></i>`:""}).join("")}</div><span class="num">${r.length}</span></div>`}).join("");
+const tb=document.querySelector("#ftable tbody");
+const render=sev=>{tb.innerHTML=F.filter(f=>sev==="todas"||f[0]===sev).map(f=>`<tr><td data-l="Gravedad"><span class="sev s-${f[0]}">${lab[f[0]]}</span></td><td data-l="Área">${esc(f[1])}</td><td data-l="Hallazgo"><b>${esc(f[2])}</b></td><td data-l="Evidencia">${esc(f[3])}</td><td data-l="Qué proponemos">${esc(f[4])}</td></tr>`).join("")};
+const fl=document.getElementById("filters");
+const opts=[["todas","Todos ("+F.length+")"],...["alta","media","baja"].map(s=>[s,lab[s]+" ("+F.filter(f=>f[0]===s).length+")"])];
+fl.innerHTML=opts.map((o,i)=>`<button type="button" id="f-${o[0]}" data-s="${o[0]}" aria-pressed="${i===0}">${o[1]}</button>`).join("");
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of fl.children)x.setAttribute("aria-pressed",x===b);render(b.dataset.s)});
+render("todas");
+const P=[
+["Descubrimiento y diseño",1,3,"var(--ink)","Entrevistas con áreas, inventario de contenido, levantamiento de activos y del Excel del lector, mapa del sitio, identidad digital y prototipo navegable."],
+["Sitio web nuevo",3,12,"var(--red)","Diseño y desarrollo de todas las secciones, gestor de contenidos, catálogo de producciones, reproductor, migración de textos corregidos, versión en inglés, accesibilidad AA y lanzamiento."],
+["Inventario, salidas y flota",6,14,"var(--blue)","Carga inicial de equipos y vehículos, etiquetas QR, entregas y devoluciones con firma, alertas de SOAT y revisión, catálogo de alquiler conectado al sitio."],
+["Asistencia y horas",12,18,"var(--blue)","Importador del Excel, reglas de cálculo validadas con nómina, novedades, marcación en rodaje y reportes exportables. Conexión directa con el lector si el modelo lo permite."],
+["Producciones, reservas y cotizaciones",17,26,"var(--blue)","Calendario de rodajes, reserva de estudio y salas, órdenes del día, oportunidades desde el sitio y cotizaciones."],
+["Acompañamiento y mejora",26,32,"var(--mut)","Capacitación por rol, asistente con IA en el panel, ajustes con datos de uso y soporte."]];
+const W=32;
+document.getElementById("gantt").innerHTML=P.map(p=>`<div class="gr"><span>${esc(p[0])}</span><div class="track"><i style="left:${(p[1]-1)/W*100}%;width:${(p[2]-p[1]+1)/W*100}%;background:${p[3]}">${p[2]-p[1]+1} sem</i></div></div>`).join("");
+document.getElementById("esc").innerHTML=P.map(p=>`<tr><td data-l="Semanas">${p[1]} a ${p[2]}</td><td data-l="Fase"><b>${esc(p[0])}</b></td><td data-l="Entregables">${esc(p[4])}</td></tr>`).join("");
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+let q="";for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const on=f?((x%14===0||x%14===6||y%14===0||y%14===6)||((x%14)>1&&(x%14)<5&&(y%14)>1&&(y%14)<5)):rnd()>.5;if(on)q+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+document.getElementById("qr").innerHTML=q;
+}
+</script>
+</body>
+</html>

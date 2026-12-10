@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "../styles/rptv-tokens.css";
+
+/* Tema: next-themes pone data-theme="dark" | "light" en <html>. El sitio arranca en oscuro. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-instrument), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accion: var(--accion);
+  --color-accion-hover: var(--accion-hover);
+  --color-on-accion: var(--on-accion);
+  --color-enlace: var(--enlace);
+  --color-destacado: var(--destacado);
+  --color-banda: var(--banda);
+  --color-on-banda: var(--on-banda);
+  --color-focus: var(--focus-ring);
+  --color-envivo: var(--envivo);
+  --color-on-envivo: var(--on-envivo);
+  --color-ambar: var(--ambar);
+  --color-ambar-700: var(--ambar-700);
+  --color-ambar-300: var(--ambar-300);
+  --color-ambar-100: var(--ambar-100);
+  --color-negro: var(--negro);
+  --color-cobre: var(--cobre);
+  --color-grafito: var(--grafito);
+  --color-estado-disponible: var(--estado-disponible);
+  --color-estado-disponible-fondo: var(--estado-disponible-fondo);
+  --color-estado-uso: var(--estado-uso);
+  --color-estado-uso-fondo: var(--estado-uso-fondo);
+  --color-estado-alerta: var(--estado-alerta);
+  --color-estado-alerta-fondo: var(--estado-alerta-fondo);
+  --color-estado-critico: var(--estado-critico);
+  --color-estado-critico-fondo: var(--estado-critico-fondo);
+  --color-estado-inactivo: var(--estado-inactivo);
+  --color-estado-inactivo-fondo: var(--estado-inactivo-fondo);
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --ease-rptv: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+::selection { background: var(--ambar); color: #111114; }
+.skip-link { position: absolute; left: 16px; top: -64px; z-index: 100; background: var(--accion); color: var(--on-accion); padding: 10px 16px; font-weight: 600; border-radius: 2px; }
+.skip-link:focus { top: 12px; }
+
+/* Logo: el negativo en oscuro, el positivo en claro. */
+.logo-claro { display: none; }
+[data-theme="light"] .logo-oscuro { display: none; }
+[data-theme="light"] .logo-claro { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

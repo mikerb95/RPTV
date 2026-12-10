@@ -1,0 +1,51 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>RPTV</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .tinta { fill:var(--ink); }
+  .ambar { fill:var(--ambar); }
+  .suave { fill:var(--ambar-300); }
+  .gris { fill:var(--grafito); }
+  .blk { rx:var(--radius-xs); }
+  .hl { stroke:var(--line-strong); stroke-width:1; }
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:120px; line-height:.92; font-weight:500; letter-spacing:-0.02em; color:var(--ink); font-variation-settings:'opsz' 72; }
+  .tag { margin:var(--space-2) 0 0 6px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      ambar 232x152 bled off the top and right edges (the brand, largest); ink 112x104 and grafito 96x72 above the horizon; their reflections below in ambar 112x72, ambar-300 96x40 and ambar-300 232x96; about 38% of 960x288
+  arrangement the logo's own idea: forms in ink above a horizon, each mirrored below in amber and shorter, like the white rp and its amber reflection; tops end at y 144, reflections start at y 160
+  pattern     editorial row (Newsreader, prestigio periodístico): three hairline rules in line-strong, the horizon at y 152 and two baselines
+  scales      gaps space-2 (8) either side of the horizon, gutters space-4 (16), sides in space-2 multiples; corners radius-xs
+-->
+<rect class="tinta blk" x="24" y="40" width="112" height="104" rx="2"/>
+<rect class="gris blk" x="152" y="72" width="96" height="72" rx="2"/>
+<rect class="ambar blk" x="264" y="-8" width="232" height="152" rx="2"/>
+<rect class="ambar blk" x="24" y="160" width="112" height="72" rx="2"/>
+<rect class="suave blk" x="152" y="160" width="96" height="40" rx="2"/>
+<rect class="suave blk" x="264" y="160" width="232" height="96" rx="2"/>
+<line class="hl" x1="0" y1="152.5" x2="480" y2="152.5"/>
+<line class="hl" x1="0" y1="24.5" x2="248" y2="24.5"/>
+<line class="hl" x1="0" y1="272.5" x2="480" y2="272.5"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">RPTV</h1>
+<p class="tag">Rafael Poveda Televisión: producción y periodismo con 10 premios Emmy.</p>
+</div>
+</div>
+</body>
+</html>

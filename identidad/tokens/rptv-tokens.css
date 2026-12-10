@@ -1,0 +1,159 @@
+/* RPTV, tokens de la identidad visual (dirección Cine). Generado desde identidad/project/tokens.json: no editar a mano. */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap");
+
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --ambar: #fbb040;
+  --blanco: #ffffff;
+  --grafito: #58595b;
+  --negro: #0b0b0c;
+  --negro-950: #050506;
+  --negro-800: #161618;
+  --negro-700: #26262a;
+  --gris-500: #6e6e75;
+  --gris-300: #a8a8ad;
+  --gris-100: #efefed;
+  --ambar-700: #8a5600;
+  --ambar-600: #d98e14;
+  --ambar-300: #ffd28a;
+  --ambar-100: #fff3d9;
+  --cobre: #c2410c;
+  --surface: #0b0b0c;
+  --surface-raised: #161618;
+  --surface-sunken: #050506;
+  --banda: #fbb040;
+  --on-banda: #111114;
+  --line: #26262a;
+  --line-strong: #6e6e75;
+  --ink: #f5f5f4;
+  --ink-muted: #a8a8ad;
+  --accion: #fbb040;
+  --accion-hover: #ffd28a;
+  --on-accion: #111114;
+  --enlace: #fbb040;
+  --destacado: #fbb040;
+  --focus-ring: #fbb040;
+  --envivo: #ff2d20;
+  --on-envivo: #111114;
+  --velo: rgba(0, 0, 0, 0.82);
+  --estado-disponible: #5ed0dc;
+  --estado-disponible-fondo: #0b2e33;
+  --estado-uso: #9fb4ff;
+  --estado-uso-fondo: #17204a;
+  --estado-alerta: #fbb040;
+  --estado-alerta-fondo: #3a2a08;
+  --estado-critico: #ff8e80;
+  --estado-critico-fondo: #451512;
+  --estado-inactivo: #a8a8ad;
+  --estado-inactivo-fondo: #232326;
+  --prog-testigo: #7a1d12;
+  --prog-impacto-mundo: #9a5a06;
+  --prog-impacto-ve: #4a2560;
+  --prog-noticias: #2b2b30;
+  --prog-kurda: #c2410c;
+  --shadow-1: 0 1px 0 rgba(255,255,255,0.04);
+  --shadow-2: 0 12px 32px rgba(0,0,0,0.5);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --ambar: #fbb040;
+  --blanco: #ffffff;
+  --grafito: #58595b;
+  --negro: #0b0b0c;
+  --negro-950: #050506;
+  --negro-800: #161618;
+  --negro-700: #26262a;
+  --gris-500: #6e6e75;
+  --gris-300: #a8a8ad;
+  --gris-100: #efefed;
+  --ambar-700: #8a5600;
+  --ambar-600: #d98e14;
+  --ambar-300: #ffd28a;
+  --ambar-100: #fff3d9;
+  --cobre: #c2410c;
+  --surface: #ffffff;
+  --surface-raised: #f6f6f5;
+  --surface-sunken: #efefed;
+  --banda: #fbb040;
+  --on-banda: #111114;
+  --line: #e4e4e2;
+  --line-strong: #85858c;
+  --ink: #111114;
+  --ink-muted: #55555b;
+  --accion: #111114;
+  --accion-hover: #2a2a2e;
+  --on-accion: #fbb040;
+  --enlace: #8a5600;
+  --destacado: #8a5600;
+  --focus-ring: #111114;
+  --envivo: #e0201b;
+  --on-envivo: #ffffff;
+  --velo: rgba(0, 0, 0, 0.82);
+  --estado-disponible: #076673;
+  --estado-disponible-fondo: #ddf2f4;
+  --estado-uso: #2440b8;
+  --estado-uso-fondo: #e6ebff;
+  --estado-alerta: #8a5600;
+  --estado-alerta-fondo: #fff3d9;
+  --estado-critico: #b3261e;
+  --estado-critico-fondo: #fde6e4;
+  --estado-inactivo: #55555b;
+  --estado-inactivo-fondo: #efefed;
+  --prog-testigo: #7a1d12;
+  --prog-impacto-mundo: #9a5a06;
+  --prog-impacto-ve: #4a2560;
+  --prog-noticias: #2b2b30;
+  --prog-kurda: #c2410c;
+  --shadow-1: 0 1px 2px rgba(11,19,46,0.08);
+  --shadow-2: 0 12px 32px rgba(11,19,46,0.16);
+}
+:root {
+  --font-display: Newsreader, Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --radius-0: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+  --ancho-contenido: 1240px;
+  --ancho-texto: 68ch;
+  --margen-lateral: clamp(16px, 5vw, 64px);
+  --columnas: 12;
+  --medianil: clamp(16px, 2vw, 24px);
+  --bp-movil: 600px;
+  --bp-tableta: 900px;
+  --bp-escritorio: 1240px;
+  --dur-rapida: 120ms;
+  --dur-base: 200ms;
+  --dur-escena: 480ms;
+  --curva-base: cubic-bezier(0.2, 0, 0, 1);
+}
+.display-xl { font-family: var(--font-display); font-size: 72px; line-height: 1.02; font-weight: 500; letter-spacing: -0.02em; font-variation-settings: 'opsz' 72; }
+.display-l { font-family: var(--font-display); font-size: 56px; line-height: 1.05; font-weight: 500; letter-spacing: -0.015em; font-variation-settings: 'opsz' 60; }
+.titulo-1 { font-family: var(--font-display); font-size: 44px; line-height: 1.08; font-weight: 500; letter-spacing: -0.01em; font-variation-settings: 'opsz' 44; }
+.titulo-2 { font-family: var(--font-display); font-size: 34px; line-height: 1.12; font-weight: 500; font-variation-settings: 'opsz' 34; }
+.titulo-3 { font-family: var(--font-display); font-size: 26px; line-height: 1.2; font-weight: 600; font-variation-settings: 'opsz' 26; }
+.cifra { font-family: var(--font-display); font-size: 48px; line-height: 1; font-weight: 500; font-variation-settings: 'opsz' 48; }
+.cita { font-family: var(--font-display); font-size: 28px; line-height: 1.3; font-weight: 400; font-style: italic; font-variation-settings: 'opsz' 28; }
+.lead { font-family: var(--font-sans); font-size: 20px; line-height: 1.5; font-weight: 400; }
+.cuerpo { font-family: var(--font-sans); font-size: 17px; line-height: 1.6; font-weight: 400; }
+.cuerpo-panel { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; font-weight: 400; }
+.etiqueta { font-family: var(--font-sans); font-size: 14px; line-height: 1.3; font-weight: 600; letter-spacing: 0.01em; }
+.boton { font-family: var(--font-sans); font-size: 15px; line-height: 1; font-weight: 600; }
+.cifra-tabla { font-family: var(--font-sans); font-size: 15px; line-height: 1.3; font-weight: 500; }
+.nota { font-family: var(--font-sans); font-size: 13px; line-height: 1.45; font-weight: 400; }
+.rotulo-nombre { font-family: var(--font-sans); font-size: 34px; line-height: 1.05; font-weight: 700; font-stretch: 75%; }
+.rotulo-cargo { font-family: var(--font-sans); font-size: 22px; line-height: 1.2; font-weight: 500; font-stretch: 75%; }
+.miniatura { font-family: var(--font-sans); font-size: 64px; line-height: 0.95; font-weight: 700; letter-spacing: -0.01em; font-stretch: 75%; }
+@media (max-width: 600px) { .display-xl { font-size: 44px; } .display-l { font-size: 38px; } .titulo-1 { font-size: 34px; } .titulo-2 { font-size: 28px; } .titulo-3 { font-size: 22px; } .lead { font-size: 18px; } .cuerpo { font-size: 16px; } }

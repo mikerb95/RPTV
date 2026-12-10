@@ -1,0 +1,61 @@
+import type { Metadata, Viewport } from "next";
+import { Newsreader, Instrument_Sans } from "next/font/google";
+import { notFound } from "next/navigation";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import { Providers } from "@/components/providers";
+import "../globals.css";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
+
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rafaelpovedatv.com";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+  ],
+};
+
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "common.meta" });
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: t("title"), template: `%s · RPTV` },
+    description: t("description"),
+    applicationName: "Rafael Poveda Televisión",
+    icons: { icon: "/brand/rptv-icono-512.png", apple: "/brand/rptv-icono-512.png" },
+    openGraph: { siteName: "Rafael Poveda Televisión", locale: locale === "es" ? "es_CO" : "en_US", type: "website" },
+  };
+}
+
+export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "common" });
+
+  return (
+    <html lang={locale} suppressHydrationWarning className={`${newsreader.variable} ${instrument.variable}`}>
+      <body>
+        <a href="#contenido" className="skip-link">{t("a11y.skip")}</a>
+        <NextIntlClientProvider>
+          <Providers>{children}</Providers>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

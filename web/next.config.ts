@@ -1,0 +1,17 @@
+import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+const nextConfig: NextConfig = {
+  // Permite que varios agentes corran `next dev` a la vez sin pisarse: NEXT_DIST_DIR=.next-a1
+  distDir: process.env.NEXT_DIST_DIR ?? ".next",
+  turbopack: {
+    rules: { "*.css": { loaders: ["@tailwindcss/turbopack"] } },
+  },
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
+  },
+};
+
+export default withNextIntl(nextConfig);

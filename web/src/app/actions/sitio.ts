@@ -1,0 +1,188 @@
+"use server";
+
+import { createHash } from "node:crypto";
+import { headers } from "next/headers";
+import { z } from "zod";
+import { db, dbConfigured } from "@/db";
+import { solicitudes, type NuevaSolicitud } from "@/db/schema/sitio";
+import { POLITICA_DATOS_VERSION } from "@/lib/legal";
+import { AREAS_EMPLEO, PRESUPUESTOS, TIPOS_PROYECTO } from "@/content/formularios";
+
+/**
+ * Formularios del sitio público: cotización (contacto) y hoja de vida (trabaja con nosotros).
+ * Insertan en `solicitudes`, que el panel (Agente 4) lista y gestiona.
+ * Los errores vuelven como códigos; el cliente los traduce con site.forms.errors.<código>.
+ */
+
+export type CampoError = "required" | "min" | "max" | "email" | "url" | "consent" | "option";
+export type EstadoFormulario = {
+  status: "idle" | "ok" | "error";
+  /** Error general: "validacion" | "limite" | "servidor". */
+  message?: "validacion" | "limite" | "servidor";
+  errors?: Partial<Record<string, CampoError>>;
+  /** Valores enviados, para no perder lo escrito si hay errores. */
+  values?: Record<string, string>;
+  /** Aumenta en cada envío: el formulario se vuelve a montar con los valores. */
+  intento: number;
+};
+
+const texto = (min: number, max: number) =>
+  z.string().trim().min(1, { error: "required" }).min(min, { error: "min" }).max(max, { error: "max" });
+const opcional = (max: number) => z.string().trim().max(max, { error: "max" });
+
+const base = {
+  nombre: texto(2, 120),
+  email: z.string().trim().min(1, { error: "required" }).pipe(z.email({ error: "email" })).pipe(z.string().max(160, { error: "max" })),
+  telefono: opcional(40),
+  acepta: z.literal("on", { error: "consent" }),
+  idioma: z.enum(["es", "en"]).catch("es"),
+};
+
+const cotizacionSchema = z.object({
+  ...base,
+  empresa: opcional(120),
+  tipoProyecto: z.enum(TIPOS_PROYECTO, { error: "option" }),
+  fecha: opcional(20),
+  presupuesto: z.enum(PRESUPUESTOS, { error: "option" }),
+  mensaje: texto(10, 3000),
+});
+
+const hojaDeVidaSchema = z.object({
+  ...base,
+  area: z.enum(AREAS_EMPLEO, { error: "option" }),
+  enlace: z
+    .string()
+    .trim()
+    .min(1, { error: "required" })
+    .pipe(z.url({ protocol: /^https?$/, error: "url" }))
+    .pipe(z.string().max(500, { error: "max" })),
+  mensaje: texto(10, 2000),
+});
+
+/* Límite básico de reenvíos por IP: 5 envíos cada 10 minutos por instancia. */
+const VENTANA_MS = 10 * 60 * 1000;
+const MAX_ENVIOS = 5;
+const envios = new Map<string, number[]>();
+
+function superaLimite(clave: string) {
+  const ahora = Date.now();
+  const recientes = (envios.get(clave) ?? []).filter((t) => ahora - t < VENTANA_MS);
+  if (recientes.length >= MAX_ENVIOS) {
+    envios.set(clave, recientes);
+    return true;
+  }
+  recientes.push(ahora);
+  envios.set(clave, recientes);
+  if (envios.size > 5000) envios.clear();
+  return false;
+}
+
+async function huellaIp() {
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "desconocida";
+  const sal = process.env.SOLICITUDES_SAL ?? "rptv-solicitudes";
+  return createHash("sha256").update(`${sal}:${ip}`).digest("hex").slice(0, 32);
+}
+
+/** Bots: campo trampa lleno o envío en menos de 2 segundos desde que se pintó el formulario. */
+function esBot(form: FormData) {
+  const trampa = String(form.get("sitio_web") ?? "");
+  const desde = Number(form.get("t") ?? 0);
+  return trampa.length > 0 || (desde > 0 && Date.now() - desde < 2000);
+}
+
+function valores(form: FormData, campos: string[]) {
+  return Object.fromEntries(campos.map((c) => [c, String(form.get(c) ?? "")]));
+}
+
+function erroresPorCampo(error: z.ZodError) {
+  const out: Partial<Record<string, CampoError>> = {};
+  for (const issue of error.issues) {
+    const campo = String(issue.path[0] ?? "");
+    if (campo && !out[campo]) out[campo] = issue.message as CampoError;
+  }
+  return out;
+}
+
+async function guardar(fila: Omit<NuevaSolicitud, "aceptaDatos" | "versionPolitica" | "ipHash">, ipHash: string) {
+  if (!dbConfigured) throw new Error("Base de datos sin configurar");
+  await db.insert(solicitudes).values({ ...fila, aceptaDatos: true, versionPolitica: POLITICA_DATOS_VERSION, ipHash });
+}
+
+const nulo = (v: string | undefined) => (v && v.length > 0 ? v : null);
+
+/** Tipo de solicitud según el tipo de proyecto elegido en contacto. */
+function tipoSolicitud(tipo: (typeof TIPOS_PROYECTO)[number]) {
+  if (tipo === "agencia") return "agencia" as const;
+  if (tipo === "academia") return "academia" as const;
+  return "cotizacion" as const;
+}
+
+const CAMPOS_COTIZACION = ["nombre", "email", "telefono", "empresa", "tipoProyecto", "fecha", "presupuesto", "mensaje", "acepta"];
+const CAMPOS_HOJA = ["nombre", "email", "telefono", "area", "enlace", "mensaje", "acepta"];
+
+export async function enviarCotizacion(prev: EstadoFormulario, form: FormData): Promise<EstadoFormulario> {
+  const intento = prev.intento + 1;
+  if (esBot(form)) return { status: "ok", intento };
+  const values = valores(form, CAMPOS_COTIZACION);
+  const parsed = cotizacionSchema.safeParse({ ...values, idioma: form.get("idioma") });
+  if (!parsed.success) return { status: "error", message: "validacion", errors: erroresPorCampo(parsed.error), values, intento };
+
+  const ipHash = await huellaIp();
+  if (superaLimite(ipHash)) return { status: "error", message: "limite", values, intento };
+
+  const d = parsed.data;
+  try {
+    await guardar(
+      {
+        tipo: tipoSolicitud(d.tipoProyecto),
+        nombre: d.nombre,
+        email: d.email.toLowerCase(),
+        telefono: nulo(d.telefono),
+        empresa: nulo(d.empresa),
+        asunto: d.tipoProyecto,
+        mensaje: d.mensaje,
+        presupuesto: d.presupuesto,
+        fechaTentativa: nulo(d.fecha),
+        idioma: d.idioma,
+      },
+      ipHash,
+    );
+  } catch (e) {
+    console.error("[sitio] No se pudo guardar la cotización", e instanceof Error ? e.message : e);
+    return { status: "error", message: "servidor", values, intento };
+  }
+  return { status: "ok", intento };
+}
+
+export async function enviarHojaDeVida(prev: EstadoFormulario, form: FormData): Promise<EstadoFormulario> {
+  const intento = prev.intento + 1;
+  if (esBot(form)) return { status: "ok", intento };
+  const values = valores(form, CAMPOS_HOJA);
+  const parsed = hojaDeVidaSchema.safeParse({ ...values, idioma: form.get("idioma") });
+  if (!parsed.success) return { status: "error", message: "validacion", errors: erroresPorCampo(parsed.error), values, intento };
+
+  const ipHash = await huellaIp();
+  if (superaLimite(ipHash)) return { status: "error", message: "limite", values, intento };
+
+  const d = parsed.data;
+  try {
+    await guardar(
+      {
+        tipo: "hoja_de_vida",
+        nombre: d.nombre,
+        email: d.email.toLowerCase(),
+        telefono: nulo(d.telefono),
+        asunto: d.area,
+        mensaje: d.mensaje,
+        enlace: d.enlace,
+        idioma: d.idioma,
+      },
+      ipHash,
+    );
+  } catch (e) {
+    console.error("[sitio] No se pudo guardar la hoja de vida", e instanceof Error ? e.message : e);
+    return { status: "error", message: "servidor", values, intento };
+  }
+  return { status: "ok", intento };
+}

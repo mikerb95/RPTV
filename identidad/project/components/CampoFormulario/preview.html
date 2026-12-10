@@ -1,0 +1,8 @@
+<!-- @dsCard group="Sitio" height=400 subtitle="Campos con etiqueta visible, error y autorización de datos." -->
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>CampoFormulario</title></head>
+<body>
+<form class="rp-form" onsubmit="return false"><div class="rp-campo"><label for="tp">Tipo de proyecto</label><select id="tp"><option>Programa de televisión</option><option>Comercial o video corporativo</option><option>Transmisión en vivo</option><option>Alquiler de estudio o equipos</option></select></div><div class="rp-campo error"><label for="cor">Correo de contacto</label><input id="cor" type="email" value="produccion@" aria-invalid="true" aria-describedby="cor-e"><span class="rp-error" id="cor-e">Falta el dominio del correo, por ejemplo produccion@empresa.com</span></div><label class="rp-check"><input type="checkbox" checked> Autorizo el tratamiento de mis datos según la política de datos de Rafael Poveda Televisión (Ley 1581 de 2012).</label><button class="rp-btn rp-btn-primario">Enviar solicitud</button></form>
+</body>
+</html>

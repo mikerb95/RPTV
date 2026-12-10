@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Rafael Poveda Televisión: production, broadcast and journalism",
+    "description": "Bogotá television production company with 10 Emmy Awards. Shows, documentaries, live broadcasts, a news agency and a studio with equipment."
+  },
+  "a11y": { "skip": "Skip to content" },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home, Rafael Poveda Televisión",
+    "producciones": "Productions",
+    "servicios": "Services",
+    "estudio": "Studio and equipment",
+    "agencia": "News agency",
+    "nosotros": "About",
+    "contacto": "Contact",
+    "trabaja": "Careers",
+    "academia": "Academy",
+    "ingresar": "Staff sign-in",
+    "cta": "Get a quote",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "theme": { "toLight": "Switch to light theme", "toDark": "Switch to dark theme" },
+  "locale": { "label": "Language", "es": "Español", "en": "English" },
+  "footer": {
+    "tagline": "With your story, we will make history.",
+    "rights": "All rights reserved.",
+    "cols": { "company": "Production company", "people": "Contact and team", "legal": "Legal" },
+    "legal": {
+      "privacidad": "Data protection policy",
+      "aviso": "Privacy notice",
+      "terminos": "Terms and conditions",
+      "cookies": "Cookie policy",
+      "accesibilidad": "Accessibility"
+    }
+  }
+}

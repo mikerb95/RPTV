@@ -1,0 +1,57 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Logos": {
+      "files": {
+        "rptv-logo-negativo.png": {
+          "name": "rptv-logo-negativo.png",
+          "blob": "32c333fd053840bab81bb25b3fcbced3",
+          "size": 11883,
+          "type": "image/png"
+        },
+        "rptv-logo-positivo.png": {
+          "name": "rptv-logo-positivo.png",
+          "blob": "236d79c6bc19b28afe5497f5c19ffb7d",
+          "size": 11996,
+          "type": "image/png"
+        },
+        "rptv-icono-512.png": {
+          "name": "rptv-icono-512.png",
+          "blob": "732392837c90b915d01b37715084929d",
+          "size": 19686,
+          "type": "image/png"
+        }
+      },
+      "name": "Logos",
+      "order": [
+        "rptv-logo-negativo.png",
+        "rptv-logo-positivo.png",
+        "rptv-icono-512.png"
+      ],
+      "tile": "l"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-07T17:30:56Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [
+    "Logos"
+  ],
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-10T01:56:06Z",
+    "via": "Claude Code",
+    "note": "Paleta Cine: negro profundo y ámbar del logo; se retira el marino. Logo positivo en negro e ícono sobre negro."
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "RPTV",
+  "sections": {},
+  "title": "RPTV"
+}

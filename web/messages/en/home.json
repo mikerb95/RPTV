@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Rafael Poveda Televisión: television production company in Bogotá",
+    "description": "Series, documentaries, live broadcasts and a news agency, made in Bogotá. A production company with 10 Emmy Awards and shows aired on 35 channels."
+  },
+  "hero": {
+    "eyebrow": "Television production in Bogotá",
+    "titleBefore": "Stories broadcast on",
+    "titleKey": "35 channels",
+    "titleAfter": "around the world",
+    "lede": "We produce series, documentaries and live broadcasts for networks, brands and institutions, with the rigor of a newsroom.",
+    "cta": "Request a quote",
+    "secondary": "See our productions",
+    "proofLabel": "Awards",
+    "proof": {
+      "emmy": "10 Emmy Awards",
+      "bolivar": "2 Simón Bolívar Awards",
+      "since": "On air since {year}"
+    },
+    "monitor": {
+      "label": "Program monitor with a lower third on air",
+      "pgm": "PGM",
+      "live": "Live",
+      "cam": "CAM 2",
+      "rec": "REC"
+    },
+    "rotulos": [
+      { "name": "Testigo Directo", "role": "Investigative journalism" },
+      { "name": "Bogotá, Colombia", "role": "Live from the studio" },
+      { "name": "Impacto Mundo", "role": "World news" },
+      { "name": "Noticias RPTV", "role": "News agency" }
+    ]
+  },
+  "cifras": {
+    "eyebrow": "By the numbers",
+    "title": "The reach of a network, the craft of a production house",
+    "text": "We research, shoot, edit and distribute with our own crew. That is why our stories travel far.",
+    "items": {
+      "canales": "channels air Testigo Directo",
+      "seguidores": "Testigo Directo followers",
+      "personas": "people reached by our digital projects",
+      "salas": "editing and graphics suites"
+    },
+    "note": "Figures published by RPTV."
+  },
+  "producciones": {
+    "eyebrow": "Original productions",
+    "title": "Shows with audiences of their own",
+    "text": "Five programs we produce, air and grow. Proof of what we can do for your project.",
+    "all": "See all productions",
+    "watch": "View show",
+    "items": {
+      "testigo-directo": { "genre": "Investigative", "logline": "True stories told by the people who lived them." },
+      "impacto-mundo": { "genre": "World news", "logline": "Global news through original reporting and a Latin American lens." },
+      "kurda-konducta": { "genre": "Comedy", "logline": "Colombian comedy made for social platforms." },
+      "noticias-rptv": { "genre": "News agency", "logline": "Broadcast-ready stories delivered to partner outlets nationwide." }
+    }
+  },
+  "servicios": {
+    "eyebrow": "Services",
+    "title": "Everything you need to go on air",
+    "text": "One team, from the first idea to broadcast. Choose where to start.",
+    "more": "Explore the service",
+    "preview": "Preview",
+    "items": {
+      "produccion": { "title": "Series and documentary production", "text": "We develop, research, shoot and finish series and documentaries to each network's delivery specs." },
+      "vivo": { "title": "Live broadcasting", "text": "Events, forums and special coverage with multi-camera production, for TV and digital platforms." },
+      "agencia": { "title": "News agency", "text": "Video, audio and text stories delivered to a network of partner media and radio stations." },
+      "estudio": { "title": "Studio and equipment", "text": "Studio, cameras, lighting, audio and editing suites for outside productions, with technical support." },
+      "academia": { "title": "Academy", "text": "Journalism and video production workshops taught by people who make television every day." }
+    }
+  },
+  "proceso": {
+    "eyebrow": "How we work",
+    "title": "From brief to broadcast, on a single timeline",
+    "text": "Every project moves like an edit: clear stages, one person in charge, and deliverables you can review.",
+    "track": "Project timeline",
+    "steps": {
+      "brief": { "title": "Brief", "text": "We listen to your goal, audience and budget, then send back a clear proposal with timing and costs." },
+      "preproduccion": { "title": "Pre-production", "text": "Research, script, locations, permits and a shooting plan. Nothing is left to chance on the day." },
+      "rodaje": { "title": "Shoot", "text": "Our own technical and editorial crew, in the studio or in the field, in Colombia and abroad." },
+      "posproduccion": { "title": "Post-production", "text": "Editing, graphics, color and sound in our own suites, with your review at every cut." },
+      "emision": { "title": "Broadcast", "text": "We deliver the master to each network's or platform's specs and distribute it through our media network." }
+    }
+  },
+  "cierre": {
+    "eyebrow": "Your next production",
+    "title": "Tell us your story and we will put it on air",
+    "text": "We reply with a proposal, timing and estimated costs.",
+    "cta": "Request a quote",
+    "secondary": "Book the studio",
+    "credit": "A production by Rafael Poveda Televisión"
+  }
+}
