@@ -13,7 +13,12 @@ import { audit, requireUser } from "@/lib/auth/guard";
 import { ROLES_SOLICITUDES } from "@/lib/auth/roles";
 import { ESTADOS, LIMITE, leerFiltros, listarResponsables, listarSolicitudes } from "./_datos";
 
-export type EstadoEdicion = { ok?: boolean; error?: "datos" | "servicio" | "noEncontrada" };
+export type EstadoEdicion = {
+  ok?: boolean;
+  error?: "datos" | "servicio" | "noEncontrada";
+  /** Lo enviado, para que un error no vacíe el formulario (sobre todo las notas). */
+  valores?: { estado: string; asignadoA: string; notasInternas: string };
+};
 
 const esquema = z.object({
   id: z.uuid(),
@@ -31,24 +36,30 @@ export async function actualizarSolicitud(_prev: EstadoEdicion, formData: FormDa
     asignadoA: formData.get("asignadoA") ?? undefined,
     notasInternas: formData.get("notasInternas") ?? undefined,
   });
-  if (!datos.success) return { error: "datos" };
-  if (!dbConfigured) return { error: "servicio" };
+  const valores = {
+    estado: String(formData.get("estado") ?? ""),
+    asignadoA: String(formData.get("asignadoA") ?? ""),
+    notasInternas: String(formData.get("notasInternas") ?? "").slice(0, 5000),
+  };
+  if (!datos.success) return { error: "datos", valores };
+  if (!dbConfigured) return { error: "servicio", valores };
 
   const { id, estado } = datos.data;
   const asignadoA = datos.data.asignadoA?.trim() || null;
   const notasInternas = datos.data.notasInternas?.trim() || null;
 
   try {
-    if (asignadoA) {
-      const validos = await listarResponsables();
-      if (!validos.some((r) => r.id === asignadoA)) return { error: "datos" };
-    }
     const [antes] = await db
       .select({ estado: solicitudes.estado, asignadoA: solicitudes.asignadoA, notas: solicitudes.notasInternas })
       .from(solicitudes)
       .where(eq(solicitudes.id, id))
       .limit(1);
     if (!antes) return { error: "noEncontrada" };
+    // Solo se valida un responsable nuevo: si se deja el que ya tenía (aunque su cuenta esté inactiva), se respeta.
+    if (asignadoA && asignadoA !== antes.asignadoA) {
+      const validos = await listarResponsables();
+      if (!validos.some((r) => r.id === asignadoA)) return { error: "datos", valores };
+    }
 
     await db.update(solicitudes).set({ estado, asignadoA, notasInternas, updatedAt: new Date() }).where(eq(solicitudes.id, id));
 
@@ -59,7 +70,7 @@ export async function actualizarSolicitud(_prev: EstadoEdicion, formData: FormDa
     if (Object.keys(cambios).length) await audit({ userId: user.id, accion: "solicitud.actualizar", entidad: "solicitud", entidadId: id, detalle: cambios });
   } catch (error) {
     console.error("[solicitudes] no se pudo actualizar:", error instanceof Error ? error.message : error);
-    return { error: "servicio" };
+    return { error: "servicio", valores };
   }
 
   revalidatePath("/[locale]/panel", "layout");

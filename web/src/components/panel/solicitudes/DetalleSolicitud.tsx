@@ -42,6 +42,9 @@ export function DetalleSolicitud({
 
   const cerrar = () => router.replace({ pathname: "/panel/solicitudes", query }, { scroll: false });
   const responsableActual = s.asignadoA && !responsables.some((r) => r.id === s.asignadoA) ? s.asignadoA : null;
+  // Tras un error se muestran los valores enviados; si no, los guardados.
+  const v = estado.error ? estado.valores : undefined;
+  const enlaceSeguro = s.enlace && /^https?:\/\//i.test(s.enlace) ? s.enlace : null;
 
   return (
     <Dialogo abierto onCerrar={cerrar} lateral titulo={s.nombre} descripcion={`${t(`tipos.${s.tipo}`)} · ${f.dateTime(s.createdAt, { dateStyle: "long", timeStyle: "short" })}`}>
@@ -78,10 +81,11 @@ export function DetalleSolicitud({
             {s.empresa && <Dato etiqueta={t("detalle.empresa")}>{s.empresa}</Dato>}
             {s.presupuesto && <Dato etiqueta={t("detalle.presupuesto")}>{etiquetaPresupuesto(ts, s.presupuesto)}</Dato>}
             {s.fechaTentativa && <Dato etiqueta={t("detalle.fecha")}>{s.fechaTentativa}</Dato>}
-            {s.enlace && (
+            {s.enlace && !enlaceSeguro && <Dato etiqueta={t("detalle.enlace")}>{s.enlace}</Dato>}
+            {enlaceSeguro && (
               <Dato etiqueta={t("detalle.enlace")}>
-                <a href={s.enlace} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 text-enlace underline underline-offset-4">
-                  {s.enlace.replace(/^https?:\/\//, "").slice(0, 48)}
+                <a href={enlaceSeguro} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 text-enlace underline underline-offset-4">
+                  {enlaceSeguro.replace(/^https?:\/\//, "").slice(0, 48)}
                   <ExternalLink aria-hidden size={13} />
                 </a>
               </Dato>
@@ -99,7 +103,7 @@ export function DetalleSolicitud({
             <input type="hidden" name="id" value={s.id} />
             <div className="grid gap-4 sm:grid-cols-2">
               <Campo id="det-estado" etiqueta={t("detalle.estado")}>
-                <select id="det-estado" name="estado" defaultValue={s.estado} className={controlClass}>
+                <select key={`e-${v?.estado}`} id="det-estado" name="estado" defaultValue={v?.estado ?? s.estado} className={controlClass}>
                   {ESTADOS.map((e) => (
                     <option key={e} value={e}>
                       {t(`estados.${e}`)}
@@ -108,10 +112,10 @@ export function DetalleSolicitud({
                 </select>
               </Campo>
               <Campo id="det-asignado" etiqueta={t("detalle.responsable")}>
-                <select id="det-asignado" name="asignadoA" defaultValue={s.asignadoA ?? ""} className={controlClass}>
+                <select key={`a-${v?.asignadoA}`} id="det-asignado" name="asignadoA" defaultValue={v?.asignadoA ?? s.asignadoA ?? ""} className={controlClass}>
                   <option value="">{t("sinAsignar")}</option>
                   {responsableActual && (
-                    <option value={responsableActual} disabled>
+                    <option value={responsableActual}>
                       {t("detalle.desconocido")}
                     </option>
                   )}
@@ -124,7 +128,7 @@ export function DetalleSolicitud({
               </Campo>
             </div>
             <Campo id="det-notas" etiqueta={t("detalle.notas")} ayuda={t("detalle.notasAyuda")}>
-              <textarea id="det-notas" name="notasInternas" rows={4} defaultValue={s.notasInternas ?? ""} aria-describedby="det-notas-ayuda" className={controlClass} />
+              <textarea id="det-notas" name="notasInternas" rows={4} defaultValue={v?.notasInternas ?? s.notasInternas ?? ""} aria-describedby="det-notas-ayuda" className={controlClass} />
             </Campo>
             <div className="flex flex-wrap items-center gap-3">
               <button type="submit" disabled={pendiente} className="h-10 rounded-xs bg-accion px-5 text-[14px] font-semibold text-on-accion hover:bg-accion-hover disabled:opacity-60">
