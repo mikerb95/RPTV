@@ -13,8 +13,8 @@
     "secondary": "Ver producciones",
     "proofLabel": "Reconocimientos",
     "proof": {
-      "emmy": "10 premios Emmy",
-      "bolivar": "2 premios Simón Bolívar",
+      "emmy": "premios Emmy",
+      "bolivar": "premios Simón Bolívar",
       "since": "Al aire desde {year}"
     },
     "monitor": {
