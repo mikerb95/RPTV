@@ -29,6 +29,7 @@ export function Dialogo({
 }) {
   const t = useTranslations("panel.ui");
   const ref = useRef<HTMLDialogElement>(null);
+  const presionFuera = useRef(false);
   const idTitulo = useId();
   const idDesc = useId();
 
@@ -49,9 +50,14 @@ export function Dialogo({
         e.preventDefault();
         onCerrar();
       }}
+      onMouseDown={(e) => {
+        presionFuera.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
-        // Clic en el fondo (fuera de la caja) cierra.
-        if (e.target === e.currentTarget) onCerrar();
+        // Clic en el fondo (fuera de la caja) cierra. Solo si el clic también empezó fuera: seleccionar texto
+        // dentro de un campo y soltar sobre el fondo no debe cerrar el diálogo ni perder lo escrito.
+        if (e.target === e.currentTarget && presionFuera.current) onCerrar();
+        presionFuera.current = false;
       }}
       className={clsx(
         "m-0 max-h-dvh max-w-none bg-transparent p-0 text-ink backdrop:bg-[var(--velo)] backdrop:backdrop-blur-[2px]",

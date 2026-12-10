@@ -4,7 +4,7 @@ import { and, count, countDistinct, eq, gte, sql } from "drizzle-orm";
 import { db, dbConfigured } from "@/db";
 import { empleados, jornadas, marcaciones } from "@/db/schema/asistencia";
 import { requireUser } from "@/lib/auth/guard";
-import { menuPara, ROLES_ASISTENCIA, ROLES_SOLICITUDES } from "@/lib/auth/roles";
+import { menuPara, ROLES_SOLICITUDES } from "@/lib/auth/roles";
 import { TableroInicio } from "@/components/panel/shell/TableroInicio";
 import { contarNuevas, ultimasSolicitudes } from "./solicitudes/_datos";
 
@@ -47,8 +47,10 @@ export default async function PanelInicioPage({ params }: PageProps<"/[locale]/p
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser();
+  const menu = menuPara(user.rol);
   const verSolicitudes = ROLES_SOLICITUDES.includes(user.rol);
-  const verAsistencia = ROLES_ASISTENCIA.includes(user.rol);
+  // Los indicadores se ven con el mismo permiso que el tablero de asistencia (incluye producción, en lectura).
+  const verAsistencia = menu.some((e) => e.href === "/panel/asistencia");
 
   const [nuevas, ultimas, asistencia] = await Promise.all([
     verSolicitudes ? contarNuevas() : Promise.resolve(null),
@@ -65,7 +67,7 @@ export default async function PanelInicioPage({ params }: PageProps<"/[locale]/p
         nuevas,
         ultimas,
         ...asistencia,
-        accesos: menuPara(user.rol).filter((e) => e.href !== "/panel"),
+        accesos: menu.filter((e) => e.href !== "/panel"),
       }}
     />
   );
