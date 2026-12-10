@@ -28,12 +28,12 @@ export type EntradaMenu = { href: StaticPathname; clave: IconoMenu; roles: reado
  */
 export const MENU: readonly EntradaMenu[] = [
   { href: "/panel", clave: "inicio", roles: "todos", grupo: "general" },
-  { href: "/panel/asistencia", clave: "asistencia", roles: ["admin", "talento_humano"], grupo: "personas" },
+  { href: "/panel/asistencia", clave: "asistencia", roles: ["admin", "talento_humano", "produccion"], grupo: "personas" },
   { href: "/panel/asistencia/marcar", clave: "marcar", roles: "todos", grupo: "personas" },
   { href: "/panel/asistencia/importar", clave: "importar", roles: ["admin", "talento_humano"], grupo: "personas" },
-  { href: "/panel/empleados", clave: "empleados", roles: ["admin", "talento_humano"], grupo: "personas" },
+  { href: "/panel/empleados", clave: "empleados", roles: ["admin", "talento_humano", "produccion"], grupo: "personas" },
   { href: "/panel/novedades", clave: "novedades", roles: "todos", grupo: "personas" },
-  { href: "/panel/reportes", clave: "reportes", roles: ["admin", "talento_humano"], grupo: "personas" },
+  { href: "/panel/reportes", clave: "reportes", roles: ["admin", "talento_humano", "produccion"], grupo: "personas" },
   { href: "/panel/solicitudes", clave: "solicitudes", roles: ["admin", "produccion"], grupo: "comercial" },
   { href: "/panel/configuracion", clave: "configuracion", roles: ["admin"], grupo: "sistema" },
 ];

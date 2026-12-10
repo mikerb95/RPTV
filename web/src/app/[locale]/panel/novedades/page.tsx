@@ -33,14 +33,14 @@ export default async function NovedadesPage({ params }: PageProps<"/[locale]/pan
       ) : !gestion && !user.empleadoId ? (
         <EstadoBase motivo="sinFicha" />
       ) : (
-        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="grid gap-8 2xl:grid-cols-[minmax(0,1fr)_24rem]">
           <section aria-label={t("titulo")}>
             <TablaNovedades
               gestion={gestion}
               novedades={r.datos.novedades.map((n) => ({ id: n.id, empleadoId: n.empleadoId, nombre: n.nombre, tipo: n.tipo, desde: n.desde, hasta: n.hasta, estado: n.estado, soporte: n.soporte, observaciones: n.observaciones }))}
             />
           </section>
-          <Seccion titulo={gestion ? t("nueva") : t("solicitar")} id="nueva-novedad" className="mt-0 xl:mt-0">
+          <Seccion titulo={gestion ? t("nueva") : t("solicitar")} id="nueva-novedad" className="mt-0">
             <div className="rounded-md border border-line bg-surface-raised p-4">
               <FormNovedad empleados={gestion ? r.datos.empleados.map((e) => ({ id: e.id, nombre: e.nombre })) : null} hoy={hoyBogota()} />
             </div>

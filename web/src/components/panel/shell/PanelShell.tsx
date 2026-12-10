@@ -97,7 +97,7 @@ export function PanelShell({
       {/* Menú lateral de escritorio */}
       <aside
         className={clsx(
-          "sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line bg-surface-sunken transition-[width] duration-200 ease-[var(--ease-rptv)] lg:flex",
+          "print:hidden sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-line bg-surface-sunken transition-[width] duration-200 ease-[var(--ease-rptv)] lg:flex",
           colapsado ? "w-[68px]" : "w-[248px]",
         )}
       >
@@ -126,7 +126,7 @@ export function PanelShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-surface/90 px-3 backdrop-blur-md md:px-6">
+        <header className="print:hidden sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-surface/90 px-3 backdrop-blur-md md:px-6">
           <button
             type="button"
             onClick={() => setMovil(true)}

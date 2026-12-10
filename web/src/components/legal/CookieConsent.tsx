@@ -54,23 +54,23 @@ export function CookieConsent() {
     <section
       data-cookie-banner
       aria-labelledby="aviso-cookies-titulo"
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-md border border-line bg-surface-raised p-5 text-ink shadow-[var(--shadow-2)] md:inset-x-auto md:right-6 md:bottom-6 print:hidden"
+      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-md border border-line bg-surface-raised p-4 text-ink md:p-5 shadow-[var(--shadow-2)] md:inset-x-auto md:right-6 md:bottom-6 print:hidden"
     >
-      <h2 id="aviso-cookies-titulo" className="flex items-center gap-2 text-base font-semibold">
+      <h2 id="aviso-cookies-titulo" className="flex items-center gap-2 text-sm font-semibold md:text-base">
         <span aria-hidden className="size-2 rounded-full bg-ambar" />
         {t("title")}
       </h2>
-      <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
+      <p className="mt-1.5 text-[13px] leading-snug text-ink-muted md:mt-2 md:text-[15px] md:leading-relaxed">
         {t("body")}{" "}
         <Link href="/legal/cookies" className="text-enlace underline decoration-1 underline-offset-4 hover:decoration-2">
           {t("policy")}
         </Link>
       </p>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <button type="button" onClick={() => responder(true)} className={buttonClass("primario")}>
+      <div className="mt-3 grid grid-cols-2 gap-2 md:mt-4 md:flex md:flex-wrap md:gap-3">
+        <button type="button" onClick={() => responder(true)} className={`${buttonClass("primario")} max-md:px-3 max-md:py-2 max-md:text-sm`}>
           {t("accept")}
         </button>
-        <button type="button" onClick={() => responder(false)} className={buttonClass("secundario")}>
+        <button type="button" onClick={() => responder(false)} className={`${buttonClass("secundario")} max-md:px-3 max-md:py-2 max-md:text-sm`}>
           {t("reject")}
         </button>
       </div>

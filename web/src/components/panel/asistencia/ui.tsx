@@ -94,5 +94,7 @@ export const thNum = clsx(th, "text-right");
 /** Encabezado numérico que sí puede partirse en dos líneas (tablas anchas como el reporte). */
 export const thNumMulti = "border-b border-line bg-surface-sunken px-3 py-2 text-right align-bottom text-[12px] font-semibold uppercase leading-tight tracking-wide text-ink-muted";
 export const campo = "w-full rounded-sm border border-line-strong bg-surface px-3 py-2 text-[15px] text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-focus";
+/** Campo sin ancho fijo, para controles en línea. */
+export const campoEnLinea = campo.replace("w-full ", "");
 export const etiqueta = "mb-1 block text-[13px] font-medium text-ink";
 export const ayuda = "mt-1 text-[12px] text-ink-muted";

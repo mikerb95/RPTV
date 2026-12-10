@@ -21,6 +21,7 @@ export function FormAccion({
   limpiar,
   className,
   alGuardar,
+  compacto,
 }: {
   accion: Accion;
   children?: React.ReactNode;
@@ -30,6 +31,7 @@ export function FormAccion({
   limpiar?: boolean;
   className?: string;
   alGuardar?: () => void;
+  compacto?: boolean;
 }) {
   const t = useTranslations("panel.asistencia");
   const [estado, enviar, pendiente] = useActionState(accion, null);
@@ -44,7 +46,7 @@ export function FormAccion({
     <form ref={ref} action={enviar} className={className}>
       {children}
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={pendiente} className={clsx(buttonClass(variante), "px-4 py-2")}>
+        <button type="submit" disabled={pendiente} className={clsx(buttonClass(variante), compacto ? "px-3 py-1 text-[14px]" : "px-4 py-2")}>
           {pendiente ? t("comun.guardando") : boton}
         </button>
         <p aria-live="polite" role="status" className={clsx("text-[14px]", estado?.ok ? "text-estado-disponible" : "text-estado-critico")}>

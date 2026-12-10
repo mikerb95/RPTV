@@ -34,6 +34,8 @@ const sesionActual = cache(async (): Promise<SessionUser | null> => {
       empleadoId: typeof u.empleadoId === "string" && u.empleadoId ? u.empleadoId : null,
     };
   } catch (error) {
+    // Los errores internos de Next (render dinámico, redirect) traen digest: se relanzan.
+    if (error && typeof error === "object" && "digest" in error) throw error;
     // Base sin tablas o caída: se comporta como "sin sesión" en vez de romper la página.
     console.error("[auth] no se pudo leer la sesión:", error instanceof Error ? error.message : error);
     return null;

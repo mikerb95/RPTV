@@ -37,7 +37,7 @@ export function FormNovedad({ empleados, hoy }: { empleados: { id: string; nombr
             ))}
           </select>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:col-span-2">
           <div>
             <label htmlFor="nov-desde" className={etiqueta}>{t("comun.desde")}</label>
             <input id="nov-desde" name="desde" type="date" required defaultValue={hoy} className={campo} />
@@ -63,7 +63,7 @@ export function FormNovedad({ empleados, hoy }: { empleados: { id: string; nombr
 
 function Revisar({ id, estado, etiquetaBoton, variante }: { id: string; estado: "aprobada" | "rechazada"; etiquetaBoton: string; variante: "primario" | "secundario" }) {
   return (
-    <FormAccion accion={revisarNovedad} boton={etiquetaBoton} variante={variante} className="inline-block [&>div]:mt-0">
+    <FormAccion accion={revisarNovedad} boton={etiquetaBoton} variante={variante} compacto className="inline-block [&>div]:mt-0">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="estado" value={estado} />
     </FormAccion>
@@ -107,17 +107,17 @@ export function TablaNovedades({ novedades, gestion }: { novedades: NovedadVista
             )}
             {visibles.map((n) => (
               <tr key={n.id}>
-                <td className={clsx(td, "font-medium")}>{n.nombre}</td>
+                <td className={clsx(td, "whitespace-nowrap font-medium")}>{n.nombre}</td>
                 <td className={td}>{t(`novedades.tipos.${n.tipo}` as "novedades.tipos.otro")}</td>
-                <td className={clsx(td, "tabular-nums")}>{fechaCorta(n.desde, locale)}</td>
-                <td className={clsx(td, "tabular-nums")}>{fechaCorta(n.hasta, locale)}</td>
+                <td className={clsx(td, "whitespace-nowrap tabular-nums")}>{fechaCorta(n.desde, locale)}</td>
+                <td className={clsx(td, "whitespace-nowrap tabular-nums")}>{fechaCorta(n.hasta, locale)}</td>
                 <td className={tdNum}>{rangoFechas(n.desde, n.hasta).length}</td>
                 <td className={clsx(td, "max-w-56 truncate text-ink-muted")} title={n.observaciones ?? undefined}>{n.soporte ?? "-"}</td>
                 <td className={td}><Insignia tono={TONO[n.estado]}>{t(`novedades.estados.${n.estado}`)}</Insignia></td>
                 {gestion && (
                   <td className={td}>
                     {n.estado === "pendiente" && (
-                      <span className="flex flex-wrap gap-2">
+                      <span className="flex flex-nowrap gap-2">
                         <Revisar id={n.id} estado="aprobada" etiquetaBoton={t("novedades.aprobar")} variante="primario" />
                         <Revisar id={n.id} estado="rechazada" etiquetaBoton={t("novedades.rechazar")} variante="secundario" />
                       </span>

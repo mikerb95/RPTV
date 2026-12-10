@@ -11,7 +11,7 @@ import { procesarFilas, erroresACsv, type CodigoError } from "@/lib/asistencia/i
 import type { OrdenFecha } from "@/lib/asistencia/importar/fechas";
 import type { Hoja } from "@/lib/asistencia/importar/leer";
 import type { PayloadImportacion, RespuestaAccion } from "@/lib/asistencia/acciones";
-import { Indicador, MarcoTabla, campo, etiqueta, td, tdNum, th, thNum } from "./ui";
+import { Indicador, MarcoTabla, campo, campoEnLinea, etiqueta, td, tdNum, th, thNum } from "./ui";
 import { fechaHoraInstante } from "./formato";
 
 type Ficha = { id: string; nombre: string; documento: string; codigoReloj: string | null };
@@ -359,7 +359,7 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
                               <label className="sr-only" htmlFor={`acc-${p.codigo}`}>{`${t("personas.accion")} (${p.codigo})`}</label>
                               <select
                                 id={`acc-${p.codigo}`}
-                                className={clsx(campo, "w-auto py-1.5")}
+                                className={clsx(campoEnLinea, "py-1.5")}
                                 value={r?.accion ?? "crear"}
                                 onChange={(e) => {
                                   const a = e.target.value as Resolucion["accion"];
@@ -373,7 +373,7 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
                               {r?.accion === "asociar" && (
                                 <>
                                   <label className="sr-only" htmlFor={`fic-${p.codigo}`}>{t("personas.elegirFicha")}</label>
-                                  <select id={`fic-${p.codigo}`} className={clsx(campo, "w-auto py-1.5")} value={r.empleadoId} onChange={(e) => setResoluciones((s) => ({ ...s, [p.codigo]: { accion: "asociar", empleadoId: e.target.value } }))}>
+                                  <select id={`fic-${p.codigo}`} className={clsx(campoEnLinea, "py-1.5")} value={r.empleadoId} onChange={(e) => setResoluciones((s) => ({ ...s, [p.codigo]: { accion: "asociar", empleadoId: e.target.value } }))}>
                                     <option value="">{t("personas.elegirFicha")}</option>
                                     {fichas.filter((f) => !f.codigoReloj).map((f) => (
                                       <option key={f.id} value={f.id}>{f.nombre} ({f.documento})</option>
@@ -384,9 +384,9 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
                               {r?.accion === "crear" && (
                                 <>
                                   <label className="sr-only" htmlFor={`nom-${p.codigo}`}>{t("personas.nombreNuevo")}</label>
-                                  <input id={`nom-${p.codigo}`} className={clsx(campo, "w-48 py-1.5")} placeholder={t("personas.nombreNuevo")} value={r.nombre} onChange={(e) => setResoluciones((s) => ({ ...s, [p.codigo]: { ...r, nombre: e.target.value } }))} />
+                                  <input id={`nom-${p.codigo}`} className={clsx(campoEnLinea, "w-48 py-1.5")} placeholder={t("personas.nombreNuevo")} value={r.nombre} onChange={(e) => setResoluciones((s) => ({ ...s, [p.codigo]: { ...r, nombre: e.target.value } }))} />
                                   <label className="sr-only" htmlFor={`doc-${p.codigo}`}>{t("personas.documento")}</label>
-                                  <input id={`doc-${p.codigo}`} inputMode="numeric" className={clsx(campo, "w-40 py-1.5 tabular-nums")} placeholder={t("personas.documento")} value={r.documento} onChange={(e) => setResoluciones((s) => ({ ...s, [p.codigo]: { ...r, documento: e.target.value } }))} />
+                                  <input id={`doc-${p.codigo}`} inputMode="numeric" className={clsx(campoEnLinea, "w-40 py-1.5 tabular-nums")} placeholder={t("personas.documento")} value={r.documento} onChange={(e) => setResoluciones((s) => ({ ...s, [p.codigo]: { ...r, documento: e.target.value } }))} />
                                 </>
                               )}
                             </div>

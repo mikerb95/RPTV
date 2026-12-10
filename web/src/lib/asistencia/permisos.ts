@@ -9,7 +9,7 @@ import { ROLES_ASISTENCIA } from "@/lib/auth/roles";
  */
 export const ROLES_GESTION: Rol[] = [...ROLES_ASISTENCIA];
 /** Tablero, empleados, reportes y Excel. Hoy igual a gestión; producción se puede sumar aquí. */
-export const ROLES_LECTURA: Rol[] = [...ROLES_ASISTENCIA];
+export const ROLES_LECTURA: Rol[] = [...ROLES_ASISTENCIA, "produccion"];
 export const ROLES_TODOS: Rol[] = ["admin", "talento_humano", "produccion", "empleado"];
 
 export type Alcance =
