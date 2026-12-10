@@ -6,7 +6,7 @@ import { PanelShell } from "@/components/panel/shell/PanelShell";
 import { COOKIE_MENU } from "@/components/panel/shell/constantes";
 import { requireUser } from "@/lib/auth/guard";
 import { menuPara } from "@/lib/auth/roles";
-import { salir } from "@/lib/auth/acciones";
+import { cambiarMiClave, salir } from "@/lib/auth/acciones";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]/panel">): Promise<Metadata> {
   const { locale } = await params;
@@ -29,7 +29,7 @@ export default async function PanelLayout({ children, params }: LayoutProps<"/[l
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <PanelShell usuario={{ name: user.name, email: user.email, rol: user.rol }} entradas={menuPara(user.rol)} colapsadoInicial={colapsado} accionSalir={salir}>
+      <PanelShell usuario={{ name: user.name, email: user.email, rol: user.rol }} entradas={menuPara(user.rol)} colapsadoInicial={colapsado} accionSalir={salir} accionClave={cambiarMiClave}>
         {children}
       </PanelShell>
     </NextIntlClientProvider>

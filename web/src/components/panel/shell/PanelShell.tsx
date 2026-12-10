@@ -10,7 +10,9 @@ import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
 import type { EntradaMenu } from "@/lib/auth/roles";
 import type { Rol } from "@/lib/auth/guard";
+import type { EstadoClave } from "@/lib/auth/acciones";
 import { MenuPanel } from "./MenuPanel";
+import { CambiarClave } from "./CambiarClave";
 import { COOKIE_MENU } from "./constantes";
 
 type Usuario = { name: string; email: string; rol: Rol };
@@ -44,6 +46,7 @@ export function PanelShell({
   entradas,
   colapsadoInicial,
   accionSalir,
+  accionClave,
   children,
 }: {
   usuario: Usuario;
@@ -51,6 +54,8 @@ export function PanelShell({
   colapsadoInicial: boolean;
   /** Server action que cierra la sesión. En la demostración se omite. */
   accionSalir?: () => Promise<void>;
+  /** Server action para cambiar la propia contraseña. */
+  accionClave?: (prev: EstadoClave, fd: FormData) => Promise<EstadoClave>;
   children: React.ReactNode;
 }) {
   const t = useTranslations("panel");
@@ -157,6 +162,7 @@ export function PanelShell({
                 {usuario.name}, {t(`roles.${usuario.rol}`)}
               </p>
             </div>
+            {accionClave && <CambiarClave accion={accionClave} correo={usuario.email} />}
             {salir}
           </div>
         </header>
