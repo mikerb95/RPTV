@@ -1,10 +1,25 @@
 {
   "meta": {
-    "panel": { "title": "RPTV Central", "description": "Internal platform of Rafael Poveda Televisión." },
-    "inicio": { "title": "Home", "description": "Today at a glance: requests, attendance and shortcuts." },
-    "ingresar": { "title": "Staff sign-in", "description": "Sign in to RPTV Central, the internal platform of Rafael Poveda Televisión." },
-    "solicitudes": { "title": "Requests", "description": "Quotes, résumés and messages sent through the website." },
-    "configuracion": { "title": "Settings", "description": "Users, roles, company details and audit log." }
+    "panel": {
+      "title": "RPTV Central",
+      "description": "Internal platform of Rafael Poveda Televisión."
+    },
+    "inicio": {
+      "title": "Home",
+      "description": "Today at a glance: requests, attendance and shortcuts."
+    },
+    "ingresar": {
+      "title": "Staff sign-in",
+      "description": "Sign in to RPTV Central, the internal platform of Rafael Poveda Televisión."
+    },
+    "solicitudes": {
+      "title": "Requests",
+      "description": "Quotes, résumés and messages sent through the website."
+    },
+    "configuracion": {
+      "title": "Settings",
+      "description": "Users, roles, company details and audit log."
+    }
   },
   "roles": {
     "admin": "Administrator",
@@ -21,7 +36,12 @@
     "cerrar": "Close menu",
     "colapsar": "Collapse menu",
     "expandir": "Expand menu",
-    "grupos": { "general": "General", "personas": "People", "comercial": "Sales", "sistema": "System" },
+    "grupos": {
+      "general": "General",
+      "personas": "People",
+      "comercial": "Sales",
+      "sistema": "System"
+    },
     "inicio": "Home",
     "asistencia": "Attendance",
     "marcar": "Clock in",
@@ -32,7 +52,27 @@
     "solicitudes": "Requests",
     "configuracion": "Settings"
   },
-  "shell": { "salir": "Sign out" },
+  "shell": {
+    "salir": "Sign out",
+    "clave": {
+      "abrir": "Change my password",
+      "titulo": "Change my password",
+      "texto": "Saving signs you out on your other devices.",
+      "actual": "Current password",
+      "nueva": "New password",
+      "ayuda": "At least {min} characters. Use a phrase only you know.",
+      "guardar": "Save password",
+      "guardando": "Saving…",
+      "lista": "Done. Your password has changed.",
+      "errores": {
+        "actual": "The current password is incorrect.",
+        "nueva": "The new password must be at least {min} characters long.",
+        "igual": "The new password must be different from the current one.",
+        "servicio": "Couldn't save. Please try again.",
+        "bloqueado": "Too many attempts. Wait 15 minutes."
+      }
+    }
+  },
   "ui": {
     "migas": "Breadcrumb",
     "cerrar": "Close",
@@ -80,7 +120,11 @@
     }
   },
   "inicio": {
-    "saludo": { "manana": "Good morning", "tarde": "Good afternoon", "noche": "Good evening" },
+    "saludo": {
+      "manana": "Good morning",
+      "tarde": "Good afternoon",
+      "noche": "Good evening"
+    },
     "entradilla": "Here's what's happening at RPTV today.",
     "indicadores": "Today's figures",
     "pendiente": "Waiting for data",
@@ -118,10 +162,31 @@
     "todas": "All",
     "sinAsignar": "Unassigned",
     "truncado": "Showing the {n} most recent. Use the filters to narrow it down.",
-    "estados": { "nueva": "New", "en_gestion": "In progress", "respondida": "Answered", "descartada": "Dismissed" },
-    "tipos": { "cotizacion": "Quote", "hoja_de_vida": "Résumé", "agencia": "News agency", "academia": "Academy", "otro": "Other" },
-    "col": { "fecha": "Date", "nombre": "Contact", "tipo": "Type", "asunto": "Subject", "estado": "Status", "asignado": "Owner" },
-    "vacio": { "titulo": "No requests match these filters", "texto": "Change the filters or check back later." },
+    "estados": {
+      "nueva": "New",
+      "en_gestion": "In progress",
+      "respondida": "Answered",
+      "descartada": "Dismissed"
+    },
+    "tipos": {
+      "cotizacion": "Quote",
+      "hoja_de_vida": "Résumé",
+      "agencia": "News agency",
+      "academia": "Academy",
+      "otro": "Other"
+    },
+    "col": {
+      "fecha": "Date",
+      "nombre": "Contact",
+      "tipo": "Type",
+      "asunto": "Subject",
+      "estado": "Status",
+      "asignado": "Owner"
+    },
+    "vacio": {
+      "titulo": "No requests match these filters",
+      "texto": "Change the filters or check back later."
+    },
     "filtros": {
       "label": "Filter requests",
       "buscar": "Search",
@@ -176,7 +241,11 @@
     "titulo": "Settings",
     "entradilla": "Panel accounts and roles, company details and a log of sensitive actions.",
     "secciones": "Settings sections",
-    "tabs": { "usuarios": "Users and roles", "empresa": "Company", "bitacora": "Audit log" },
+    "tabs": {
+      "usuarios": "Users and roles",
+      "empresa": "Company",
+      "bitacora": "Audit log"
+    },
     "usuarios": {
       "titulo": "Users",
       "texto": "Only administrators create accounts. Each role sees only what it needs.",
@@ -210,8 +279,17 @@
       "restablecerTexto": "Set a temporary password. Every open session for this account will be signed out.",
       "asignarClave": "Set password",
       "claveAsignada": "Password set",
-      "aviso": { "propio": "This is your account: you can't remove your admin role or deactivate it." },
-      "col": { "nombre": "Person", "rol": "Role", "estado": "Status", "empleado": "Record", "acceso": "Last sign-in", "acciones": "Actions" },
+      "aviso": {
+        "propio": "This is your account: you can't remove your admin role or deactivate it."
+      },
+      "col": {
+        "nombre": "Person",
+        "rol": "Role",
+        "estado": "Status",
+        "empleado": "Record",
+        "acceso": "Last sign-in",
+        "acciones": "Actions"
+      },
       "permisos": {
         "admin": "The whole panel, including accounts, roles and the audit log.",
         "talento_humano": "Attendance, imports, employees, leave and reports.",
@@ -224,8 +302,10 @@
         "existe": "An account with that email already exists.",
         "servicio": "Couldn't save. Please try again.",
         "propio": "You can't remove your own admin role or deactivate your own account.",
-        "noEncontrada": "This account no longer exists."
-      }
+        "noEncontrada": "This account no longer exists.",
+        "propioClave": "To change your own password, use the key button in the header."
+      },
+      "fichaInactiva": "Record unavailable"
     },
     "empresa": {
       "titulo": "Company details",
@@ -263,7 +343,13 @@
       "ver": "View details",
       "vacio": "No entries",
       "vacioFiltros": "Try different filters.",
-      "col": { "fecha": "Date", "usuario": "Person", "accion": "Action", "entidad": "Entity", "detalle": "Details" }
+      "col": {
+        "fecha": "Date",
+        "usuario": "Person",
+        "accion": "Action",
+        "entidad": "Entity",
+        "detalle": "Details"
+      }
     }
   }
 }

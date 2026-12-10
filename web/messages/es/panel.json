@@ -1,10 +1,25 @@
 {
   "meta": {
-    "panel": { "title": "RPTV Central", "description": "Plataforma interna de Rafael Poveda Televisión." },
-    "inicio": { "title": "Inicio", "description": "Resumen del día: solicitudes, asistencia y accesos rápidos." },
-    "ingresar": { "title": "Acceso empleados", "description": "Ingreso a RPTV Central, la plataforma interna de Rafael Poveda Televisión." },
-    "solicitudes": { "title": "Solicitudes", "description": "Bandeja de cotizaciones, hojas de vida y mensajes que llegan desde el sitio." },
-    "configuracion": { "title": "Configuración", "description": "Usuarios, roles, datos de la empresa y bitácora de auditoría." }
+    "panel": {
+      "title": "RPTV Central",
+      "description": "Plataforma interna de Rafael Poveda Televisión."
+    },
+    "inicio": {
+      "title": "Inicio",
+      "description": "Resumen del día: solicitudes, asistencia y accesos rápidos."
+    },
+    "ingresar": {
+      "title": "Acceso empleados",
+      "description": "Ingreso a RPTV Central, la plataforma interna de Rafael Poveda Televisión."
+    },
+    "solicitudes": {
+      "title": "Solicitudes",
+      "description": "Bandeja de cotizaciones, hojas de vida y mensajes que llegan desde el sitio."
+    },
+    "configuracion": {
+      "title": "Configuración",
+      "description": "Usuarios, roles, datos de la empresa y bitácora de auditoría."
+    }
   },
   "roles": {
     "admin": "Administración",
@@ -21,7 +36,12 @@
     "cerrar": "Cerrar menú",
     "colapsar": "Contraer menú",
     "expandir": "Expandir menú",
-    "grupos": { "general": "General", "personas": "Personas", "comercial": "Comercial", "sistema": "Sistema" },
+    "grupos": {
+      "general": "General",
+      "personas": "Personas",
+      "comercial": "Comercial",
+      "sistema": "Sistema"
+    },
     "inicio": "Inicio",
     "asistencia": "Asistencia",
     "marcar": "Marcar",
@@ -32,7 +52,27 @@
     "solicitudes": "Solicitudes",
     "configuracion": "Configuración"
   },
-  "shell": { "salir": "Cerrar sesión" },
+  "shell": {
+    "salir": "Cerrar sesión",
+    "clave": {
+      "abrir": "Cambiar mi contraseña",
+      "titulo": "Cambiar mi contraseña",
+      "texto": "Al guardar se cierran tus sesiones abiertas en otros equipos.",
+      "actual": "Contraseña actual",
+      "nueva": "Contraseña nueva",
+      "ayuda": "Mínimo {min} caracteres. Usa una frase que solo tú conozcas.",
+      "guardar": "Guardar contraseña",
+      "guardando": "Guardando…",
+      "lista": "Listo. Tu contraseña cambió.",
+      "errores": {
+        "actual": "La contraseña actual no es correcta.",
+        "nueva": "La contraseña nueva debe tener al menos {min} caracteres.",
+        "igual": "La contraseña nueva debe ser distinta de la actual.",
+        "servicio": "No se pudo guardar. Intenta de nuevo.",
+        "bloqueado": "Demasiados intentos. Espera 15 minutos."
+      }
+    }
+  },
   "ui": {
     "migas": "Ruta de navegación",
     "cerrar": "Cerrar",
@@ -80,7 +120,11 @@
     }
   },
   "inicio": {
-    "saludo": { "manana": "Buenos días", "tarde": "Buenas tardes", "noche": "Buenas noches" },
+    "saludo": {
+      "manana": "Buenos días",
+      "tarde": "Buenas tardes",
+      "noche": "Buenas noches"
+    },
     "entradilla": "Esto es lo que pasa hoy en RPTV.",
     "indicadores": "Indicadores del día",
     "pendiente": "Pendiente de datos",
@@ -118,10 +162,31 @@
     "todas": "Todas",
     "sinAsignar": "Sin asignar",
     "truncado": "Se muestran las {n} más recientes. Usa los filtros para acotar la búsqueda.",
-    "estados": { "nueva": "Nueva", "en_gestion": "En gestión", "respondida": "Respondida", "descartada": "Descartada" },
-    "tipos": { "cotizacion": "Cotización", "hoja_de_vida": "Hoja de vida", "agencia": "Agencia", "academia": "Academia", "otro": "Otro" },
-    "col": { "fecha": "Fecha", "nombre": "Contacto", "tipo": "Tipo", "asunto": "Asunto", "estado": "Estado", "asignado": "Responsable" },
-    "vacio": { "titulo": "No hay solicitudes con estos filtros", "texto": "Cambia los filtros o vuelve más tarde." },
+    "estados": {
+      "nueva": "Nueva",
+      "en_gestion": "En gestión",
+      "respondida": "Respondida",
+      "descartada": "Descartada"
+    },
+    "tipos": {
+      "cotizacion": "Cotización",
+      "hoja_de_vida": "Hoja de vida",
+      "agencia": "Agencia",
+      "academia": "Academia",
+      "otro": "Otro"
+    },
+    "col": {
+      "fecha": "Fecha",
+      "nombre": "Contacto",
+      "tipo": "Tipo",
+      "asunto": "Asunto",
+      "estado": "Estado",
+      "asignado": "Responsable"
+    },
+    "vacio": {
+      "titulo": "No hay solicitudes con estos filtros",
+      "texto": "Cambia los filtros o vuelve más tarde."
+    },
     "filtros": {
       "label": "Filtrar solicitudes",
       "buscar": "Buscar",
@@ -176,7 +241,11 @@
     "titulo": "Configuración",
     "entradilla": "Cuentas y roles del panel, datos de la empresa y registro de acciones sensibles.",
     "secciones": "Secciones de configuración",
-    "tabs": { "usuarios": "Usuarios y roles", "empresa": "Empresa", "bitacora": "Bitácora" },
+    "tabs": {
+      "usuarios": "Usuarios y roles",
+      "empresa": "Empresa",
+      "bitacora": "Bitácora"
+    },
     "usuarios": {
       "titulo": "Usuarios",
       "texto": "Solo la administración crea cuentas. Cada rol ve únicamente lo que le corresponde.",
@@ -210,8 +279,17 @@
       "restablecerTexto": "Asigna una contraseña temporal. Se cerrarán todas las sesiones abiertas de esta cuenta.",
       "asignarClave": "Asignar contraseña",
       "claveAsignada": "Contraseña asignada",
-      "aviso": { "propio": "Es tu cuenta: no puedes quitarte el rol de administración ni desactivarla." },
-      "col": { "nombre": "Persona", "rol": "Rol", "estado": "Estado", "empleado": "Ficha", "acceso": "Último acceso", "acciones": "Acciones" },
+      "aviso": {
+        "propio": "Es tu cuenta: no puedes quitarte el rol de administración ni desactivarla."
+      },
+      "col": {
+        "nombre": "Persona",
+        "rol": "Rol",
+        "estado": "Estado",
+        "empleado": "Ficha",
+        "acceso": "Último acceso",
+        "acciones": "Acciones"
+      },
       "permisos": {
         "admin": "Todo el panel, incluidas cuentas, roles y bitácora.",
         "talento_humano": "Asistencia, importación, empleados, novedades y reportes.",
@@ -224,8 +302,10 @@
         "existe": "Ya existe una cuenta con ese correo.",
         "servicio": "No se pudo guardar. Intenta de nuevo.",
         "propio": "No puedes quitarte el rol de administración ni desactivar tu propia cuenta.",
-        "noEncontrada": "Esta cuenta ya no existe."
-      }
+        "noEncontrada": "Esta cuenta ya no existe.",
+        "propioClave": "Para cambiar tu propia contraseña usa el botón de la llave en la cabecera."
+      },
+      "fichaInactiva": "Ficha no disponible"
     },
     "empresa": {
       "titulo": "Datos de la empresa",
@@ -263,7 +343,13 @@
       "ver": "Ver detalle",
       "vacio": "Sin registros",
       "vacioFiltros": "Prueba con otros filtros.",
-      "col": { "fecha": "Fecha", "usuario": "Persona", "accion": "Acción", "entidad": "Entidad", "detalle": "Detalle" }
+      "col": {
+        "fecha": "Fecha",
+        "usuario": "Persona",
+        "accion": "Acción",
+        "entidad": "Entidad",
+        "detalle": "Detalle"
+      }
     }
   }
 }
