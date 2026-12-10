@@ -9,7 +9,18 @@ import { audit, requireUser } from "@/lib/auth/guard";
 import { ROLES, ROLES_CONFIGURACION } from "@/lib/auth/roles";
 import { cambiarClave, cerrarSesiones, crearUsuario, MIN_CLAVE } from "@/lib/auth/usuarios";
 
-export type EstadoCuenta = { ok?: boolean; error?: "datos" | "clave" | "existe" | "servicio" | "propio" | "noEncontrada"; campos?: string[] };
+export type EstadoCuenta = {
+  ok?: boolean;
+  error?: "datos" | "clave" | "existe" | "servicio" | "propio" | "propioClave" | "noEncontrada";
+  campos?: string[];
+  /** Lo que se envió, para no vaciar el formulario cuando hay un error. Nunca incluye la contraseña. */
+  valores?: { name?: string; email?: string; rol?: string; empleadoId?: string };
+};
+
+function valoresDe(fd: FormData) {
+  const v = (k: string) => String(fd.get(k) ?? "").slice(0, 254);
+  return { name: v("name"), email: v("email"), rol: v("rol"), empleadoId: v("empleadoId") };
+}
 
 const empleadoId = z
   .string()
@@ -41,16 +52,16 @@ export async function crearCuenta(_prev: EstadoCuenta, fd: FormData): Promise<Es
   });
   if (!r.success) {
     const campos = camposConError(r.error);
-    return { error: campos.length === 1 && campos[0] === "password" ? "clave" : "datos", campos };
+    return { error: campos.length === 1 && campos[0] === "password" ? "clave" : "datos", campos, valores: valoresDe(fd) };
   }
-  if (!dbConfigured) return { error: "servicio" };
+  if (!dbConfigured) return { error: "servicio", valores: valoresDe(fd) };
   try {
     const id = await crearUsuario(db, r.data);
-    if (!id) return { error: "existe", campos: ["email"] };
+    if (!id) return { error: "existe", campos: ["email"], valores: valoresDe(fd) };
     await audit({ userId: admin.id, accion: "usuario.crear", entidad: "usuario", entidadId: id, detalle: { email: r.data.email, rol: r.data.rol } });
   } catch (error) {
     console.error("[configuracion] no se pudo crear la cuenta:", error instanceof Error ? error.message : error);
-    return { error: "servicio" };
+    return { error: "servicio", valores: valoresDe(fd) };
   }
   revalidatePath("/[locale]/panel/configuracion", "page");
   return { ok: true };
@@ -97,6 +108,8 @@ export async function restablecerClave(_prev: EstadoCuenta, fd: FormData): Promi
   const admin = await requireUser({ roles: ROLES_CONFIGURACION });
   const r = esquemaClave.safeParse({ id: fd.get("id"), password: fd.get("password") });
   if (!r.success) return { error: "clave", campos: ["password"] };
+  // Restablecer la propia cierra la sesión actual: para eso está "Cambiar mi contraseña", que pide la actual.
+  if (r.data.id === admin.id) return { error: "propioClave" };
   if (!dbConfigured) return { error: "servicio" };
   try {
     const [existe] = await db.select({ id: usuarios.id }).from(usuarios).where(eq(usuarios.id, r.data.id)).limit(1);

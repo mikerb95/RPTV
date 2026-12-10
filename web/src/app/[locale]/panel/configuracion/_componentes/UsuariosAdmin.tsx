@@ -69,7 +69,7 @@ function CampoClave({ id, etiqueta, invalido }: { id: string; etiqueta: string; 
   );
 }
 
-function SelectorEmpleado({ id, valor, empleados }: { id: string; valor: string | null; empleados: OpcionEmpleado[] }) {
+function SelectorEmpleado({ id, valor, empleados }: { id: string; valor: string | null | undefined; empleados: OpcionEmpleado[] }) {
   const t = useTranslations("panel.configuracion.usuarios");
   if (empleados.length === 0) {
     return (
@@ -82,6 +82,8 @@ function SelectorEmpleado({ id, valor, empleados }: { id: string; valor: string 
     <Campo id={id} etiqueta={t("empleado")} ayuda={t("empleadoAyuda")}>
       <select id={id} name="empleadoId" defaultValue={valor ?? ""} aria-describedby={`${id}-ayuda`} className={controlClass}>
         <option value="">{t("sinVinculo")}</option>
+        {/* Ficha vinculada que ya no está en la lista (inactiva o borrada): se conserva para no perder el vínculo al guardar. */}
+        {valor && !empleados.some((e) => e.id === valor) && <option value={valor}>{t("fichaInactiva")}</option>}
         {empleados.map((e) => (
           <option key={e.id} value={e.id}>
             {e.nombre} · {e.documento}
@@ -97,18 +99,19 @@ function FormCrear({ empleados }: { empleados: OpcionEmpleado[] }) {
   const tr = useTranslations("panel.roles");
   const [estado, enviar, pendiente] = useActionState<EstadoCuenta, FormData>(crearCuenta, {});
   const err = (c: string) => estado.campos?.includes(c) || undefined;
+  const v = estado.valores;
   return (
     <form action={enviar} className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <Campo id="nu-nombre" etiqueta={t("nombre")}>
-          <input id="nu-nombre" name="name" required autoComplete="off" aria-invalid={err("name")} className={controlClass} />
+          <input id="nu-nombre" name="name" required autoComplete="off" defaultValue={v?.name} aria-invalid={err("name")} className={controlClass} />
         </Campo>
         <Campo id="nu-email" etiqueta={t("correo")}>
-          <input id="nu-email" name="email" type="email" required autoComplete="off" spellCheck={false} aria-invalid={err("email")} className={controlClass} />
+          <input id="nu-email" name="email" type="email" required autoComplete="off" spellCheck={false} defaultValue={v?.email} aria-invalid={err("email")} className={controlClass} />
         </Campo>
       </div>
       <Campo id="nu-rol" etiqueta={t("rol")} ayuda={t("rolAyuda")}>
-        <select id="nu-rol" name="rol" defaultValue="empleado" aria-describedby="nu-rol-ayuda" className={controlClass}>
+        <select key={v?.rol} id="nu-rol" name="rol" defaultValue={v?.rol || "empleado"} aria-describedby="nu-rol-ayuda" className={controlClass}>
           {ROLES.map((r) => (
             <option key={r} value={r}>
               {tr(r)}
@@ -117,7 +120,7 @@ function FormCrear({ empleados }: { empleados: OpcionEmpleado[] }) {
         </select>
       </Campo>
       <CampoClave id="nu-clave" etiqueta={t("claveTemporal")} invalido={err("password")} />
-      <SelectorEmpleado id="nu-empleado" valor={null} empleados={empleados} />
+      <SelectorEmpleado key={v?.empleadoId} id="nu-empleado" valor={v?.empleadoId} empleados={empleados} />
       <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
         <button type="submit" disabled={pendiente} className="h-10 rounded-xs bg-accion px-5 text-[14px] font-semibold text-on-accion hover:bg-accion-hover disabled:opacity-60">
           {pendiente ? t("guardando") : t("crear")}
