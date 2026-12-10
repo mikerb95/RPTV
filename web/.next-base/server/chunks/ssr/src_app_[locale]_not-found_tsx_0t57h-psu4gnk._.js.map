@@ -1,9 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../../src/app/%5Blocale%5D/not-found.tsx"],"sourcesContent":["// Provisional. Dueño: Agente 5.\nexport default function NotFound() {\n  return <div className=\"p-20 text-center\">404</div>;\n}\n"],"names":["NotFound","className"],"mappings":"kCACe,SAASA,EACtB,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAIC,UAAU,4BAAmB,OAC3C"}},
-    {"offset": {"line": 0, "column": 155}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
-    {"offset": {"line": 0, "column": 161}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
-    {"offset": {"line": 0, "column": 188}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}

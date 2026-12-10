@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 22}, "map": {"version":3,"sources":["../../../../messages/es/site.json.%5Bjson%5D.cjs/turbopack%3A///messages/es/site.json"],"sourcesContent":["{}"],"names":[],"mappings":""}},
-    {"offset": {"line": 0, "column": 45}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}
