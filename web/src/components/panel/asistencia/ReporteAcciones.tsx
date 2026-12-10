@@ -42,7 +42,7 @@ export function DialogoParametro({ hoy }: { hoy: string }) {
             <div>
               <label htmlFor="par-valor" className={etiqueta}>{t("valor")}</label>
               <input id="par-valor" name="valor" type="number" step="any" min={0} required className={`${campo} tabular-nums`} aria-describedby="par-valor-a" />
-              <p id="par-valor-a" className={ayuda}>0,35 = 35 % · 19:00 = 1140</p>
+              <p id="par-valor-a" className={ayuda}>{t("valorAyuda")}</p>
             </div>
             <div>
               <label htmlFor="par-desde" className={etiqueta}>{t("vigente")}</label>

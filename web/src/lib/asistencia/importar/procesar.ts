@@ -130,7 +130,8 @@ export function procesarFilas(filas: unknown[][], encabezado: number, mapeo: Map
 
 /** CSV de errores por fila para descargar (separador ";" para que Excel en español lo abra bien). */
 export function erroresACsv(errores: ErrorFila[], encabezados: [string, string, string], traducir: (c: CodigoError) => string): string {
-  const esc = (s: string) => `"${s.replace(/"/g, '""')}"`;
+  // Un valor que empieza por = + - @ se abriría como fórmula en Excel: se antepone un apóstrofo.
+  const esc = (s: string) => `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
   const lineas = [encabezados.map(esc).join(";"), ...errores.map((e) => [String(e.fila), esc(traducir(e.codigo)), esc(e.valor)].join(";"))];
   return "﻿" + lineas.join("\r\n");
 }

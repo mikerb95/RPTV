@@ -105,6 +105,12 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
   const resolucionValida = (r: Resolucion | undefined) =>
     !!r && (r.accion === "omitir" || (r.accion === "asociar" && !!r.empleadoId) || (r.accion === "crear" && r.nombre.trim().length >= 2 && r.documento.trim().length >= 3));
   const pendientes = desconocidas.filter((p) => !resolucionValida(resoluciones[p.codigo])).length;
+  // Dos personas no pueden ir a la misma ficha ni crear dos fichas con el mismo documento.
+  const destinos = desconocidas.flatMap((p) => {
+    const r = resoluciones[p.codigo];
+    return r?.accion === "asociar" && r.empleadoId ? [`a:${r.empleadoId}`] : r?.accion === "crear" && r.documento.trim() ? [`c:${r.documento.trim()}`] : [];
+  });
+  const repetidas = destinos.length !== new Set(destinos).size;
   const omitidas = lectura ? lectura.marcaciones.filter((m) => resoluciones[m.codigo]?.accion === "omitir").length : 0;
 
   const textoError = (c: CodigoError) => t(`erroresFila.${c}`);
@@ -134,7 +140,7 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
       formato: lectura.formato,
       filasLeidas: lectura.filasLeidas,
       duplicadasArchivo: lectura.duplicadas,
-      errores: lectura.errores.map((e) => ({ fila: e.fila, mensaje: `${textoError(e.codigo)}: ${e.valor}`.slice(0, 300) })),
+      errores: lectura.errores.slice(0, 5000).map((e) => ({ fila: e.fila, mensaje: `${textoError(e.codigo)}: ${e.valor}`.slice(0, 300) })),
       marcaciones: lectura.marcaciones.map((m) => [m.codigo, m.instante, tipos[m.tipo], m.dispositivo]),
       resoluciones: res,
     };
@@ -182,7 +188,7 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
   const columnas = (filas[encabezado] ?? []).map((c, i) => `${letra(i)}: ${String(c ?? "").slice(0, 30)}`);
   const anchoMax = Math.max(columnas.length, ...filas.slice(encabezado, encabezado + 6).map((f) => f.length));
   const falta = faltantes(mapeo);
-  const puedeSeguir = paso === 0 ? false : paso === 1 ? falta.length === 0 && (lectura?.marcaciones.length ?? 0) > 0 : paso === 2 ? pendientes === 0 : true;
+  const puedeSeguir = paso === 0 ? false : paso === 1 ? falta.length === 0 && (lectura?.marcaciones.length ?? 0) > 0 : paso === 2 ? pendientes === 0 && !repetidas : true;
 
   return (
     <div>
@@ -303,6 +309,16 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
                 {t("columnas.faltan", { campos: falta.map((f) => t(`columnas.campos.${f}`)).join(", ") })}
               </p>
             )}
+            {falta.length === 0 && lectura && lectura.marcaciones.length === 0 && (
+              <p role="alert" className="mt-3 text-[14px] text-estado-critico">
+                {t("columnas.sinValidas", { errores: lectura.errores.length })}
+              </p>
+            )}
+            {lectura && lectura.marcaciones.length > 0 && (
+              <p role="status" className="mt-3 text-[14px] text-ink-muted">
+                {t("columnas.resumen", { n: lectura.marcaciones.length, personas: lectura.personas.length, errores: lectura.errores.length })}
+              </p>
+            )}
             <h3 className="mb-2 mt-6 text-[15px] font-semibold text-ink">{t("columnas.vistaPrevia")}</h3>
             <MarcoTabla etiqueta={t("columnas.vistaPrevia")}>
               <table className="w-full border-collapse text-[13px]">
@@ -401,6 +417,11 @@ export function Importador({ fichas, confirmar }: { fichas: Ficha[]; confirmar: 
             {pendientes > 0 && (
               <p role="status" className="mt-3 text-[14px] text-estado-alerta">
                 {t("personas.pendientes", { n: pendientes })}
+              </p>
+            )}
+            {repetidas && (
+              <p role="alert" className="mt-3 text-[14px] text-estado-critico">
+                {t("personas.repetidas")}
               </p>
             )}
           </div>

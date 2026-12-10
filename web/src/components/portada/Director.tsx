@@ -26,23 +26,20 @@ export function Director() {
 
   return (
     <section ref={root} aria-labelledby="director-titulo" className="relative overflow-hidden bg-surface-sunken py-24 md:py-36">
-      <p data-fondo aria-hidden className={`${s.contorno} pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 whitespace-nowrap font-serif text-[22vw] leading-none tracking-[-0.03em]`}>
+      <p data-fondo aria-hidden className={`${s.contorno} pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 whitespace-nowrap font-titular text-[26vw] uppercase leading-none`}>
         Rafael Poveda
       </p>
       <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-5 md:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div data-retrato className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-md">
           <Image src="/media/fotos/rafael-poveda.jpg" alt={t("alt")} fill sizes="(min-width:1024px) 460px, 90vw" className="object-cover object-top" />
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,5,6,.75),rgba(5,5,6,0)_45%)]" />
-          <p className="absolute bottom-5 left-5 font-mono text-xs uppercase tracking-[0.2em] text-white/85">{t("cargo")}</p>
         </div>
         <div data-datos>
-          <p data-dato className="font-mono text-xs uppercase tracking-[0.22em] text-destacado">{t("kicker")}</p>
-          <h2 data-dato id="director-titulo" className="mt-4 font-serif text-5xl leading-none tracking-[-0.02em] text-ink md:text-7xl">Rafael Poveda</h2>
+          <h2 data-dato id="director-titulo" className="font-titular text-6xl uppercase leading-[0.86] text-ink md:text-8xl">Rafael Poveda</h2>
+          <p data-dato className="mt-3 text-lg font-semibold text-destacado">{t("kicker")}</p>
           <p data-dato className="mt-7 max-w-[52ch] text-lg leading-relaxed text-ink-muted">{t("bio")}</p>
           <ul className="mt-10 divide-y divide-line border-y border-line">
             {premios.map((p) => (
-              <li key={p} data-dato className="flex items-baseline gap-4 py-4 text-ink">
-                <span aria-hidden className="size-1.5 shrink-0 translate-y-[-3px] rounded-full bg-ambar" />
+              <li key={p} data-dato className="py-4 text-ink">
                 {p}
               </li>
             ))}

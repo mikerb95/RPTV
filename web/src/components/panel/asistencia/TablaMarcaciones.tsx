@@ -72,7 +72,7 @@ export function TablaMarcaciones({ empleadoId, marcaciones, gestion, hoy }: { em
                       <Insignia tono="inactivo">{t("empleado.anulada")}</Insignia>
                     ) : (
                       <Insignia tono={m.tipo === "entrada" ? "disponible" : m.tipo === "salida" ? "inactivo" : "uso"}>
-                        {m.tipo === "entrada" ? t("marcar.entrada") : m.tipo === "salida" ? t("marcar.salida") : "?"}
+                        {m.tipo === "entrada" ? t("marcar.entrada") : m.tipo === "salida" ? t("marcar.salida") : t("marcar.desconocido")}
                       </Insignia>
                     )}
                   </td>

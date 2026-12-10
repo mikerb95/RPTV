@@ -1,6 +1,6 @@
 /* Portada "Al aire". Piezas visuales que Tailwind no expresa bien. */
 
-.linea { padding-bottom: 0.04em; }
+.linea { padding-top: 0.12em; margin-top: -0.12em; padding-bottom: 0.04em; }
 
 /* Reel de planos: fundido con acercamiento lento (Ken Burns), alternando dirección. */
 .plano { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s cubic-bezier(0.2, 0, 0, 1); }

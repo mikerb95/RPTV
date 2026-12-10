@@ -32,7 +32,7 @@ export default async function NotFound() {
             className="pointer-events-none absolute -top-40 right-[-10%] size-[640px] rounded-full opacity-40 blur-3xl"
             style={{ background: "radial-gradient(circle, rgba(251,176,64,.55), rgba(251,176,64,0) 65%)" }}
           />
-          <div aria-hidden className="pointer-events-none absolute right-12 bottom-6 hidden select-none font-serif text-[16rem] leading-none text-line lg:block">
+          <div aria-hidden className="pointer-events-none absolute right-12 bottom-6 hidden select-none font-titular text-[16rem] leading-none text-line lg:block">
             404
           </div>
           <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
@@ -40,7 +40,7 @@ export default async function NotFound() {
               <span aria-hidden className="size-2 rounded-full bg-envivo motion-safe:animate-pulse" />
               {t("kicker", { code: 404 })}
             </p>
-            <h1 className="max-w-3xl font-serif text-5xl leading-[1.04] tracking-[-0.015em] text-balance md:text-7xl">{t("notFound.title")}</h1>
+            <h1 className="max-w-3xl font-titular text-5xl leading-[1.04] tracking-[-0.015em] text-balance md:text-7xl">{t("notFound.title")}</h1>
             <p className="mt-6 max-w-[60ch] text-lg text-ink-muted md:text-xl">{t("notFound.body")}</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href="/" className={buttonClass("primario", "lg")}>{t("notFound.home")}</Link>
@@ -55,7 +55,7 @@ export default async function NotFound() {
               <li key={s.href}>
                 <Link
                   href={s.href}
-                  className="flex items-center gap-3 rounded-md border border-line bg-surface-raised px-5 py-4 font-serif text-xl transition-colors hover:border-line-strong hover:text-destacado"
+                  className="flex items-center gap-3 rounded-md border border-line bg-surface-raised px-5 py-4 font-titular text-xl transition-colors hover:border-line-strong hover:text-destacado"
                 >
                   <span aria-hidden className="size-2 rounded-full bg-ambar" />
                   {t(`notFound.${s.key}`)}

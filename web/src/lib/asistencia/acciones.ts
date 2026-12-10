@@ -51,6 +51,8 @@ export async function marcarWeb(): Promise<RespuestaAccion<{ tipo: "entrada" | "
   const user = await requireUser({ roles: ROLES_TODOS });
   return conBase(async () => {
     if (!user.empleadoId) return { ok: false, error: "sinFicha" };
+    const [ficha] = await db.select({ activo: empleados.activo }).from(empleados).where(eq(empleados.id, user.empleadoId));
+    if (!ficha?.activo) return { ok: false, error: "sinFicha" };
     const ahora = new Date();
     const [ultima] = await db
       .select()
@@ -78,7 +80,10 @@ const esquemaImportacion = z.object({
   duplicadasArchivo: z.number().int().min(0),
   errores: z.array(z.object({ fila: z.number().int(), mensaje: z.string().max(300) })).max(5000),
   /** [codigo, instante en ms, tipo 0 entrada / 1 salida / 2 desconocido, dispositivo] */
-  marcaciones: z.array(z.tuple([z.string().min(1).max(40), z.number().int(), z.number().int().min(0).max(2), z.string().max(80).nullable()])).min(1).max(50_000),
+  marcaciones: z
+    .array(z.tuple([z.string().min(1).max(40), z.number().int().min(Date.UTC(2000, 0, 1)), z.number().int().min(0).max(2), z.string().max(80).nullable()]))
+    .min(1)
+    .max(50_000),
   resoluciones: z.record(
     z.string(),
     z.discriminatedUnion("accion", [
@@ -101,15 +106,33 @@ export async function confirmarImportacion(
     const [previa] = await db.select({ id: importaciones.id }).from(importaciones).where(eq(importaciones.hash, datos.hash));
     if (previa) return { ok: false, error: "archivoRepetido" };
 
+    // Nada de marcaciones del futuro (más de 10 min de margen por relojes adelantados).
+    if (datos.marcaciones.some(([, ms]) => ms > Date.now() + 10 * 60_000)) return { ok: false, error: "futuro" };
+
     const existentes = await db.select({ id: empleados.id, codigoReloj: empleados.codigoReloj, documento: empleados.documento }).from(empleados);
     const porCodigo = new Map(existentes.filter((e) => e.codigoReloj).map((e) => [e.codigoReloj!, e.id]));
+
+    // Validar todas las resoluciones antes de escribir (la conexión HTTP de Neon no tiene transacciones).
+    const pendientes = Object.entries(datos.resoluciones).filter(([codigo, r]) => !porCodigo.has(codigo) && r.accion !== "omitir");
+    const docs = pendientes.flatMap(([, r]) => (r.accion === "crear" ? [r.documento] : []));
+    const fichasAsociadas = pendientes.flatMap(([, r]) => (r.accion === "asociar" ? [r.empleadoId] : []));
+    if (new Set(docs).size !== docs.length || new Set(fichasAsociadas).size !== fichasAsociadas.length) return { ok: false, error: "resolucionRepetida" };
+    for (const id of fichasAsociadas) {
+      const f = existentes.find((e) => e.id === id);
+      if (!f) return { ok: false, error: "noEncontrado" };
+      if (f.codigoReloj) return { ok: false, error: "codigoEnUso" };
+    }
+    for (const doc of docs) {
+      const f = existentes.find((e) => e.documento === doc);
+      if (f?.codigoReloj) return { ok: false, error: "codigoEnUso" };
+    }
+
     let creados = 0;
-    for (const [codigo, r] of Object.entries(datos.resoluciones)) {
-      if (porCodigo.has(codigo) || r.accion === "omitir") continue;
+    for (const [codigo, r] of pendientes) {
       if (r.accion === "asociar") {
         await db.update(empleados).set({ codigoReloj: codigo, updatedAt: new Date() }).where(eq(empleados.id, r.empleadoId));
         porCodigo.set(codigo, r.empleadoId);
-      } else {
+      } else if (r.accion === "crear") {
         const ya = existentes.find((e) => e.documento === r.documento);
         if (ya) {
           await db.update(empleados).set({ codigoReloj: codigo, updatedAt: new Date() }).where(eq(empleados.id, ya.id));
@@ -142,17 +165,24 @@ export async function confirmarImportacion(
       .returning({ id: importaciones.id });
 
     let importadas = 0;
-    for (let i = 0; i < validas.length; i += 500) {
-      const lote = validas.slice(i, i + 500).map(([codigo, ms, t, disp]) => ({
-        empleadoId: porCodigo.get(codigo)!,
-        instante: new Date(ms),
-        tipo: tipos[t],
-        origen: "reloj" as const,
-        dispositivo: disp,
-        importacionId: imp.id,
-      }));
-      const ins = await db.insert(marcaciones).values(lote).onConflictDoNothing().returning({ id: marcaciones.id });
-      importadas += ins.length;
+    try {
+      for (let i = 0; i < validas.length; i += 500) {
+        const lote = validas.slice(i, i + 500).map(([codigo, ms, t, disp]) => ({
+          empleadoId: porCodigo.get(codigo)!,
+          instante: new Date(ms),
+          tipo: tipos[t],
+          origen: "reloj" as const,
+          dispositivo: disp,
+          importacionId: imp.id,
+        }));
+        const ins = await db.insert(marcaciones).values(lote).onConflictDoNothing().returning({ id: marcaciones.id });
+        importadas += ins.length;
+      }
+    } catch (error) {
+      // Sin transacción: se borra el registro de la importación para que el mismo archivo se pueda reintentar.
+      // Las marcaciones que alcanzaron a entrar quedan (su importacionId pasa a null) y el reintento no las duplica.
+      await db.delete(importaciones).where(eq(importaciones.id, imp.id));
+      throw error;
     }
     const duplicadas = validas.length - importadas + datos.duplicadasArchivo;
     await db.update(importaciones).set({ filasValidas: importadas, filasDuplicadas: duplicadas }).where(eq(importaciones.id, imp.id));
@@ -205,9 +235,11 @@ export async function anularMarcacion(_prev: unknown, form: FormData): Promise<R
   const p = esquemaAnular.safeParse(Object.fromEntries(form));
   if (!p.success) return { ok: false, error: "motivoCorto" };
   return conBase(async () => {
+    const [previa] = await db.select({ motivo: marcaciones.motivo }).from(marcaciones).where(eq(marcaciones.id, p.data.id));
+    const motivo = previa?.motivo ? `${previa.motivo} | Anulada: ${p.data.motivo}` : `Anulada: ${p.data.motivo}`;
     const [m] = await db
       .update(marcaciones)
-      .set({ anulada: true, anuladaPor: user.id, anuladaEn: new Date(), motivo: p.data.motivo })
+      .set({ anulada: true, anuladaPor: user.id, anuladaEn: new Date(), motivo: motivo.slice(0, 600) })
       .where(and(eq(marcaciones.id, p.data.id), eq(marcaciones.anulada, false)))
       .returning();
     if (!m) return { ok: false, error: "noEncontrado" };
@@ -252,7 +284,7 @@ export async function guardarEmpleado(_prev: unknown, form: FormData): Promise<R
           .update(empleados)
           .set({ ...valores, autorizacionBiometricosEn: autorizacionBiometricos ? (prev?.aut ?? new Date()) : null })
           .where(eq(empleados.id, id));
-        await audit({ userId: user.id, accion: "asistencia.empleado.editar", entidad: "asistencia_empleados", entidadId: id, detalle: { ...d, salarioCambiado: salarioBase !== undefined } });
+        await audit({ userId: user.id, accion: "asistencia.empleado.editar", entidad: "asistencia_empleados", entidadId: id, detalle: d });
         revalidar();
         return { ok: true, datos: { id } };
       }
@@ -337,7 +369,7 @@ export async function revisarNovedad(_prev: unknown, form: FormData): Promise<Re
     const [n] = await db
       .update(novedades)
       .set({ estado: p.data.estado, revisadoPor: user.id, revisadoEn: new Date() })
-      .where(eq(novedades.id, p.data.id))
+      .where(and(eq(novedades.id, p.data.id), eq(novedades.estado, "pendiente")))
       .returning();
     if (!n) return { ok: false, error: "noEncontrado" };
     await audit({ userId: user.id, accion: `asistencia.novedad.${p.data.estado}`, entidad: "asistencia_novedades", entidadId: n.id });
@@ -356,11 +388,28 @@ const esquemaParametro = z.object({
   fuente: z.string().trim().min(3).max(200),
 });
 
+/** Rango válido de cada parámetro, para que un valor absurdo no rompa el motor. */
+const RANGOS: Record<string, [number, number]> = {
+  jornadaSemanalHoras: [1, 60],
+  jornadaDiariaMaxHoras: [1, 16],
+  inicioNocturno: [0, 1439],
+  finNocturno: [0, 1439],
+  recargoNocturno: [0, 3],
+  extraDiurna: [0, 3],
+  extraNocturna: [0, 3],
+  recargoDominical: [0, 3],
+  extrasDiariasMaxHoras: [0, 12],
+  toleranciaDuplicadoMin: [0, 30],
+  turnoMaxHoras: [4, 24],
+};
+
 export async function guardarParametro(_prev: unknown, form: FormData): Promise<RespuestaAccion> {
   const user = await requireUser({ roles: ROLES_GESTION });
   const p = esquemaParametro.safeParse(Object.fromEntries(form));
   if (!p.success) return { ok: false, error: "datosInvalidos" };
   const d = p.data;
+  const [min, max] = RANGOS[d.clave];
+  if (d.valor < min || d.valor > max) return { ok: false, error: "fueraDeRango" };
   return conBase(async () => {
     await db
       .insert(parametrosLegales)
@@ -389,7 +438,7 @@ export async function guardarFestivo(_prev: unknown, form: FormData): Promise<Re
   });
 }
 
-const esquemaRecalculo = z.object({ desde: FECHA, hasta: FECHA }).refine((v) => v.desde <= v.hasta);
+const esquemaRecalculo = z.object({ desde: FECHA, hasta: FECHA }).refine((v) => v.desde <= v.hasta && sumarDias(v.desde, 92) >= v.hasta);
 
 export async function recalcular(_prev: unknown, form: FormData): Promise<RespuestaAccion<{ jornadas: number }>> {
   const user: SessionUser = await requireUser({ roles: ROLES_GESTION });

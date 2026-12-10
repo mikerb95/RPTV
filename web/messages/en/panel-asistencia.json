@@ -197,7 +197,9 @@
         "dispositivo": "Device",
         "entrada": "First punch (in)",
         "salida": "Last punch (out)"
-      }
+      },
+      "sinValidas": "No valid records found ({errores} rows with errors). Check the columns and the date order.",
+      "resumen": "{n} records from {personas} people; {errores} rows with errors."
     },
     "personas": {
       "titulo": "People in the file",
@@ -214,7 +216,8 @@
       "elegirFicha": "Choose a profile",
       "documento": "ID number for the new profile",
       "nombreNuevo": "Name for the new profile",
-      "pendientes": "{n} people still need an action."
+      "pendientes": "{n} people still need an action.",
+      "repetidas": "Two people point to the same profile or share the same ID number."
     },
     "revisar": {
       "titulo": "Review and confirm",
@@ -276,7 +279,8 @@
       "web": "Web",
       "manual": "Manual adjustment"
     },
-    "ayuda": "Made a mistake? Let HR know: corrections are logged with a reason and author."
+    "ayuda": "Made a mistake? Let HR know: corrections are logged with a reason and author.",
+    "desconocido": "No type"
   },
   "empleados": {
     "titulo": "Employees",
@@ -431,7 +435,8 @@
         "extrasDiariasMaxHoras": "Maximum daily overtime (alert)",
         "toleranciaDuplicadoMin": "Minutes to treat a punch as duplicate",
         "turnoMaxHoras": "Maximum shift length (h)"
-      }
+      },
+      "valorAyuda": "Percentages as decimals (0.35 = 35 %). Times of day in minutes (7:00 p.m. = 1140)."
     },
     "festivos": {
       "titulo": "{anio} public holidays",
@@ -462,7 +467,10 @@
     "muyPronto": "You just clocked. Wait a minute.",
     "archivoRepetido": "This file was already imported.",
     "documentoRepetido": "An employee with that ID number or clock ID already exists.",
-    "rangoInvalido": "The end date must be on or after the start date."
+    "rangoInvalido": "The end date must be on or after the start date.",
+    "resolucionRepetida": "Two people point to the same profile or ID number.",
+    "codigoEnUso": "That profile already has a different clock ID.",
+    "fueraDeRango": "That value is outside the allowed range for this parameter."
   },
   "excel": {
     "hojaResumen": "Summary",

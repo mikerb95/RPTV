@@ -7,7 +7,6 @@ import { puedeGestionar, ROLES_LECTURA, veEmpleado } from "@/lib/asistencia/perm
 import { empleadoAVista, marcacionAVista } from "@/lib/asistencia/vista";
 import { resolverParametros } from "@/lib/asistencia/calculo/parametros";
 import { valorarPeriodo } from "@/lib/asistencia/calculo/valores";
-import { sumarDias } from "@/lib/asistencia/calculo/tiempo";
 import { DetalleEmpleado } from "@/components/panel/asistencia/DetalleEmpleado";
 import { EstadoBase } from "@/components/panel/asistencia/EstadoBase";
 import { Encabezado } from "@/components/panel/asistencia/ui";
@@ -29,7 +28,8 @@ export default async function EmpleadoPage({ params, searchParams }: PageProps<"
   const hoy = hoyBogota();
   const mes = typeof sp.mes === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(sp.mes) ? sp.mes : hoy.slice(0, 7);
   const desde = `${mes}-01`;
-  const hasta = sumarDias(`${mes.slice(0, 4)}-${String(Number(mes.slice(5)) % 12 + 1).padStart(2, "0")}-01`.replace(/^(\d{4})-01-01$/, (_, y) => `${Number(y) + (mes.endsWith("12") ? 1 : 0)}-01-01`), -1);
+  const [anio, numMes] = mes.split("-").map(Number);
+  const hasta = new Date(Date.UTC(anio, numMes, 0)).toISOString().slice(0, 10); // día 0 del mes siguiente = último del mes
   const gestion = puedeGestionar(user.rol);
 
   const r = await seguro(async () => {

@@ -121,7 +121,7 @@ export function Confirmacion({ titulo, texto, otra, onOtra }: { titulo: string; 
         <motion.circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" strokeWidth="2.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, ease: [0.2, 0, 0, 1] }} />
         <motion.path d="M20 33 l8 8 l16 -18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: 0.55, ease: [0.2, 0, 0, 1] }} />
       </svg>
-      <h3 className="font-serif text-3xl leading-tight md:text-4xl">{titulo}</h3>
+      <h3 className="font-titular text-3xl leading-tight md:text-4xl">{titulo}</h3>
       <p className="max-w-prose text-lg text-ink-muted">{texto}</p>
       <button type="button" onClick={onOtra} className={buttonClass("texto")}>
         {otra}

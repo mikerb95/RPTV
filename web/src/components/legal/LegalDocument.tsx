@@ -133,7 +133,7 @@ export async function LegalDocument({ doc, enPanel = false }: { doc: LegalDocKey
       <style>{PRINT_CSS}</style>
       {enPanel ? (
         <header className="border-b border-line pb-5">
-          <h1 className="font-serif text-3xl leading-tight tracking-[-0.01em] text-ink md:text-[40px]">{content.title}</h1>
+          <h1 className="font-titular text-3xl leading-tight tracking-[-0.01em] text-ink md:text-[40px]">{content.title}</h1>
           <p className="mt-1.5 max-w-2xl text-[15px] text-ink-muted">{content.lead}</p>
         </header>
       ) : (
@@ -165,7 +165,7 @@ export async function LegalDocument({ doc, enPanel = false }: { doc: LegalDocKey
           </p>
           {content.sections.map((s, n) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-t`} className="legal-section mb-14 scroll-mt-28 print:mb-6">
-              <h2 id={`${s.id}-t`} className="mb-5 flex items-baseline gap-3 font-serif text-[1.75rem] leading-tight md:text-3xl">
+              <h2 id={`${s.id}-t`} className="mb-5 flex items-baseline gap-3 font-titular text-[1.75rem] leading-tight md:text-3xl">
                 <span className="text-xl tabular-nums text-destacado">{n + 1}.</span>
                 <span>{s.title}</span>
               </h2>

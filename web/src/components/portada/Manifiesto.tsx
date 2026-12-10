@@ -57,11 +57,9 @@ export function Manifiesto() {
       </div>
 
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
-        <p className="text-center font-mono text-xs uppercase tracking-[0.22em] text-destacado">{t("kicker")}</p>
-        <h2 id="manifiesto-titulo" className="sr-only">{t("kicker")}</h2>
-        <p data-texto className="mx-auto mt-8 max-w-[21ch] text-center font-serif text-[clamp(2.1rem,4.6vw,4.4rem)] leading-[1.08] tracking-[-0.015em] text-ink [text-wrap:balance]">
+        <h2 id="manifiesto-titulo" data-texto className="mx-auto max-w-[20ch] text-center font-titular text-[clamp(2.4rem,5.6vw,5.6rem)] uppercase leading-[0.9] text-ink [text-wrap:balance]">
           {t("texto")}
-        </p>
+        </h2>
         <ul data-formatos className="mx-auto mt-14 flex max-w-3xl flex-wrap justify-center gap-2.5">
           {(t.raw("formatos") as string[]).map((f) => (
             <li key={f} data-formato className="rounded-full border border-line-strong px-4 py-2 text-sm text-ink">{f}</li>

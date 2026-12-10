@@ -3,9 +3,11 @@
     "title": "Rafael Poveda Televisión: productora de televisión en Bogotá",
     "description": "17 años produciendo programas, documentales, transmisiones y noticias. Testigo Directo, Impacto Mundo, Impacto Venezuela, Noticias RPTV y Kurda Konducta. 10 premios Emmy."
   },
-  "video": { "dialogo": "Reproductor de video", "cerrar": "Cerrar video" },
+  "video": {
+    "dialogo": "Reproductor de video",
+    "cerrar": "Cerrar video"
+  },
   "hero": {
-    "kicker": "Productora de televisión · Bogotá",
     "titulo1": "Historias que",
     "titulo2": "merecen",
     "titulo3": "ser vistas.",
@@ -17,33 +19,54 @@
     "emmys": "premios Emmy",
     "simon": "premios Simón Bolívar",
     "anios": "años al aire",
-    "alAire": "AL AIRE",
-    "sala": "SALA DE CONTROL · RPTV",
-    "desliza": "Desliza"
+    "alAire": "AL AIRE"
   },
   "manifiesto": {
-    "kicker": "Le damos vida a sus ideas",
-    "texto": "Investigamos, rodamos y editamos bajo un mismo techo. Más de 100 profesionales y 30 salas de edición convierten una idea en televisión que el país ve.",
-    "formatos": ["Programas de televisión", "Documentales", "Comerciales", "Series web", "Transmisiones en vivo", "Podcast y radio", "Motion graphics", "Videos corporativos"]
+    "texto": "Investigamos, grabamos, editamos y emitimos desde la misma casa en Bogotá.",
+    "formatos": [
+      "Programas de televisión",
+      "Documentales",
+      "Comerciales",
+      "Series web",
+      "Transmisiones en vivo",
+      "Podcast y radio",
+      "Motion graphics",
+      "Videos corporativos"
+    ]
   },
   "cifras": {
     "titulo": "Nuestro trabajo se mide en audiencia.",
     "nota": "Cifras publicadas por RPTV en su sitio actual, pendientes de actualizar al corte de 2026.",
     "items": [
-      { "valor": "10", "etiqueta": "premios Emmy" },
-      { "valor": "4.055.169", "etiqueta": "personas alcanzadas por nuestros proyectos digitales" },
-      { "valor": "700+", "etiqueta": "medios descargan las noticias de nuestra agencia" },
-      { "valor": "150+", "etiqueta": "emisoras emiten nuestro panorama de Radio Colombia" }
+      {
+        "valor": "10",
+        "etiqueta": "premios Emmy"
+      },
+      {
+        "valor": "4.055.169",
+        "etiqueta": "personas alcanzadas por nuestros proyectos digitales"
+      },
+      {
+        "valor": "700+",
+        "etiqueta": "medios descargan las noticias de nuestra agencia"
+      },
+      {
+        "valor": "150+",
+        "etiqueta": "emisoras emiten nuestro panorama de Radio Colombia"
+      }
     ]
   },
   "producciones": {
-    "kicker": "Marcas propias",
     "titulo": "Cinco programas, más de seis millones de seguidores.",
     "seguidores": "seguidores en redes",
     "verPromo": "Ver promo",
     "promo": "promo oficial",
     "ficha": "Ver el programa",
-    "rubros": { "investigacion": "Investigación", "actualidad": "Actualidad", "humor": "Humor" },
+    "rubros": {
+      "investigacion": "Investigación",
+      "actualidad": "Actualidad",
+      "humor": "Humor"
+    },
     "sinopsis": {
       "testigo-directo": "Historias reales contadas por quienes las vivieron, con la investigación periodística como columna vertebral.",
       "impacto-venezuela": "Periodismo sin censura sobre lo que pasa en Venezuela y su diáspora.",
@@ -53,12 +76,23 @@
     }
   },
   "proceso": {
-    "kicker": "Del guion a la emisión",
     "titulo": "Un mismo equipo de principio a fin.",
     "pasos": [
-      { "titulo": "Antes de iniciar", "texto": "Un riguroso proceso de preproducción: investigación, guion, locaciones y presupuesto, para que el proyecto fluya desde el primer día.", "detalle": "Equipo de RPTV grabando una entrevista" },
-      { "titulo": "Hora de producir", "texto": "Para el rodaje salen nuestros mejores equipos: cámaras de cine, steadicam, dolly y drones, operados por camarógrafos con años de calle.", "detalle": "Dolly y cámara en un set de RPTV" },
-      { "titulo": "El toque final", "texto": "Después del rodaje viene la calma: más de 30 salas de edición, graficación y sonido terminan cada pieza con calidad de emisión.", "detalle": "Editor de sonido de RPTV en la sala de posproducción" }
+      {
+        "titulo": "Antes de iniciar",
+        "texto": "Un riguroso proceso de preproducción: investigación, guion, locaciones y presupuesto, para que el proyecto fluya desde el primer día.",
+        "detalle": "Equipo de RPTV grabando una entrevista"
+      },
+      {
+        "titulo": "Hora de producir",
+        "texto": "Para el rodaje salen nuestros mejores equipos: cámaras de cine, steadicam, dolly y drones, operados por camarógrafos con años de calle.",
+        "detalle": "Dolly y cámara en un set de RPTV"
+      },
+      {
+        "titulo": "El toque final",
+        "texto": "Después del rodaje viene la calma: más de 30 salas de edición, graficación y sonido terminan cada pieza con calidad de emisión.",
+        "detalle": "Editor de sonido de RPTV en la sala de posproducción"
+      }
     ]
   },
   "episodios": {
@@ -68,19 +102,21 @@
     "vistas": "{n} reproducciones"
   },
   "clientes": {
-    "kicker": "Ya nos eligen",
     "titulo": "Instituciones y marcas que confían en RPTV."
   },
   "director": {
     "kicker": "Director general",
-    "cargo": "Fundador y director",
     "alt": "Rafael Poveda, director general de Rafael Poveda Televisión",
     "bio": "Corresponsal de Telemundo Network, ha realizado producciones para CNN, Fox News, Univisión Miami, EGM Latinoamérica y ABC de Australia, entre otros.",
-    "premios": ["10 premios Emmy", "2 premios de periodismo Simón Bolívar", "Premio Álvaro Gómez Hurtado", "Mejor periodista de televisión, Universidad Sergio Arboleda"],
+    "premios": [
+      "10 premios Emmy",
+      "2 premios de periodismo Simón Bolívar",
+      "Premio Álvaro Gómez Hurtado",
+      "Mejor periodista de televisión, Universidad Sergio Arboleda"
+    ],
     "estudios": "Comunicador visual de American University (Washington). Especialista en Gerencia (Universidad La Gran Colombia) y en Opinión Pública y Mercadeo Político (Pontificia Universidad Javeriana)."
   },
   "cierre": {
-    "kicker": "Trabajemos juntos",
     "titulo": "Cuéntenos su historia. La llevamos a la pantalla.",
     "texto": "Programas, campañas, transmisiones, contenidos para marcas o alquiler de estudio y equipos. Le respondemos con una propuesta.",
     "cta": "Solicitar cotización",

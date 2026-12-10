@@ -37,7 +37,7 @@ export function Seccion({
           <Reveal className="mb-12 max-w-3xl md:mb-16">
             {kicker && <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-destacado">{kicker}</p>}
             {title && (
-              <h2 id={id ? `${id}-titulo` : undefined} className="font-serif text-[clamp(28px,3.4vw,44px)] leading-[1.08] tracking-[-0.01em] text-balance">
+              <h2 id={id ? `${id}-titulo` : undefined} className="font-titular text-[clamp(28px,3.4vw,44px)] leading-[1.08] tracking-[-0.01em] text-balance">
                 {title}
               </h2>
             )}

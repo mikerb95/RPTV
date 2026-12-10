@@ -5,8 +5,15 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
+/* Titular condensado de noticiero. Reemplaza a la serif editorial. */
+@utility font-titular {
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 70%;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+}
+
 @theme inline {
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-instrument), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --color-surface: var(--surface);

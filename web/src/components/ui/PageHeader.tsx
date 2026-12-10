@@ -11,7 +11,7 @@ export function PageHeader({ kicker, title, lead }: { kicker?: string; title: st
       />
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
         {kicker && <p className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-destacado">{kicker}</p>}
-        <SplitHeading as="h1" text={title} className="max-w-4xl font-serif text-5xl leading-[1.04] tracking-[-0.015em] md:text-7xl" />
+        <SplitHeading as="h1" text={title} className="max-w-4xl font-titular text-5xl leading-[1.04] tracking-[-0.015em] md:text-7xl" />
         {lead && (
           <Reveal delay={0.25}>
             <p className="mt-6 max-w-2xl text-lg text-ink-muted md:text-xl">{lead}</p>

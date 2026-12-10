@@ -36,7 +36,7 @@ export async function TableroInicio({ datos: d }: { datos: DatosInicio }) {
     <>
       <header className="mb-8 border-b border-line pb-6">
         <p className="text-[13px] font-medium text-ink-muted first-letter:uppercase">{f.dateTime(ahora, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
-        <h1 className="mt-1 font-serif text-4xl leading-tight tracking-[-0.01em] md:text-5xl">
+        <h1 className="mt-1 font-titular text-4xl leading-tight tracking-[-0.01em] md:text-5xl">
           {t(`inicio.saludo.${saludo}`)}, <span className="italic text-destacado">{d.nombre.split(" ")[0]}</span>
         </h1>
         <p className="mt-2 max-w-2xl text-[15px] text-ink-muted">{t("inicio.entradilla")}</p>

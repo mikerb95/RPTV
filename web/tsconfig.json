@@ -36,7 +36,9 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     ".next-verif/types/**/*.ts",
-    ".next-verif/dev/types/**/*.ts"
+    ".next-verif/dev/types/**/*.ts",
+    ".next-a3/types/**/*.ts",
+    ".next-a3/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

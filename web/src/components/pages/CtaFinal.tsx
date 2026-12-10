@@ -15,7 +15,7 @@ export function CtaFinal({ title, text, cta, tipo }: { title: string; text?: str
         style={{ background: "radial-gradient(circle, rgba(251,176,64,.6), rgba(251,176,64,0) 65%)" }}
       />
       <Reveal className={`${CONTENEDOR} relative text-center`}>
-        <h2 className="mx-auto max-w-3xl font-serif text-[clamp(32px,4.6vw,60px)] leading-[1.05] tracking-[-0.015em] text-balance">{title}</h2>
+        <h2 className="mx-auto max-w-3xl font-titular text-[clamp(32px,4.6vw,60px)] leading-[1.05] tracking-[-0.015em] text-balance">{title}</h2>
         {text && <p className="mx-auto mt-5 max-w-xl text-lg text-ink-muted">{text}</p>}
         <Link
           href={tipo ? { pathname: "/contacto", query: { tipo } } : "/contacto"}

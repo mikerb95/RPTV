@@ -55,14 +55,14 @@ export default async function ContactoPage({ params, searchParams }: PageProps<"
             </ul>
           </Reveal>
           <Reveal delay={0.1} className="rounded-xs bg-surface-raised p-7">
-            <h2 className="font-serif text-2xl leading-tight">{t("respuesta.title")}</h2>
+            <h2 className="font-titular text-2xl leading-tight">{t("respuesta.title")}</h2>
             <p className="mt-3 text-[15px] text-ink-muted">{t("respuesta.text")}</p>
           </Reveal>
         </aside>
 
         <section aria-labelledby="cotizar" className="order-first lg:order-none">
           <Reveal>
-            <h2 id="cotizar" className="font-serif text-[clamp(28px,3vw,40px)] leading-tight">
+            <h2 id="cotizar" className="font-titular text-[clamp(28px,3vw,40px)] leading-tight">
               {t("form.title")}
             </h2>
             <p className="mb-10 mt-3 text-lg text-ink-muted">{t("form.text")}</p>

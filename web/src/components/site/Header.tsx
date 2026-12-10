@@ -125,7 +125,7 @@ export function Header() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="block py-4 font-serif text-3xl text-ink aria-[current=page]:text-destacado"
+                    className="block py-4 font-titular text-3xl text-ink aria-[current=page]:text-destacado"
                   >
                     {t(item.key)}
                   </Link>

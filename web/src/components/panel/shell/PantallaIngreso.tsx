@@ -38,7 +38,7 @@ export async function PantallaIngreso({ children }: { children: React.ReactNode 
             </span>
           </div>
           <div className="max-w-lg">
-            <p className="font-serif text-6xl leading-[1.02] tracking-[-0.02em] xl:text-7xl">
+            <p className="font-titular text-6xl leading-[1.02] tracking-[-0.02em] xl:text-7xl">
               RPTV <em className="text-[#fbb040]">Central</em>
             </p>
             <p className="mt-6 text-lg leading-relaxed text-white/70">{t("banda.texto")}</p>
@@ -67,7 +67,7 @@ export async function PantallaIngreso({ children }: { children: React.ReactNode 
           <div className="w-full max-w-[400px]">
             <Logo height={56} priority />
             <p className="mt-8 text-[12px] font-semibold uppercase tracking-[0.16em] text-destacado">{t("antetitulo")}</p>
-            <h1 className="mt-2 font-serif text-4xl leading-tight tracking-[-0.01em] md:text-[44px]">{t("titulo")}</h1>
+            <h1 className="mt-2 font-titular text-4xl leading-tight tracking-[-0.01em] md:text-[44px]">{t("titulo")}</h1>
             <p className="mt-2 text-[15px] text-ink-muted">{t("entradilla")}</p>
             <div className="mt-8">{children}</div>
             <p className="mt-10 flex items-start gap-2 border-t border-line pt-5 text-[13px] leading-snug text-ink-muted">

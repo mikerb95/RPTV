@@ -32,13 +32,9 @@ export function Episodios({ items, ahora }: { items: Episodio[]; ahora: string }
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.22em] text-destacado">
-              <span className="inline-block size-2 rounded-full bg-envivo" aria-hidden />
-              {t("kicker")}
-            </p>
-            <h2 id="episodios-titulo" className="mt-4 max-w-[20ch] font-serif text-4xl leading-[1.04] tracking-[-0.015em] text-ink md:text-6xl">{t("titulo")}</h2>
+            <h2 id="episodios-titulo" className="font-titular text-5xl uppercase leading-[0.9] text-ink md:text-7xl">{t("kicker")}</h2>
           </div>
-          <p className="max-w-sm text-ink-muted">{t("texto")}</p>
+          <p className="max-w-sm text-ink-muted">{t("titulo")} {t("texto")}</p>
         </div>
 
         <ul className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -53,8 +49,7 @@ export function Episodios({ items, ahora }: { items: Episodio[]; ahora: string }
                     <span className="absolute bottom-3 left-3 flex size-11 scale-90 items-center justify-center rounded-full bg-ambar pl-0.5 text-[#111114] opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"><Play aria-hidden size={16} fill="currentColor" /></span>
                   </span>
                   <span className="mt-4 flex items-center gap-2 text-xs font-semibold text-ink-muted">
-                    <span className="size-2 rounded-full" style={{ background: p?.color }} aria-hidden />
-                    {p?.nombre}
+                    <span style={{ color: p?.color }} className="brightness-125">{p?.nombre}</span>
                     <span aria-hidden>·</span>
                     <time dateTime={e.fecha}>{f.relativeTime(new Date(e.fecha), new Date(ahora))}</time>
                   </span>

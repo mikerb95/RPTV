@@ -106,3 +106,18 @@ describe("importación de archivos ZKTeco", () => {
     expect(detectarEncabezado([["a", "b"], ["1", "2"]])).toBeNull();
   });
 });
+
+describe("codificación y seguridad del CSV", () => {
+  it("lee CSV en UTF-8 sin BOM y en Windows-1252 con tildes correctas", () => {
+    const texto = "ID de Usuario;Nombre;Fecha;Entrada;Salida\r\n8;Hugo Cárdenas Peña;02/12/2026;06:51;15:02\r\n";
+    const utf8 = new TextEncoder().encode(texto);
+    expect(leerLibro(utf8)[0].filas[1][1]).toBe("Hugo Cárdenas Peña");
+    const win = Uint8Array.from(Buffer.from(texto, "latin1"));
+    expect(leerLibro(win)[0].filas[1][1]).toBe("Hugo Cárdenas Peña");
+  });
+
+  it("neutraliza fórmulas en el CSV de errores", () => {
+    const csv = erroresACsv([{ fila: 2, codigo: "sin_codigo", valor: "=HYPERLINK(\"x\")" }], ["F", "E", "V"], (c) => c);
+    expect(csv).toContain(`"'=HYPERLINK(""x"")"`);
+  });
+});

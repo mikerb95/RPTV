@@ -48,7 +48,7 @@ export async function Footer() {
       <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)] md:px-8">
         <div>
           <Logo height={56} />
-          <p className="mt-6 max-w-xs font-serif text-xl italic leading-snug">{t("tagline")}</p>
+          <p className="mt-6 max-w-xs font-titular text-2xl uppercase leading-[0.95]">{t("tagline")}</p>
           <p className="mt-4 text-sm text-ink-muted">
             {siteConfig.city}
             <br />
@@ -59,7 +59,7 @@ export async function Footer() {
         </div>
         {COLS.map((col) => (
           <nav key={col.title} aria-label={t(`cols.${col.title}`)}>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">{t(`cols.${col.title}`)}</h2>
+            <h2 className="text-sm font-semibold text-ink">{t(`cols.${col.title}`)}</h2>
             <ul className="mt-4 space-y-2.5 text-[15px]">
               {col.links.map((l) => (
                 <li key={l.href}>

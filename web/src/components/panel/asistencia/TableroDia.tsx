@@ -18,15 +18,17 @@ export async function TableroDia({ fecha, ahoraMin, calculos, gestion }: { fecha
     const ayer = dias.find((x) => x.fecha === sumarDias(fecha, -1));
     const sigueAyer = e.horario?.cruzaMedianoche && ayer && ayer.entrada !== null && ahoraMin < inicioDia(fecha) + horaAMinutos(e.horario.horaSalida) + 120;
     const d = sigueAyer ? ayer : dias.find((x) => x.fecha === fecha)!;
+    const estado = estadoTablero(d, e.horario, ahoraMin);
     return {
       id: e.id,
       nombre: e.nombre,
       area: e.area,
       turno: e.horario ? `${e.horario.horaEntrada} - ${e.horario.horaSalida}` : null,
-      estado: estadoTablero(d, e.horario, ahoraMin),
+      estado,
       entrada: reloj(d.entrada),
       salida: d.alertas.includes("sin_salida") ? "" : reloj(d.salida),
-      trabajado: d.minutosTrabajados,
+      // Presente: tiempo desde su entrada hasta ahora (sin descontar descansos).
+      trabajado: estado === "presente" && d.entrada !== null ? d.minutosTrabajados + Math.max(0, ahoraMin - d.entrada) : d.minutosTrabajados,
       alertas: d.alertas,
     };
   });

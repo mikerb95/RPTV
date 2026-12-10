@@ -35,7 +35,7 @@ export function Poster({
         <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">RPTV</span>
         <div>
           {kicker && <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#fbb040]">{kicker}</p>}
-          <p className={clsx("font-serif leading-[0.98] tracking-[-0.01em] text-balance", formato === "vertical" ? "text-[clamp(26px,2.6vw,38px)]" : "text-[clamp(30px,4vw,56px)]")}>
+          <p className={clsx("font-titular leading-[0.98] tracking-[-0.01em] text-balance", formato === "vertical" ? "text-[clamp(26px,2.6vw,38px)]" : "text-[clamp(30px,4vw,56px)]")}>
             {titulo}
           </p>
         </div>

@@ -162,11 +162,18 @@ export async function ultimasMarcaciones(empleadoId: string, n = 6) {
 }
 
 export async function listarNovedades(alcance: Alcance, filtro: { estado?: "pendiente" | "aprobada" | "rechazada" } = {}) {
+  if (alcance.tipo === "propio" && !alcance.empleadoId) return [];
   const filas = await db
     .select({ n: novedades, nombre: empleados.nombre, area: empleados.area })
     .from(novedades)
     .innerJoin(empleados, eq(novedades.empleadoId, empleados.id))
-    .where(filtro.estado ? eq(novedades.estado, filtro.estado) : undefined)
+    .where(
+      and(
+        filtro.estado ? eq(novedades.estado, filtro.estado) : undefined,
+        // El filtro por persona va en SQL para que el tope de 300 no le esconda a nadie sus propias novedades.
+        alcance.tipo === "propio" ? eq(novedades.empleadoId, alcance.empleadoId!) : undefined,
+      ),
+    )
     .orderBy(desc(novedades.desde))
     .limit(300);
   return filas.filter((f) => veEmpleado(alcance, { id: f.n.empleadoId, area: f.area })).map((f) => ({ ...f.n, nombre: f.nombre }));

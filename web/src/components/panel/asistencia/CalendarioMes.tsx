@@ -23,6 +23,10 @@ export async function CalendarioMes({ dias, titulo, hoy }: { dias: JornadaCalcul
   while (celdas.length % 7) celdas.push(null);
   const semanas = Array.from({ length: celdas.length / 7 }, (_, i) => celdas.slice(i * 7, i * 7 + 7));
   const cab = [1, 2, 3, 4, 5, 6, 0];
+  // Hoy, una entrada sin salida es la jornada en curso, no una falta.
+  const enCurso = (d: JornadaCalculada) => d.fecha === hoy && d.estado === "incompleta" && d.alertas.includes("sin_salida");
+  const etiquetaDia = (d: JornadaCalculada) =>
+    enCurso(d) ? t("estados.presente") : d.novedad ? t(`novedades.tipos.${d.novedad}` as "novedades.tipos.otro") : t(`estados.${d.estado}`);
   const extras = (d: JornadaCalculada) => d.extrasDiurnas + d.extrasNocturnas + d.extrasDominicalesDiurnas + d.extrasDominicalesNocturnas;
   return (
     <div>
@@ -53,11 +57,11 @@ export async function CalendarioMes({ dias, titulo, hoy }: { dias: JornadaCalcul
                     >
                       <span className="flex items-center justify-between gap-1">
                         <span className={clsx("font-semibold tabular-nums", d.festivo ? "text-destacado" : "text-ink")}>{Number(d.fecha.slice(8))}</span>
-                        {d.fecha <= hoy && <Punto tono={TONO_JORNADA[d.estado]} />}
+                        {d.fecha <= hoy && <Punto tono={enCurso(d) ? "disponible" : TONO_JORNADA[d.estado]} />}
                       </span>
-                      <span className="sr-only">{t("empleado.diaDetalle", { fecha: fechaLarga(d.fecha, locale), estado: t(`estados.${d.estado}`) })}</span>
+                      <span className="sr-only">{t("empleado.diaDetalle", { fecha: fechaLarga(d.fecha, locale), estado: etiquetaDia(d) })}</span>
                       {d.fecha <= hoy && (
-                        <span aria-hidden className="mt-auto hidden truncate text-ink-muted sm:block">{d.novedad ? t(`novedades.tipos.${d.novedad}` as "novedades.tipos.otro") : t(`estados.${d.estado}`)}</span>
+                        <span aria-hidden className="mt-auto hidden truncate text-ink-muted sm:block">{etiquetaDia(d)}</span>
                       )}
                       {d.minutosTrabajados > 0 && (
                         <span className="flex flex-wrap gap-x-1 text-[11px] font-medium tabular-nums text-ink sm:text-[12px]">

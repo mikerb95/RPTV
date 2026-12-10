@@ -33,7 +33,7 @@ export default async function LegalIndexPage({ params }: PageProps<"/[locale]/le
                   className="group flex h-full flex-col rounded-md border border-line bg-surface-raised p-6 shadow-[var(--shadow-1)] transition-colors hover:border-line-strong hover:bg-surface-sunken"
                 >
                   <span className="flex items-start justify-between gap-4">
-                    <span className="flex items-center gap-2.5 font-serif text-2xl leading-tight">
+                    <span className="flex items-center gap-2.5 font-titular text-2xl leading-tight">
                       <span aria-hidden className="size-2 shrink-0 rounded-full bg-ambar" />
                       {t(`${k}.short`)}
                     </span>
@@ -51,7 +51,7 @@ export default async function LegalIndexPage({ params }: PageProps<"/[locale]/le
 
         <div className="mt-16 grid gap-8 rounded-md bg-surface-raised p-8 md:grid-cols-[1fr_auto] md:items-center md:p-10">
           <div className="max-w-[60ch]">
-            <h2 className="font-serif text-3xl leading-tight">{t("index.contactTitle")}</h2>
+            <h2 className="font-titular text-3xl leading-tight">{t("index.contactTitle")}</h2>
             <p className="mt-3 text-ink-muted">{t("index.contactBody")}</p>
           </div>
           <a

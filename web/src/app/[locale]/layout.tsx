@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Instrument_Sans } from "next/font/google";
+import { Archivo, Instrument_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -8,13 +8,8 @@ import { routing } from "@/i18n/routing";
 import { Providers } from "@/components/providers";
 import "../globals.css";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
+// Titulares: grotesca condensada, como los rótulos de noticiero y los logos de los programas de RPTV.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 const instrument = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-instrument", display: "swap" });
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rafaelpovedatv.com";
@@ -52,7 +47,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const messages = mensajesPublicos(await getMessages());
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${newsreader.variable} ${instrument.variable}`}>
+    <html lang={locale} suppressHydrationWarning className={`${archivo.variable} ${instrument.variable}`}>
       <body>
         <a href="#contenido" className="skip-link">{t("a11y.skip")}</a>
         <NextIntlClientProvider messages={messages}>

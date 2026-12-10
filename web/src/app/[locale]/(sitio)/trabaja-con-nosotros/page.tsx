@@ -42,7 +42,7 @@ export default async function TrabajaPage({ params }: PageProps<"/[locale]/traba
       <section aria-labelledby="hoja" className="border-t border-line bg-surface-sunken py-20 md:py-28">
         <div className={`${CONTENEDOR} grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20`}>
           <Reveal>
-            <h2 id="hoja" className="font-serif text-[clamp(28px,3.4vw,44px)] leading-[1.08]">
+            <h2 id="hoja" className="font-titular text-[clamp(28px,3.4vw,44px)] leading-[1.08]">
               {t("trabaja.form.title")}
             </h2>
             <p className="mt-5 text-lg text-ink-muted">{t("trabaja.form.text")}</p>

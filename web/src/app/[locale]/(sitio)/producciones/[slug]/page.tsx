@@ -65,7 +65,7 @@ export default async function FichaPage({ params }: PageProps<"/[locale]/producc
       <div className={`${CONTENEDOR} grid gap-14 py-16 md:py-24 lg:grid-cols-[1.6fr_1fr] lg:gap-20`}>
         <section aria-labelledby="sinopsis">
           <Reveal>
-            <h2 id="sinopsis" className="font-serif text-[clamp(28px,3vw,40px)] leading-tight">
+            <h2 id="sinopsis" className="font-titular text-[clamp(28px,3vw,40px)] leading-tight">
               {t("ficha.sinopsis")}
             </h2>
             <div className="mt-6 flex max-w-[68ch] flex-col gap-5 text-lg leading-relaxed">
@@ -76,7 +76,7 @@ export default async function FichaPage({ params }: PageProps<"/[locale]/producc
           </Reveal>
           {p.dato && (
             <Reveal delay={0.1} className="mt-12 inline-flex flex-col rounded-xs bg-surface-raised px-8 py-6">
-              <span className="font-serif text-6xl leading-none text-destacado">{p.dato.valor}</span>
+              <span className="font-titular text-6xl leading-none text-destacado">{p.dato.valor}</span>
               <span className="mt-2 text-[15px] text-ink-muted">{pick(p.dato.texto, locale)}</span>
             </Reveal>
           )}
@@ -102,7 +102,7 @@ export default async function FichaPage({ params }: PageProps<"/[locale]/producc
               {p.creditos.map((c) => (
                 <div key={c.nombre + c.rol.es}>
                   <dt className="text-[13px] uppercase tracking-[0.08em] text-ink-muted">{pick(c.rol, locale)}</dt>
-                  <dd className="font-serif text-xl">{c.nombre}</dd>
+                  <dd className="font-titular text-xl">{c.nombre}</dd>
                 </div>
               ))}
             </dl>
@@ -112,7 +112,7 @@ export default async function FichaPage({ params }: PageProps<"/[locale]/producc
 
       <section aria-labelledby="otras" className="border-t border-line bg-surface-sunken py-16 md:py-24">
         <div className={CONTENEDOR}>
-          <h2 id="otras" className="font-serif text-[clamp(26px,2.6vw,36px)]">
+          <h2 id="otras" className="font-titular text-[clamp(26px,2.6vw,36px)]">
             {t("ficha.otras")}
           </h2>
           <Stagger className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
@@ -124,7 +124,7 @@ export default async function FichaPage({ params }: PageProps<"/[locale]/producc
                       <Poster titulo={o.titulo} kicker={t(`producciones.tipos.${o.tipos[0]}`)} color={o.color} />
                     </div>
                   </div>
-                  <span className="mt-3 block font-serif text-xl group-hover:text-destacado">{o.titulo}</span>
+                  <span className="mt-3 block font-titular text-xl group-hover:text-destacado">{o.titulo}</span>
                 </Link>
               </StaggerItem>
             ))}

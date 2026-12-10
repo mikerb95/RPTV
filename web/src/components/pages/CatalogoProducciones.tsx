@@ -68,7 +68,7 @@ export function CatalogoProducciones({ items, tipos }: { items: ItemCatalogo[]; 
                     <Poster titulo={p.titulo} kicker={t(`tipos.${p.tipos[0]}`)} color={p.color} />
                   </div>
                 </div>
-                <h3 className="mt-4 flex items-start justify-between gap-2 font-serif text-2xl leading-tight">
+                <h3 className="mt-4 flex items-start justify-between gap-2 font-titular text-2xl leading-tight">
                   <span className="group-hover:text-destacado">{p.titulo}</span>
                   <ArrowUpRight aria-hidden size={20} className="mt-1 shrink-0 text-ink-muted transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
                 </h3>

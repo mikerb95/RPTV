@@ -44,13 +44,13 @@ export default async function ServiciosPage({ params }: PageProps<"/[locale]/ser
         {servicios.map((s, i) => (
           <section key={s.id} id={s.id} aria-labelledby={`${s.id}-titulo`} className="grid gap-8 border-b border-line py-14 last:border-b-0 md:grid-cols-[5rem_1.2fr_1fr] md:gap-10 md:py-20">
             <Reveal>
-              <span className="font-serif text-5xl leading-none text-destacado tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-titular text-5xl leading-none text-destacado tabular-nums">{String(i + 1).padStart(2, "0")}</span>
             </Reveal>
             <Reveal delay={0.05}>
               <span className="mb-5 inline-flex size-12 items-center justify-center rounded-full bg-surface-raised text-destacado">
                 <Icono name={s.icono} />
               </span>
-              <h2 id={`${s.id}-titulo`} className="font-serif text-[clamp(28px,3vw,42px)] leading-[1.08] text-balance">
+              <h2 id={`${s.id}-titulo`} className="font-titular text-[clamp(28px,3vw,42px)] leading-[1.08] text-balance">
                 {pick(s.titulo, locale)}
               </h2>
               <p className="mt-5 max-w-[60ch] text-lg text-ink-muted">{pick(s.resumen, locale)}</p>

@@ -10,8 +10,7 @@ export async function Clientes() {
   return (
     <section aria-labelledby="clientes-titulo" className="overflow-hidden border-y border-line bg-surface py-20 md:py-28">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-destacado">{t("kicker")}</p>
-        <h2 id="clientes-titulo" className="mt-4 max-w-[24ch] font-serif text-3xl leading-tight text-ink md:text-5xl">{t("titulo")}</h2>
+        <h2 id="clientes-titulo" className="max-w-[18ch] font-titular text-4xl uppercase leading-[0.9] text-ink md:text-6xl">{t("titulo")}</h2>
       </div>
       <ul className="sr-only">{CLIENTES.map((c) => <li key={c}>{NOMBRES_CLIENTES[c]}</li>)}</ul>
       <div aria-hidden className="mt-14 flex flex-col gap-10 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">

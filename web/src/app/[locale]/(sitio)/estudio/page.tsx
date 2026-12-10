@@ -40,7 +40,7 @@ export default async function EstudioPage({ params }: PageProps<"/[locale]/estud
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 id="set" className="font-serif text-[clamp(28px,3.4vw,44px)] leading-[1.08]">
+          <h2 id="set" className="font-titular text-[clamp(28px,3.4vw,44px)] leading-[1.08]">
             {pick(estudio.titulo, locale)}
           </h2>
           <div className="mt-6 flex flex-col gap-4 text-lg text-ink-muted">

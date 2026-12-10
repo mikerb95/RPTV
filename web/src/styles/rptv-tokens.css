@@ -107,7 +107,7 @@
   --shadow-2: 0 12px 32px rgba(11,19,46,0.16);
 }
 :root {
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
   --font-body: var(--font-instrument), system-ui, -apple-system, "Segoe UI", sans-serif;
   --space-1: 4px;
   --space-2: 8px;

@@ -4,7 +4,7 @@ import type { ModeloContent } from "./types";
 export function Modelo({ m }: { m: ModeloContent }) {
   return (
     <div className="modelo-autorizacion my-8 rounded-sm border border-line-strong bg-surface p-6 md:p-8 print:break-before-page print:border-black print:p-0">
-      <p className="text-center font-serif text-2xl leading-tight">{m.title}</p>
+      <p className="text-center font-titular text-2xl leading-tight">{m.title}</p>
       <p className="mt-5">{m.intro}</p>
       <dl className="mt-6 space-y-5">
         {m.fields.map((f) => (

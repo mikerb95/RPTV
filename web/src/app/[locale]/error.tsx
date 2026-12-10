@@ -33,7 +33,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
           <span aria-hidden className="size-2 rounded-full bg-envivo" />
           {t("kicker", { code: 500 })}
         </p>
-        <h1 className="max-w-3xl font-serif text-5xl leading-[1.04] tracking-[-0.015em] text-balance md:text-7xl">{t("error.title")}</h1>
+        <h1 className="max-w-3xl font-titular text-5xl leading-[1.04] tracking-[-0.015em] text-balance md:text-7xl">{t("error.title")}</h1>
         <p role="alert" className="mt-6 max-w-[60ch] text-lg text-ink-muted md:text-xl">{t("error.body")}</p>
         <div className="mt-10 flex flex-wrap gap-3">
           <button type="button" onClick={() => retry()} className={buttonClass("primario", "lg")}>

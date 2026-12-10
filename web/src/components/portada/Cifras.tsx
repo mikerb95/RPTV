@@ -50,14 +50,14 @@ export function Cifras() {
     <section ref={root} aria-labelledby="cifras-titulo" className="bg-banda text-on-banda">
       <div className="mx-auto max-w-[1280px] px-5 py-20 md:px-8 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 id="cifras-titulo" className="max-w-[20ch] font-serif text-3xl leading-tight md:text-5xl">{t("titulo")}</h2>
+          <h2 id="cifras-titulo" className="max-w-[16ch] font-titular text-5xl uppercase leading-[0.9] md:text-7xl">{t("titulo")}</h2>
           <p className="max-w-xs text-sm opacity-75">{t("nota")}</p>
         </div>
         <dl className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it) => (
             <div key={it.etiqueta} className="flex flex-col-reverse justify-end border-t border-current/25 pt-6">
               <dt data-etiqueta className="mt-4 text-[15px] leading-snug opacity-80">{it.etiqueta}</dt>
-              <dd className="font-serif text-[clamp(2.4rem,3.7vw,3.6rem)] tracking-[-0.02em] whitespace-nowrap"><Odometro valor={it.valor} /></dd>
+              <dd className="font-titular text-[clamp(3rem,4.6vw,4.6rem)] whitespace-nowrap"><Odometro valor={it.valor} /></dd>
             </div>
           ))}
         </dl>

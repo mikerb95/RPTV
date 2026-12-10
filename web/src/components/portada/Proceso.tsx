@@ -38,8 +38,7 @@ export function Proceso() {
     <section ref={root} aria-labelledby="proceso-titulo" className="bg-surface-sunken py-24 md:py-36">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-destacado">{t("kicker")}</p>
-          <h2 id="proceso-titulo" className="mt-4 font-serif text-4xl leading-[1.04] tracking-[-0.015em] text-ink md:text-6xl">{t("titulo")}</h2>
+          <h2 id="proceso-titulo" className="font-titular text-5xl uppercase leading-[0.9] text-ink md:text-7xl">{t("titulo")}</h2>
         </div>
         <ol className="mt-16 flex flex-col gap-[8vh]">
           {pasos.map((p, i) => (
@@ -48,10 +47,9 @@ export function Proceso() {
                 <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[62vh]">
                   <div data-foto className="absolute inset-[-10%_0]"><Image src={FOTOS[i]} alt={p.detalle} fill sizes="(min-width:768px) 55vw, 100vw" className="object-cover" /></div>
                 </div>
-                <div className="flex flex-col justify-between gap-10 p-7 md:p-12">
-                  <span className="font-mono text-sm tracking-[0.2em] text-destacado">{String(i + 1).padStart(2, "0")} / {String(pasos.length).padStart(2, "0")}</span>
+                <div className="flex flex-col justify-end p-7 md:p-12">
                   <div>
-                    <h3 className="font-serif text-3xl leading-tight text-ink md:text-5xl">{p.titulo}</h3>
+                    <h3 className="font-titular text-4xl uppercase leading-[0.92] text-ink md:text-6xl">{p.titulo}</h3>
                     <p className="mt-5 text-lg leading-relaxed text-ink-muted">{p.texto}</p>
                   </div>
                 </div>

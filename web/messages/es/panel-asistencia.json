@@ -197,7 +197,9 @@
         "dispositivo": "Dispositivo",
         "entrada": "Primera marcación (entrada)",
         "salida": "Última marcación (salida)"
-      }
+      },
+      "sinValidas": "No se encontró ninguna marcación válida ({errores} filas con error). Revise las columnas y el orden de las fechas.",
+      "resumen": "{n} marcaciones de {personas} personas; {errores} filas con error."
     },
     "personas": {
       "titulo": "Personas del archivo",
@@ -214,7 +216,8 @@
       "elegirFicha": "Elija la ficha",
       "documento": "Documento de la ficha nueva",
       "nombreNuevo": "Nombre de la ficha nueva",
-      "pendientes": "Faltan {n} personas por resolver."
+      "pendientes": "Faltan {n} personas por resolver.",
+      "repetidas": "Hay dos personas apuntando a la misma ficha o con el mismo documento."
     },
     "revisar": {
       "titulo": "Revisar y confirmar",
@@ -276,7 +279,8 @@
       "web": "Web",
       "manual": "Ajuste manual"
     },
-    "ayuda": "Si se equivocó, avise a talento humano: las correcciones quedan registradas con motivo y autor."
+    "ayuda": "Si se equivocó, avise a talento humano: las correcciones quedan registradas con motivo y autor.",
+    "desconocido": "Sin tipo"
   },
   "empleados": {
     "titulo": "Empleados",
@@ -431,7 +435,8 @@
         "extrasDiariasMaxHoras": "Máximo de horas extra al día (alerta)",
         "toleranciaDuplicadoMin": "Minutos para considerar repetida una marcación",
         "turnoMaxHoras": "Duración máxima de un turno (h)"
-      }
+      },
+      "valorAyuda": "Porcentajes en decimal (0,35 = 35 %). Horas del día en minutos (19:00 = 1140)."
     },
     "festivos": {
       "titulo": "Festivos de {anio}",
@@ -462,7 +467,10 @@
     "muyPronto": "Acaba de marcar. Espere un minuto.",
     "archivoRepetido": "Este archivo ya se importó.",
     "documentoRepetido": "Ya existe un empleado con ese documento o código.",
-    "rangoInvalido": "La fecha final debe ser igual o posterior a la inicial."
+    "rangoInvalido": "La fecha final debe ser igual o posterior a la inicial.",
+    "resolucionRepetida": "Dos personas apuntan a la misma ficha o al mismo documento.",
+    "codigoEnUso": "Esa ficha ya tiene otro código de reloj.",
+    "fueraDeRango": "El valor está fuera del rango permitido para ese parámetro."
   },
   "excel": {
     "hojaResumen": "Resumen",
