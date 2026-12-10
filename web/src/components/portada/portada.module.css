@@ -1,0 +1,141 @@
+/* Portada "Al aire". Piezas visuales que Tailwind no expresa bien. */
+
+.linea { padding-bottom: 0.04em; }
+
+/* Video de YouTube a pantalla completa, recortado como "cover" y agrandado para esconder su interfaz. */
+.videoFondo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 177.78vh);
+  height: max(100%, 56.25vw);
+  transform: translate(-50%, -50%) scale(1.2);
+  border: 0;
+  pointer-events: none;
+}
+
+.veloHero {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 6, 0.92) 0%, rgba(5, 5, 6, 0.62) 38%, rgba(5, 5, 6, 0.1) 70%),
+    linear-gradient(0deg, rgba(5, 5, 6, 0.95) 0%, rgba(5, 5, 6, 0) 42%),
+    radial-gradient(60% 70% at 78% 30%, rgba(251, 176, 64, 0.22), rgba(251, 176, 64, 0) 70%);
+}
+
+.grano {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.09;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grano 0.9s steps(6) infinite;
+  mix-blend-mode: overlay;
+}
+@keyframes grano {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+.piloto {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ff2d20;
+  box-shadow: 0 0 0 0 rgba(255, 45, 32, 0.6);
+  animation: piloto 1.6s ease-out infinite;
+}
+@keyframes piloto {
+  0% { box-shadow: 0 0 0 0 rgba(255, 45, 32, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(255, 45, 32, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 45, 32, 0); }
+}
+
+.botonPrimario {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.6rem;
+  border-radius: 2px;
+  background: var(--ambar);
+  color: #111114;
+  font-weight: 600;
+  transition: background-color 0.25s, transform 0.25s;
+}
+.botonPrimario:hover { background: var(--ambar-300); }
+.botonPrimario svg { transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1); }
+.botonPrimario:hover svg { transform: translateX(4px); }
+
+.botonReel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem 1.2rem 0.5rem 0.5rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background-color 0.25s;
+}
+.botonReel:hover { background: rgba(255, 255, 255, 0.16); }
+.botonReelIcono {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  color: #111114;
+  padding-left: 2px;
+}
+
+.pistaLinea {
+  position: relative;
+  width: 1px;
+  height: 46px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+}
+.pistaLinea::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: var(--ambar);
+  animation: pista 2s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+@keyframes pista { to { top: 100%; } }
+
+/* Marquesina de clientes. */
+.marquesina {
+  display: flex;
+  width: max-content;
+  animation: marquesina var(--duracion, 60s) linear infinite;
+}
+.marquesinaReversa { animation-direction: reverse; }
+.marquesinaCaja:hover .marquesina { animation-play-state: paused; }
+@keyframes marquesina { to { transform: translateX(-50%); } }
+
+.logoCliente { filter: none; opacity: 0.62; transition: opacity 0.3s; }
+.logoCliente:hover { opacity: 1; }
+:global([data-theme="light"]) .logoCliente { filter: invert(1); opacity: 0.55; }
+
+/* Contorno tipográfico gigante detrás del retrato. */
+.contorno {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--ink) 22%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grano, .piloto, .pistaLinea::after, .marquesina { animation: none; }
+}
