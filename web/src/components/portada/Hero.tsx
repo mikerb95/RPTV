@@ -7,7 +7,17 @@ import { Play, ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { gsap, SplitText, MQ, useIsoLayoutEffect } from "./gsap";
 import { useVideo } from "./VideoModal";
-import { VIDEO_HERO, VIDEO_REEL, ytThumb } from "./datos";
+import { VIDEO_REEL, ytThumb } from "./datos";
+
+/** Planos reales de rodaje de RPTV que forman el reel del hero. */
+const REEL = [
+  "/media/fotos/equipo-calle.jpg",
+  "/media/fotos/camara-estudio.jpg",
+  "/media/fotos/reportera-en-calle.jpg",
+  "/media/fotos/monitor-camara.jpg",
+  "/media/fotos/equipo-camioneta.jpg",
+  "/media/fotos/iluminacion.jpg",
+];
 import s from "./portada.module.css";
 
 /**
@@ -20,16 +30,18 @@ export function Hero() {
   const abrirVideo = useVideo();
   const root = useRef<HTMLElement>(null);
   const tc = useRef<HTMLSpanElement>(null);
-  const [videoListo, setVideoListo] = useState(false);
-  const [usarVideo, setUsarVideo] = useState(false);
+  const [clip, setClip] = useState(0);
 
-  // El video de fondo solo en pantallas grandes, con movimiento permitido y sin ahorro de datos.
+  // Reel: cambia de plano cada 3,8 s mientras el hero está en pantalla y el movimiento está permitido.
   useEffect(() => {
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const ok = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches && !conn?.saveData;
-    if (!ok) return;
-    const id = window.setTimeout(() => setUsarVideo(true), 600);
-    return () => window.clearTimeout(id);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !root.current) return;
+    let id = 0;
+    const io = new IntersectionObserver(([e]) => {
+      window.clearInterval(id);
+      if (e.isIntersecting) id = window.setInterval(() => setClip((c) => (c + 1) % REEL.length), 3800);
+    });
+    io.observe(root.current);
+    return () => { io.disconnect(); window.clearInterval(id); };
   }, []);
 
   // Código de tiempo a 25 cuadros: solo corre mientras el hero está en pantalla.
@@ -89,7 +101,7 @@ export function Hero() {
       tl.fromTo(q("[data-marco]"), { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: "inset(13% 15% 17% 15% round 14px)", ease: "none" }, 0)
         .to(q("[data-media]"), { scale: 1.02, ease: "none" }, 0)
         .fromTo(q("[data-sala]"), { scale: 1.18, filter: "blur(14px) brightness(0.35)" }, { scale: 1, filter: "blur(5px) brightness(0.55)", ease: "none" }, 0)
-        .to(q("[data-frente]"), { yPercent: -35, opacity: 0, ease: "power1.in", duration: 0.55 }, 0)
+        .to(q("[data-frente]"), { yPercent: -30, opacity: 0, ease: "power2.in", duration: 0.3 }, 0)
         .to(q("[data-pista]"), { opacity: 0, duration: 0.2 }, 0)
         .fromTo(q("[data-cromo]"), { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.6);
     });
@@ -112,25 +124,11 @@ export function Hero() {
         {/* Plano medio: la emisión. */}
         <div data-marco className="absolute inset-0 overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,.7)]">
           <div data-media className="absolute inset-0 origin-center will-change-transform" style={{ transform: "scale(1.12)" }}>
-            <Image
-              src={`/media/video/${VIDEO_HERO}.jpg`}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className={`object-cover transition-opacity duration-[1400ms] ${videoListo ? "opacity-0" : "opacity-100"}`}
-            />
-            {usarVideo && (
-              <iframe
-                aria-hidden
-                tabIndex={-1}
-                title="RPTV"
-                className={s.videoFondo}
-                src={`https://www.youtube-nocookie.com/embed/${VIDEO_HERO}?autoplay=1&mute=1&controls=0&loop=1&playlist=${VIDEO_HERO}&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3`}
-                allow="autoplay; encrypted-media"
-                onLoad={() => window.setTimeout(() => setVideoListo(true), 2200)}
-              />
-            )}
+            {REEL.map((src, i) => (
+              <div key={src} className={`${s.plano} ${i === clip ? s.planoActivo : ""}`} data-dir={i % 2 ? "b" : "a"}>
+                <Image src={src} alt="" fill priority={i === 0} sizes="100vw" className="object-cover" />
+              </div>
+            ))}
           </div>
           <div aria-hidden className={s.veloHero} />
           <div data-velo aria-hidden className="absolute inset-0 bg-black opacity-0" />
@@ -141,7 +139,8 @@ export function Hero() {
         <div data-cromo aria-hidden className="pointer-events-none absolute inset-[13%_15%_17%_15%] opacity-0">
           <div className="absolute -top-8 left-0 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-white/80">
             <span className="rounded-[2px] bg-[#e0201b] px-1.5 py-0.5 font-semibold text-white">PGM</span>
-            <span>CAM 1</span>
+            <span>REEL RPTV</span>
+            <span className="text-white/50">CLIP {String(clip + 1).padStart(2, "0")}/{String(REEL.length).padStart(2, "0")}</span>
             <span className="flex items-center gap-1.5"><span className={s.piloto} />{t("alAire")}</span>
           </div>
           <span className="absolute -top-8 right-0 font-mono text-[11px] tracking-[0.18em] text-ambar">TC 00:00:00:00</span>

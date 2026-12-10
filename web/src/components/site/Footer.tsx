@@ -31,7 +31,6 @@ const COLS: { title: string; links: { href: StaticPathname; key: string }[] }[] 
       { href: "/legal/aviso-de-privacidad", key: "aviso" },
       { href: "/legal/terminos", key: "terminos" },
       { href: "/legal/cookies", key: "cookies" },
-      { href: "/legal/biometricos", key: "biometricos" },
       { href: "/legal/accesibilidad", key: "accesibilidad" },
       { href: "/legal", key: "centro" },
     ],

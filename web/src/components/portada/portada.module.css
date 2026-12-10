@@ -2,6 +2,14 @@
 
 .linea { padding-bottom: 0.04em; }
 
+/* Reel de planos: fundido con acercamiento lento (Ken Burns), alternando dirección. */
+.plano { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s cubic-bezier(0.2, 0, 0, 1); }
+.planoActivo { opacity: 1; }
+.planoActivo > img { animation: acercar 6.5s cubic-bezier(0.2, 0, 0.3, 1) both; }
+.plano[data-dir="b"].planoActivo > img { animation-name: acercarB; }
+@keyframes acercar { from { transform: scale(1.14) translate(1.5%, 1%); } to { transform: scale(1.02) translate(0, 0); } }
+@keyframes acercarB { from { transform: scale(1.02) translate(-1%, 0); } to { transform: scale(1.14) translate(1.5%, -1%); } }
+
 /* Video de YouTube a pantalla completa, recortado como "cover" y agrandado para esconder su interfaz. */
 .videoFondo {
   position: absolute;
@@ -133,9 +141,9 @@
 /* Contorno tipográfico gigante detrás del retrato. */
 .contorno {
   color: transparent;
-  -webkit-text-stroke: 1px color-mix(in oklab, var(--ink) 22%, transparent);
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--ink) 11%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grano, .piloto, .pistaLinea::after, .marquesina { animation: none; }
+  .grano, .piloto, .pistaLinea::after, .marquesina, .planoActivo > img { animation: none; }
 }

@@ -25,7 +25,6 @@ export const routing = defineRouting({
     "/legal/aviso-de-privacidad": { es: "/legal/aviso-de-privacidad", en: "/legal/privacy-notice" },
     "/legal/terminos": { es: "/legal/terminos-y-condiciones", en: "/legal/terms-and-conditions" },
     "/legal/cookies": { es: "/legal/politica-de-cookies", en: "/legal/cookie-policy" },
-    "/legal/biometricos": { es: "/legal/autorizacion-datos-biometricos", en: "/legal/biometric-data-authorization" },
     "/legal/accesibilidad": { es: "/legal/accesibilidad", en: "/legal/accessibility" },
     "/ingresar": { es: "/ingresar", en: "/sign-in" },
     "/panel": "/panel",
@@ -38,6 +37,7 @@ export const routing = defineRouting({
     "/panel/reportes": { es: "/panel/reportes", en: "/panel/reports" },
     "/panel/solicitudes": { es: "/panel/solicitudes", en: "/panel/requests" },
     "/panel/configuracion": { es: "/panel/configuracion", en: "/panel/settings" },
+    "/panel/autorizacion-biometrica": { es: "/panel/autorizacion-biometrica", en: "/panel/biometric-authorization" },
   },
 });
 

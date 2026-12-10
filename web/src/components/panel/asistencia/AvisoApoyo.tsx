@@ -16,7 +16,7 @@ export async function AvisoApoyo({ privacidad = true }: { privacidad?: boolean }
           <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0" />
           <span>
             {t("privacidad")}{" "}
-            <Link href="/legal/biometricos" className="text-enlace underline underline-offset-2">
+            <Link href="/panel/autorizacion-biometrica" className="text-enlace underline underline-offset-2">
               {t("verAutorizacion")}
             </Link>
           </span>

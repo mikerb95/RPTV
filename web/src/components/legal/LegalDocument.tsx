@@ -112,8 +112,11 @@ function Block({ b, labels, extra }: { b: LegalBlock; labels: RichLabels; extra:
   return null;
 }
 
-/** Plantilla de documento legal: encabezado, vigencia y versión, índice lateral pegajoso, cuerpo de ~70 caracteres e impresión. */
-export async function LegalDocument({ doc }: { doc: LegalDocKey }) {
+/**
+ * Plantilla de documento legal: encabezado, vigencia y versión, índice lateral pegajoso, cuerpo de ~70 caracteres e impresión.
+ * Con enPanel se pinta dentro del panel interno (documentos para el personal): encabezado compacto y sin márgenes propios.
+ */
+export async function LegalDocument({ doc, enPanel = false }: { doc: LegalDocKey; enPanel?: boolean }) {
   const t = await getTranslations("legal");
   const format = await getFormatter();
   const content = t.raw(doc) as LegalDocContent;
@@ -128,9 +131,16 @@ export async function LegalDocument({ doc }: { doc: LegalDocKey }) {
   return (
     <>
       <style>{PRINT_CSS}</style>
-      <PageHeader kicker={t("common.kicker")} title={content.title} lead={content.lead} />
-      <div className="border-b border-line bg-surface-sunken print:border-0 print:bg-transparent">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 py-5 md:flex-row md:items-center md:justify-between md:px-8">
+      {enPanel ? (
+        <header className="border-b border-line pb-5">
+          <h1 className="font-serif text-3xl leading-tight tracking-[-0.01em] text-ink md:text-[40px]">{content.title}</h1>
+          <p className="mt-1.5 max-w-2xl text-[15px] text-ink-muted">{content.lead}</p>
+        </header>
+      ) : (
+        <PageHeader kicker={t("common.kicker")} title={content.title} lead={content.lead} />
+      )}
+      <div className={enPanel ? "border-b border-line print:border-0" : "border-b border-line bg-surface-sunken print:border-0 print:bg-transparent"}>
+        <div className={`flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between ${enPanel ? "" : "mx-auto max-w-[1280px] px-5 md:px-8"}`}>
           <dl className="flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
             <div className="flex gap-2">
               <dt className="text-ink-muted">{t("common.version")}</dt>
@@ -145,7 +155,7 @@ export async function LegalDocument({ doc }: { doc: LegalDocKey }) {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1280px] px-5 py-14 md:px-8 md:py-20 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16 print:block print:py-4">
+      <div className={`${enPanel ? "py-10" : "mx-auto max-w-[1280px] px-5 py-14 md:px-8 md:py-20"} lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16 print:block print:py-4`}>
         <aside className="lg:order-none">
           <Toc label={t("common.toc")} items={content.sections.map((s) => ({ id: s.id, title: s.title }))} />
         </aside>

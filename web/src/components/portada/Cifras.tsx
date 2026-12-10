@@ -34,8 +34,9 @@ export function Cifras() {
     const mm = gsap.matchMedia();
     mm.add(MQ.movimiento, () => {
       const cols = q("[data-digito]");
-      cols.forEach((c) => gsap.set(c, { yPercent: 0 }));
-      gsap.to(cols, {
+      // El servidor dejó cada columna en su valor final con un transform en línea: se limpia y se anima desde 0.
+      gsap.set(cols, { clearProps: "transform" });
+      gsap.fromTo(cols, { yPercent: 0 }, {
         yPercent: (i, c) => -((10 + Number((c as HTMLElement).dataset.digito)) / 20) * 100,
         duration: 2.2, ease: "expo.out", stagger: 0.035,
         scrollTrigger: { trigger: el, start: "top 75%", once: true },

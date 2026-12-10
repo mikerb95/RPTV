@@ -1,9 +1,15 @@
 /** Versión vigente de la política de tratamiento de datos. La actualiza el Agente 5; los formularios la guardan con cada autorización. */
 export const POLITICA_DATOS_VERSION = "2026-12-01";
 
-/** Documentos legales del sitio. La clave es la ruta interna bajo /legal y el espacio de textos en messages/<idioma>/legal.json. */
-export const LEGAL_DOCS = ["privacidad", "aviso-de-privacidad", "terminos", "cookies", "biometricos", "accesibilidad"] as const;
-export type LegalDocKey = (typeof LEGAL_DOCS)[number];
+/** Documentos legales públicos del sitio. La clave es la ruta interna bajo /legal y el espacio de textos en messages/<idioma>/legal.json. */
+export const LEGAL_DOCS = ["privacidad", "aviso-de-privacidad", "terminos", "cookies", "accesibilidad"] as const;
+/**
+ * Documentos internos: son para el personal y solo se muestran dentro del panel (con sesión), nunca en /legal,
+ * en el pie, en el sitemap ni enlazados desde los documentos públicos.
+ */
+export const LEGAL_DOCS_INTERNOS = ["biometricos"] as const;
+export type LegalDocPublico = (typeof LEGAL_DOCS)[number];
+export type LegalDocKey = LegalDocPublico | (typeof LEGAL_DOCS_INTERNOS)[number];
 
 /** Versión y fecha de entrada en vigencia de cada documento (AAAA-MM-DD). Si cambia el texto de fondo, sube la versión y la fecha. */
 export const LEGAL_VERSIONS: Record<LegalDocKey, { version: string; vigencia: string }> = {

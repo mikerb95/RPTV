@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routing";
 import { siteConfig } from "@/lib/site-config";
-import { LEGAL_DOCS, type LegalDocKey } from "@/lib/legal";
+import { LEGAL_DOCS, type LegalDocPublico } from "@/lib/legal";
 
 /**
  * Datos de la empresa que se pueden citar en los textos legales con {clave}.
@@ -49,7 +49,7 @@ export function Rich({ text, labels }: { text: string; labels: RichLabels }) {
     i += 1;
     if (key === "doc" && arg && (LEGAL_DOCS as readonly string[]).includes(arg)) {
       out.push(
-        <Link key={i} href={`/legal/${arg as LegalDocKey}` as StaticPathname} className="text-enlace underline decoration-1 underline-offset-4 hover:decoration-2">
+        <Link key={i} href={`/legal/${arg as LegalDocPublico}` as StaticPathname} className="text-enlace underline decoration-1 underline-offset-4 hover:decoration-2">
           {labels.docs[arg]}
         </Link>,
       );
