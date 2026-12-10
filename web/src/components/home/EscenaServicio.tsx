@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { ServicioKey } from "./data";
 import s from "./home.module.css";
 
@@ -6,16 +7,17 @@ import s from "./home.module.css";
  * luz ámbar, gráfica al aire). Cada una muestra lo que el servicio hace. Decorativas.
  */
 export function EscenaServicio({ servicio }: { servicio: ServicioKey }) {
+  const luz = `es-luz-${useId().replace(/:/g, "")}`;
   return (
     <svg aria-hidden viewBox="0 0 640 360" className="absolute inset-0 size-full" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <radialGradient id={`es-luz-${servicio}`} cx="0.5" cy="0.15" r="0.9">
+        <radialGradient id={luz} cx="0.5" cy="0.15" r="0.9">
           <stop offset="0" stopColor="#fbb040" stopOpacity="0.32" />
           <stop offset="1" stopColor="#fbb040" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width="640" height="360" fill="#0a0907" />
-      <rect width="640" height="360" fill={`url(#es-luz-${servicio})`} />
+      <rect width="640" height="360" fill={`url(#${luz})`} />
       {servicio === "produccion" && <Produccion />}
       {servicio === "vivo" && <Vivo />}
       {servicio === "agencia" && <Agencia />}

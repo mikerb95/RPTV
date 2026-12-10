@@ -22,7 +22,6 @@ export function Servicios() {
   const t = useTranslations("home.servicios");
   const [activo, setActivo] = useState<ServicioKey>("produccion");
   const filas = useRef<(HTMLLIElement | null)[]>([]);
-  const monitor = useRef<HTMLDivElement>(null);
   const seccion = useRef<HTMLElement>(null);
   const visible = useEnPantalla(seccion);
 
@@ -108,7 +107,7 @@ export function Servicios() {
 
           {/* Monitor de vista previa, fijo mientras se recorre la escaleta. */}
           <div className="hidden lg:col-span-6 lg:block">
-            <div ref={monitor} aria-hidden className="sticky top-28">
+            <div aria-hidden className="sticky top-28">
               <div className="flex items-center gap-3 rounded-t-sm border border-b-0 border-white/10 bg-[#111113] px-3 py-2 font-mono text-xs tracking-wider text-white/70">
                 <span className="rounded-xs bg-estado-disponible px-1.5 py-0.5 font-sans font-bold text-[#0b2e33]">PVW</span>
                 <span>{t("preview")}</span>
