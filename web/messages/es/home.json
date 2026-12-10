@@ -1,93 +1,92 @@
 {
   "meta": {
     "title": "Rafael Poveda Televisión: productora de televisión en Bogotá",
-    "description": "Programas, documentales, transmisiones en vivo y agencia de noticias desde Bogotá. Una productora con 10 premios Emmy y producciones emitidas en 35 canales."
+    "description": "17 años produciendo programas, documentales, transmisiones y noticias. Testigo Directo, Impacto Mundo, Impacto Venezuela, Noticias RPTV y Kurda Konducta. 10 premios Emmy."
   },
+  "video": { "dialogo": "Reproductor de video", "cerrar": "Cerrar video" },
   "hero": {
-    "eyebrow": "Productora de televisión en Bogotá",
-    "titleBefore": "Historias que se emiten en",
-    "titleKey": "35 canales",
-    "titleAfter": "del mundo",
-    "lede": "Producimos programas, documentales y transmisiones en vivo para canales, marcas y entidades, con el rigor de una sala de redacción.",
+    "kicker": "Productora de televisión · Bogotá",
+    "titulo1": "Historias que",
+    "titulo2": "merecen",
+    "titulo3": "ser vistas.",
+    "entradilla": "Producimos programas, documentales, transmisiones y noticias con el rigor de una sala de redacción y el oficio de 17 años en televisión.",
     "cta": "Solicitar cotización",
-    "secondary": "Ver producciones",
-    "proofLabel": "Reconocimientos",
-    "proof": {
-      "emmy": "premios Emmy",
-      "bolivar": "premios Simón Bolívar",
-      "since": "Al aire desde {year}"
-    },
-    "monitor": {
-      "label": "Monitor de programa con un rótulo al aire",
-      "pgm": "PGM",
-      "live": "En vivo",
-      "cam": "CAM 2",
-      "rec": "REC"
-    },
-    "rotulos": [
-      { "name": "Testigo Directo", "role": "Investigación periodística" },
-      { "name": "Bogotá, Colombia", "role": "Señal en vivo desde el estudio" },
-      { "name": "Impacto Mundo", "role": "Actualidad internacional" },
-      { "name": "Noticias RPTV", "role": "Agencia de noticias" }
-    ]
+    "reel": "Ver lo que hacemos",
+    "reelTitulo": "¿Qué hacemos en Rafael Poveda Televisión?",
+    "emmyAlt": "Nominación internacional a los premios Emmy 2019",
+    "emmys": "premios Emmy",
+    "simon": "premios Simón Bolívar",
+    "anios": "años al aire",
+    "alAire": "AL AIRE",
+    "sala": "SALA DE CONTROL · RPTV",
+    "desliza": "Desliza"
+  },
+  "manifiesto": {
+    "kicker": "Le damos vida a sus ideas",
+    "texto": "Investigamos, rodamos y editamos bajo un mismo techo. Más de 100 profesionales y 30 salas de edición convierten una idea en televisión que el país ve.",
+    "formatos": ["Programas de televisión", "Documentales", "Comerciales", "Series web", "Transmisiones en vivo", "Podcast y radio", "Motion graphics", "Videos corporativos"]
   },
   "cifras": {
-    "eyebrow": "En cifras",
-    "title": "El alcance de un medio, el oficio de una productora",
-    "text": "Investigamos, rodamos, editamos y distribuimos con equipo propio. Por eso nuestras historias llegan lejos.",
-    "items": {
-      "canales": "canales emiten Testigo Directo",
-      "seguidores": "seguidores de Testigo Directo",
-      "personas": "personas alcanzadas con proyectos digitales",
-      "salas": "salas de edición y graficación"
-    },
-    "note": "Cifras publicadas por RPTV."
+    "titulo": "Nuestro trabajo se mide en audiencia.",
+    "nota": "Cifras publicadas por RPTV en su sitio actual, pendientes de actualizar al corte de 2026.",
+    "items": [
+      { "valor": "10", "etiqueta": "premios Emmy" },
+      { "valor": "4.055.169", "etiqueta": "personas alcanzadas por nuestros proyectos digitales" },
+      { "valor": "700+", "etiqueta": "medios descargan las noticias de nuestra agencia" },
+      { "valor": "150+", "etiqueta": "emisoras emiten nuestro panorama de Radio Colombia" }
+    ]
   },
   "producciones": {
-    "eyebrow": "Producciones propias",
-    "title": "Marcas con audiencia propia",
-    "text": "Cinco programas que producimos, emitimos y hacemos crecer. La prueba de lo que podemos hacer por su proyecto.",
-    "all": "Ver todas las producciones",
-    "watch": "Ver ficha",
-    "items": {
-      "testigo-directo": { "genre": "Investigación", "logline": "Historias reales contadas por quienes las vivieron." },
-      "impacto-mundo": { "genre": "Actualidad internacional", "logline": "El mundo explicado con reportería propia y mirada latinoamericana." },
-      "kurda-konducta": { "genre": "Humor", "logline": "Humor con identidad colombiana, hecho para las redes." },
-      "noticias-rptv": { "genre": "Agencia de noticias", "logline": "Notas listas para emitir que llegan a medios aliados en todo el país." }
-    }
-  },
-  "servicios": {
-    "eyebrow": "Servicios",
-    "title": "Todo lo que necesita para salir al aire",
-    "text": "Un solo equipo, de la idea a la emisión. Elija por dónde empezar.",
-    "more": "Conocer el servicio",
-    "preview": "Vista previa",
-    "items": {
-      "produccion": { "title": "Producción de programas y documentales", "text": "Desarrollamos, investigamos, rodamos y terminamos series y documentales con las especificaciones de cada canal." },
-      "vivo": { "title": "Transmisión en vivo", "text": "Eventos, foros y cubrimientos especiales con producción multicámara, para televisión y plataformas digitales." },
-      "agencia": { "title": "Agencia de noticias", "text": "Notas en video, audio y texto que llegan a una red de medios y emisoras aliadas." },
-      "estudio": { "title": "Estudio y equipos", "text": "Estudio, cámaras, luces, audio y salas de edición para producciones externas, con respaldo técnico." },
-      "academia": { "title": "Academia", "text": "Talleres de periodismo y producción audiovisual dictados por el equipo que hace televisión todos los días." }
+    "kicker": "Marcas propias",
+    "titulo": "Cinco programas, más de seis millones de seguidores.",
+    "seguidores": "seguidores en redes",
+    "verPromo": "Ver promo",
+    "promo": "promo oficial",
+    "ficha": "Ver el programa",
+    "rubros": { "investigacion": "Investigación", "actualidad": "Actualidad", "humor": "Humor" },
+    "sinopsis": {
+      "testigo-directo": "Historias reales contadas por quienes las vivieron, con la investigación periodística como columna vertebral.",
+      "impacto-venezuela": "Periodismo sin censura sobre lo que pasa en Venezuela y su diáspora.",
+      "impacto-mundo": "Inmediatez y profesionalismo: la actualidad internacional explicada sin rodeos.",
+      "kurda-konducta": "El humor de la calle convertido en formato digital, con personajes que el público reconoce.",
+      "noticias-rptv": "La agencia de noticias de RPTV: la información de las regiones al alcance de 700 medios."
     }
   },
   "proceso": {
-    "eyebrow": "Cómo trabajamos",
-    "title": "Del brief a la emisión, en una sola línea de tiempo",
-    "text": "Cada proyecto avanza como un montaje: etapas claras, un responsable y entregas que usted puede revisar.",
-    "steps": {
-      "brief": { "title": "Brief", "text": "Escuchamos el objetivo, el público y el presupuesto. Le devolvemos una propuesta clara con tiempos y costos." },
-      "preproduccion": { "title": "Preproducción", "text": "Investigación, guion, locaciones, permisos y plan de rodaje. Nada se improvisa el día de grabación." },
-      "rodaje": { "title": "Rodaje", "text": "Equipo técnico y periodístico propio, en estudio o en terreno, en Colombia y fuera del país." },
-      "posproduccion": { "title": "Posproducción", "text": "Edición, graficación, color y sonido en nuestras salas, con revisiones suyas en cada corte." },
-      "emision": { "title": "Emisión", "text": "Entregamos el máster según cada canal o plataforma y lo distribuimos por nuestra red de medios." }
-    }
+    "kicker": "Del guion a la emisión",
+    "titulo": "Un mismo equipo de principio a fin.",
+    "pasos": [
+      { "titulo": "Antes de iniciar", "texto": "Un riguroso proceso de preproducción: investigación, guion, locaciones y presupuesto, para que el proyecto fluya desde el primer día.", "detalle": "Equipo de RPTV grabando una entrevista" },
+      { "titulo": "Hora de producir", "texto": "Para el rodaje salen nuestros mejores equipos: cámaras de cine, steadicam, dolly y drones, operados por camarógrafos con años de calle.", "detalle": "Dolly y cámara en un set de RPTV" },
+      { "titulo": "El toque final", "texto": "Después del rodaje viene la calma: más de 30 salas de edición, graficación y sonido terminan cada pieza con calidad de emisión.", "detalle": "Editor de sonido de RPTV en la sala de posproducción" }
+    ]
+  },
+  "episodios": {
+    "kicker": "Al aire esta semana",
+    "titulo": "Lo último de nuestros canales.",
+    "texto": "Publicamos todos los días. Estos son los episodios más recientes, tomados directamente de YouTube.",
+    "vistas": "{n} reproducciones"
+  },
+  "clientes": {
+    "kicker": "Ya nos eligen",
+    "titulo": "Instituciones y marcas que confían en RPTV."
+  },
+  "director": {
+    "kicker": "Director general",
+    "cargo": "Fundador y director",
+    "alt": "Rafael Poveda, director general de Rafael Poveda Televisión",
+    "bio": "Corresponsal de Telemundo Network, ha realizado producciones para CNN, Fox News, Univisión Miami, EGM Latinoamérica y ABC de Australia, entre otros.",
+    "premios": ["10 premios Emmy", "2 premios de periodismo Simón Bolívar", "Premio Álvaro Gómez Hurtado", "Mejor periodista de televisión, Universidad Sergio Arboleda"],
+    "estudios": "Comunicador visual de American University (Washington). Especialista en Gerencia (Universidad La Gran Colombia) y en Opinión Pública y Mercadeo Político (Pontificia Universidad Javeriana)."
   },
   "cierre": {
-    "eyebrow": "Su próxima producción",
-    "title": "Cuéntenos su historia y la llevamos al aire",
-    "text": "Le respondemos con una propuesta, tiempos y costos estimados.",
+    "kicker": "Trabajemos juntos",
+    "titulo": "Cuéntenos su historia. La llevamos a la pantalla.",
+    "texto": "Programas, campañas, transmisiones, contenidos para marcas o alquiler de estudio y equipos. Le respondemos con una propuesta.",
     "cta": "Solicitar cotización",
-    "secondary": "Reservar estudio",
-    "credit": "Una producción de Rafael Poveda Televisión"
+    "estudio": "Alquilar estudio y equipos",
+    "direccion": "Dirección",
+    "telefono": "Teléfono",
+    "correo": "Correo"
   }
 }

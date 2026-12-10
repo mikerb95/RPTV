@@ -1,93 +1,92 @@
 {
   "meta": {
     "title": "Rafael Poveda Televisión: television production company in Bogotá",
-    "description": "Series, documentaries, live broadcasts and a news agency, made in Bogotá. A production company with 10 Emmy Awards and shows aired on 35 channels."
+    "description": "17 years producing shows, documentaries, live broadcasts and news. Testigo Directo, Impacto Mundo, Impacto Venezuela, Noticias RPTV and Kurda Konducta. 10 Emmy Awards."
   },
+  "video": { "dialogo": "Video player", "cerrar": "Close video" },
   "hero": {
-    "eyebrow": "Television production in Bogotá",
-    "titleBefore": "Stories broadcast on",
-    "titleKey": "35 channels",
-    "titleAfter": "around the world",
-    "lede": "We produce series, documentaries and live broadcasts for networks, brands and institutions, with the rigor of a newsroom.",
+    "kicker": "Television production · Bogotá",
+    "titulo1": "Stories that",
+    "titulo2": "deserve",
+    "titulo3": "to be seen.",
+    "entradilla": "We produce shows, documentaries, live broadcasts and news with the rigor of a newsroom and 17 years of craft in television.",
     "cta": "Request a quote",
-    "secondary": "See our productions",
-    "proofLabel": "Awards",
-    "proof": {
-      "emmy": "Emmy Awards",
-      "bolivar": "Simón Bolívar Awards",
-      "since": "On air since {year}"
-    },
-    "monitor": {
-      "label": "Program monitor with a lower third on air",
-      "pgm": "PGM",
-      "live": "Live",
-      "cam": "CAM 2",
-      "rec": "REC"
-    },
-    "rotulos": [
-      { "name": "Testigo Directo", "role": "Investigative journalism" },
-      { "name": "Bogotá, Colombia", "role": "Live from the studio" },
-      { "name": "Impacto Mundo", "role": "World news" },
-      { "name": "Noticias RPTV", "role": "News agency" }
-    ]
+    "reel": "See what we do",
+    "reelTitulo": "What we do at Rafael Poveda Televisión",
+    "emmyAlt": "2019 International Emmy Award nomination",
+    "emmys": "Emmy Awards",
+    "simon": "Simón Bolívar Awards",
+    "anios": "years on air",
+    "alAire": "ON AIR",
+    "sala": "CONTROL ROOM · RPTV",
+    "desliza": "Scroll"
+  },
+  "manifiesto": {
+    "kicker": "We bring your ideas to life",
+    "texto": "We research, shoot and edit under one roof. Over 100 professionals and 30 editing suites turn an idea into television the whole country watches.",
+    "formatos": ["TV shows", "Documentaries", "Commercials", "Web series", "Live broadcasts", "Podcasts and radio", "Motion graphics", "Corporate video"]
   },
   "cifras": {
-    "eyebrow": "By the numbers",
-    "title": "The reach of a network, the craft of a production house",
-    "text": "We research, shoot, edit and distribute with our own crew. That is why our stories travel far.",
-    "items": {
-      "canales": "channels air Testigo Directo",
-      "seguidores": "Testigo Directo followers",
-      "personas": "people reached by our digital projects",
-      "salas": "editing and graphics suites"
-    },
-    "note": "Figures published by RPTV."
+    "titulo": "Our work is measured in audience.",
+    "nota": "Figures published by RPTV on its current website, pending a 2026 update.",
+    "items": [
+      { "valor": "10", "etiqueta": "Emmy Awards" },
+      { "valor": "4,055,169", "etiqueta": "people reached by our digital projects" },
+      { "valor": "700+", "etiqueta": "media outlets download our news agency stories" },
+      { "valor": "150+", "etiqueta": "radio stations air our Radio Colombia news roundup" }
+    ]
   },
   "producciones": {
-    "eyebrow": "Original productions",
-    "title": "Shows with audiences of their own",
-    "text": "Five programs we produce, air and grow. Proof of what we can do for your project.",
-    "all": "See all productions",
-    "watch": "View show",
-    "items": {
-      "testigo-directo": { "genre": "Investigative", "logline": "True stories told by the people who lived them." },
-      "impacto-mundo": { "genre": "World news", "logline": "Global news through original reporting and a Latin American lens." },
-      "kurda-konducta": { "genre": "Comedy", "logline": "Colombian comedy made for social platforms." },
-      "noticias-rptv": { "genre": "News agency", "logline": "Broadcast-ready stories delivered to partner outlets nationwide." }
-    }
-  },
-  "servicios": {
-    "eyebrow": "Services",
-    "title": "Everything you need to go on air",
-    "text": "One team, from the first idea to broadcast. Choose where to start.",
-    "more": "Explore the service",
-    "preview": "Preview",
-    "items": {
-      "produccion": { "title": "Series and documentary production", "text": "We develop, research, shoot and finish series and documentaries to each network's delivery specs." },
-      "vivo": { "title": "Live broadcasting", "text": "Events, forums and special coverage with multi-camera production, for TV and digital platforms." },
-      "agencia": { "title": "News agency", "text": "Video, audio and text stories delivered to a network of partner media and radio stations." },
-      "estudio": { "title": "Studio and equipment", "text": "Studio, cameras, lighting, audio and editing suites for outside productions, with technical support." },
-      "academia": { "title": "Academy", "text": "Journalism and video production workshops taught by people who make television every day." }
+    "kicker": "Original brands",
+    "titulo": "Five shows, more than six million followers.",
+    "seguidores": "social media followers",
+    "verPromo": "Watch promo",
+    "promo": "official promo",
+    "ficha": "See the show",
+    "rubros": { "investigacion": "Investigative", "actualidad": "Current affairs", "humor": "Comedy" },
+    "sinopsis": {
+      "testigo-directo": "True stories told by the people who lived them, built on investigative journalism.",
+      "impacto-venezuela": "Uncensored journalism on Venezuela and its diaspora.",
+      "impacto-mundo": "Speed and professionalism: international news explained straight.",
+      "kurda-konducta": "Street humor turned into a digital format, with characters audiences recognize.",
+      "noticias-rptv": "RPTV's news agency: regional stories made available to 700 media outlets."
     }
   },
   "proceso": {
-    "eyebrow": "How we work",
-    "title": "From brief to broadcast, on a single timeline",
-    "text": "Every project moves like an edit: clear stages, one person in charge, and deliverables you can review.",
-    "steps": {
-      "brief": { "title": "Brief", "text": "We listen to your goal, audience and budget, then send back a clear proposal with timing and costs." },
-      "preproduccion": { "title": "Pre-production", "text": "Research, script, locations, permits and a shooting plan. Nothing is left to chance on the day." },
-      "rodaje": { "title": "Shoot", "text": "Our own technical and editorial crew, in the studio or in the field, in Colombia and abroad." },
-      "posproduccion": { "title": "Post-production", "text": "Editing, graphics, color and sound in our own suites, with your review at every cut." },
-      "emision": { "title": "Broadcast", "text": "We deliver the master to each network's or platform's specs and distribute it through our media network." }
-    }
+    "kicker": "From script to broadcast",
+    "titulo": "One team from start to finish.",
+    "pasos": [
+      { "titulo": "Before we start", "texto": "A rigorous pre-production process: research, script, locations and budget, so the project flows from day one.", "detalle": "RPTV crew recording an interview" },
+      { "titulo": "Time to shoot", "texto": "Our best gear goes out for every shoot: cinema cameras, Steadicam, dolly and drones, run by camera operators with years in the field.", "detalle": "Dolly and camera on an RPTV set" },
+      { "titulo": "The finishing touch", "texto": "After the shoot comes the calm: more than 30 editing, graphics and sound suites finish every piece to broadcast quality.", "detalle": "RPTV sound editor in the post-production suite" }
+    ]
+  },
+  "episodios": {
+    "kicker": "On air this week",
+    "titulo": "The latest from our channels.",
+    "texto": "We publish every day. These are the most recent episodes, pulled straight from YouTube.",
+    "vistas": "{n} views"
+  },
+  "clientes": {
+    "kicker": "They choose us",
+    "titulo": "Institutions and brands that trust RPTV."
+  },
+  "director": {
+    "kicker": "Managing director",
+    "cargo": "Founder and director",
+    "alt": "Rafael Poveda, managing director of Rafael Poveda Televisión",
+    "bio": "A Telemundo Network correspondent, he has produced for CNN, Fox News, Univisión Miami, EGM Latinoamérica and ABC Australia, among others.",
+    "premios": ["10 Emmy Awards", "2 Simón Bolívar journalism awards", "Álvaro Gómez Hurtado Award", "Best television journalist, Universidad Sergio Arboleda"],
+    "estudios": "Visual communicator from American University (Washington). Postgraduate studies in Management (Universidad La Gran Colombia) and in Public Opinion and Political Marketing (Pontificia Universidad Javeriana)."
   },
   "cierre": {
-    "eyebrow": "Your next production",
-    "title": "Tell us your story and we will put it on air",
-    "text": "We reply with a proposal, timing and estimated costs.",
+    "kicker": "Let's work together",
+    "titulo": "Tell us your story. We'll put it on screen.",
+    "texto": "Shows, campaigns, live broadcasts, branded content or studio and equipment rental. We'll reply with a proposal.",
     "cta": "Request a quote",
-    "secondary": "Book the studio",
-    "credit": "A production by Rafael Poveda Televisión"
+    "estudio": "Rent our studio and gear",
+    "direccion": "Address",
+    "telefono": "Phone",
+    "correo": "Email"
   }
 }
