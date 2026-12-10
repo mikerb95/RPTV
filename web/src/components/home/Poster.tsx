@@ -21,7 +21,7 @@ export function Poster({ titulo, genero, color, motivo }: { titulo: string; gene
 
       <div className="absolute inset-x-[8cqi] bottom-[8cqi]">
         <p className="text-[5.6cqi] font-semibold tracking-[0.12em] text-ambar-300 uppercase">{genero}</p>
-        <p className="mt-[2cqi] text-[15cqi] leading-[0.92] font-bold tracking-[-0.01em] uppercase [font-stretch:75%]">{titulo}</p>
+        <h3 className="mt-[2cqi] text-[15cqi] leading-[0.92] font-bold tracking-[-0.01em] uppercase [font-stretch:75%]">{titulo}</h3>
         <p className="mt-[4cqi] flex items-center gap-[2cqi] text-[4.4cqi] font-medium tracking-[0.04em] text-white/75">
           <span aria-hidden className="inline-block h-px w-[8cqi] bg-ambar" />
           RPTV

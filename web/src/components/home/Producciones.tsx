@@ -39,7 +39,6 @@ export async function Producciones() {
                 <div className="overflow-hidden shadow-[var(--shadow-2)] transition-transform duration-500 ease-[var(--curva-base)] group-hover:-translate-y-1.5 motion-reduce:transition-none">
                   <Poster titulo={p.titulo} genero={t(`items.${p.slug}.genre`)} color={p.color} motivo={p.motivo} />
                 </div>
-                <h3 className="sr-only">{p.titulo}</h3>
                 <p className="mt-4 text-[15px] leading-snug text-ink-muted">{t(`items.${p.slug}.logline`)}</p>
                 <span className="mt-2 inline-flex items-center gap-1 text-[15px] font-semibold text-enlace underline decoration-1 underline-offset-4 group-hover:decoration-2">
                   {t("watch")}
