@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { PanelShell } from "@/components/panel/shell/PanelShell";
 import { COOKIE_MENU } from "@/components/panel/shell/constantes";
 import { requireUser } from "@/lib/auth/guard";
@@ -23,10 +24,14 @@ export default async function PanelLayout({ children, params }: LayoutProps<"/[l
   setRequestLocale(locale);
   const user = await requireUser();
   const colapsado = (await cookies()).get(COOKIE_MENU)?.value === "colapsado";
+  // El layout raíz solo manda textos públicos; aquí, ya con sesión, van todos (panel y documentos internos).
+  const messages = await getMessages();
 
   return (
-    <PanelShell usuario={{ name: user.name, email: user.email, rol: user.rol }} entradas={menuPara(user.rol)} colapsadoInicial={colapsado} accionSalir={salir}>
-      {children}
-    </PanelShell>
+    <NextIntlClientProvider messages={messages}>
+      <PanelShell usuario={{ name: user.name, email: user.email, rol: user.rol }} entradas={menuPara(user.rol)} colapsadoInicial={colapsado} accionSalir={salir}>
+        {children}
+      </PanelShell>
+    </NextIntlClientProvider>
   );
 }

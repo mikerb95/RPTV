@@ -55,23 +55,23 @@ export function Producciones() {
 
   return (
     <section ref={root} id="programas" aria-labelledby="programas-titulo" className="group/sec relative bg-[#050506] text-white">
-      <div data-ventana className="relative overflow-hidden py-20 lg:flex lg:h-[100svh] lg:flex-col lg:py-0">
-        <header className="mx-auto flex w-full max-w-[1280px] flex-wrap items-end justify-between gap-6 px-5 md:px-8 lg:pt-24">
+      <div data-ventana className="relative overflow-hidden py-20 group-[.is-horizontal]/sec:lg:flex group-[.is-horizontal]/sec:lg:h-[100svh] group-[.is-horizontal]/sec:lg:flex-col group-[.is-horizontal]/sec:lg:py-0">
+        <header className="mx-auto flex w-full max-w-[1280px] flex-wrap items-end justify-between gap-6 px-5 md:px-8 group-[.is-horizontal]/sec:lg:pt-24">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-ambar">{t("kicker")}</p>
             <h2 id="programas-titulo" className="mt-4 max-w-[18ch] font-serif text-4xl leading-[1.02] tracking-[-0.015em] md:text-6xl">{t("titulo")}</h2>
           </div>
-          <div className="hidden items-center gap-4 font-mono text-xs tracking-[0.2em] text-white/70 lg:flex" aria-hidden>
+          <div className="hidden items-center gap-4 font-mono text-xs tracking-[0.2em] text-white/70 group-[.is-horizontal]/sec:lg:flex" aria-hidden>
             <span data-contador className="text-ambar">01</span>
             <span className="relative h-px w-40 bg-white/20"><span data-progreso className="absolute inset-0 origin-left scale-x-0 bg-ambar" /></span>
             <span>{String(PROGRAMAS.length).padStart(2, "0")}</span>
           </div>
         </header>
 
-        <div className="mt-10 lg:mt-10 lg:flex-1 lg:pb-12">
-          <ul data-pista className="flex flex-col gap-5 px-5 md:px-8 lg:h-full lg:w-max lg:flex-row lg:gap-6 lg:pr-[10vw] lg:pl-[max(2rem,calc((100vw-1280px)/2+2rem))]">
+        <div className="mt-10 group-[.is-horizontal]/sec:lg:flex-1 group-[.is-horizontal]/sec:lg:pb-12">
+          <ul data-pista className="mx-auto flex max-w-[1280px] flex-col gap-5 px-5 md:px-8 group-[.is-horizontal]/sec:lg:mx-0 group-[.is-horizontal]/sec:lg:max-w-none group-[.is-horizontal]/sec:lg:h-full group-[.is-horizontal]/sec:lg:w-max group-[.is-horizontal]/sec:lg:flex-row group-[.is-horizontal]/sec:lg:gap-6 group-[.is-horizontal]/sec:lg:pr-[10vw] group-[.is-horizontal]/sec:lg:pl-[max(2rem,calc((100vw-1280px)/2+2rem))]">
             {PROGRAMAS.map((p, i) => (
-              <li key={p.slug} className="relative h-[72svh] min-h-[460px] overflow-hidden rounded-md lg:h-full lg:w-[min(74vw,1080px)]">
+              <li key={p.slug} className="relative h-[72svh] min-h-[460px] overflow-hidden rounded-md group-[.is-horizontal]/sec:lg:h-full group-[.is-horizontal]/sec:lg:w-[min(74vw,1080px)]">
                 <div data-panel-foto className="absolute inset-[-2%_-12%]">
                   <Image src={p.foto} alt="" fill sizes="(min-width:1024px) 80vw, 100vw" className="object-cover" />
                 </div>

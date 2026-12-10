@@ -8,8 +8,10 @@ type Mensajes = Record<string, AbstractIntlMessages>;
  * Sin este filtro, cualquier visitante podría leerlos en el código fuente de cualquier página.
  */
 export function mensajesPublicos(messages: AbstractIntlMessages): Mensajes {
-  const { panel: _panel, ...resto } = messages as Mensajes;
-  const { biometricos: _biometricos, ...legal } = (resto.legal ?? {}) as Mensajes;
+  const resto: Mensajes = { ...(messages as Mensajes) };
+  delete resto.panel;
+  const legal: Mensajes = { ...((resto.legal ?? {}) as Mensajes) };
+  delete legal.biometricos;
   return { ...resto, legal };
 }
 
