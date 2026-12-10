@@ -107,42 +107,45 @@ function LineaDeTiempo() {
 
           {/* Mesa de edición. */}
           <div aria-label={t("track")} role="img" className="mt-14 rounded-sm border border-line bg-surface p-4 shadow-[var(--shadow-1)]">
-            <div className="grid grid-cols-[56px_minmax(0,1fr)] gap-x-3">
-              <span />
-              <div className="flex justify-between border-b border-line pb-2 font-mono text-[11px] text-ink-muted tabular-nums">
-                {REGLA.map((r) => (
-                  <span key={r}>{r}</span>
-                ))}
+            <div className="grid grid-cols-[48px_minmax(0,1fr)] gap-x-3">
+              <div aria-hidden className="flex flex-col font-mono text-xs text-ink-muted">
+                <span className="h-7" />
+                <span className="mt-2 flex h-6 items-center">V2</span>
+                <span className="mt-2 flex h-12 items-center">V1</span>
+                <span className="mt-2 flex h-10 items-center">A1</span>
               </div>
-
-              <Pista nombre="V2">
-                {PASOS.map((p, i) => (
-                  <Clip key={p} i={i} activo={indice} delgado>
-                    <span className="truncate px-2 text-[11px] font-semibold">GFX</span>
-                  </Clip>
-                ))}
-              </Pista>
-              <Pista nombre="V1">
-                {PASOS.map((p, i) => (
-                  <Clip key={p} i={i} activo={indice}>
-                    <span className="truncate px-3 text-[13px] font-semibold">{t(`steps.${p}.title`)}</span>
-                  </Clip>
-                ))}
-              </Pista>
-              <Pista nombre="A1">
-                {PASOS.map((p, i) => (
-                  <Clip key={p} i={i} activo={indice} audio>
-                    <Onda semilla={i} />
-                  </Clip>
-                ))}
-              </Pista>
-            </div>
-
-            {/* Cabezal de reproducción. */}
-            <div className="pointer-events-none relative -mt-[132px] ml-[68px] h-[132px]">
-              <motion.div style={{ left: izquierda }} className="absolute inset-y-0 w-0.5 bg-ambar">
-                <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-ambar" />
-              </motion.div>
+              <div className="relative">
+                <div className="flex h-7 justify-between border-b border-line font-mono text-[11px] text-ink-muted tabular-nums">
+                  {REGLA.map((r) => (
+                    <span key={r}>{r}</span>
+                  ))}
+                </div>
+                <Pista>
+                  {PASOS.map((p, i) => (
+                    <Clip key={p} i={i} activo={indice} alto="h-6">
+                      <span className="truncate px-2 text-[11px] font-semibold">GFX</span>
+                    </Clip>
+                  ))}
+                </Pista>
+                <Pista>
+                  {PASOS.map((p, i) => (
+                    <Clip key={p} i={i} activo={indice} alto="h-12">
+                      <span className="truncate px-3 text-[13px] font-semibold">{t(`steps.${p}.title`)}</span>
+                    </Clip>
+                  ))}
+                </Pista>
+                <Pista>
+                  {PASOS.map((p, i) => (
+                    <Clip key={p} i={i} activo={indice} alto="h-10" audio>
+                      <Onda semilla={i} />
+                    </Clip>
+                  ))}
+                </Pista>
+                {/* Cabezal de reproducción. */}
+                <motion.div style={{ left: izquierda }} className="pointer-events-none absolute -top-1 -bottom-1 w-0.5 bg-ambar">
+                  <span className="absolute -top-1 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-ambar" />
+                </motion.div>
+              </div>
             </div>
           </div>
         </div>
@@ -151,17 +154,12 @@ function LineaDeTiempo() {
   );
 }
 
-function Pista({ nombre, children }: { nombre: string; children: React.ReactNode }) {
-  return (
-    <>
-      <span className="flex items-center font-mono text-xs text-ink-muted">{nombre}</span>
-      <div className="mt-2 grid grid-cols-5 gap-1">{children}</div>
-    </>
-  );
+function Pista({ children }: { children: React.ReactNode }) {
+  return <div className="mt-2 grid grid-cols-5 gap-1">{children}</div>;
 }
 
 /** Un clip de la pista: lo ya recorrido queda en ámbar, lo que viene, apagado. */
-function Clip({ i, activo, children, delgado = false, audio = false }: { i: number; activo: number; children: React.ReactNode; delgado?: boolean; audio?: boolean }) {
+function Clip({ i, activo, children, alto, audio = false }: { i: number; activo: number; children: React.ReactNode; alto: string; audio?: boolean }) {
   const hecho = i <= activo;
   const tono = audio
     ? hecho
@@ -172,7 +170,7 @@ function Clip({ i, activo, children, delgado = false, audio = false }: { i: numb
       : "bg-surface-raised text-ink-muted";
   return (
     <div
-      className={`flex items-center overflow-hidden rounded-xs border transition-colors duration-300 ${hecho ? "border-transparent" : "border-line"} ${tono} ${delgado ? "h-6" : audio ? "h-10" : "h-12"} ${i === activo ? "ring-2 ring-ambar ring-offset-2 ring-offset-surface" : ""}`}
+      className={`flex items-center overflow-hidden rounded-xs border transition-colors duration-300 ${hecho ? "border-transparent" : "border-line"} ${tono} ${alto} ${i === activo ? "ring-2 ring-ambar ring-offset-2 ring-offset-surface" : ""}`}
     >
       {children}
     </div>

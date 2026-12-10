@@ -8,9 +8,9 @@ import { ingresar, type EstadoIngreso } from "@/lib/auth/acciones";
 import { controlClass } from "@/components/panel/ui/Campo";
 
 /** Formulario de acceso. El error es genérico: nunca dice si el correo existe. */
-export function FormularioIngreso({ accion = ingresar }: { accion?: (prev: EstadoIngreso, fd: FormData) => Promise<EstadoIngreso> }) {
+export function FormularioIngreso() {
   const t = useTranslations("panel.ingresar");
-  const [estado, enviar, pendiente] = useActionState(accion, {});
+  const [estado, enviar, pendiente] = useActionState<EstadoIngreso, FormData>(ingresar, {});
   const [verClave, setVerClave] = useState(false);
   const idError = useId();
   const hayError = Boolean(estado.error);
