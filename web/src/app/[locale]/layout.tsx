@@ -14,7 +14,7 @@ const newsreader = Newsreader({
   variable: "--font-newsreader",
   display: "swap",
 });
-const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
+const instrument = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-instrument", display: "swap" });
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://rafaelpovedatv.com";
 
