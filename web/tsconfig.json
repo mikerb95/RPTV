@@ -38,7 +38,9 @@
     ".next-rev/types/**/*.ts",
     ".next-rev/dev/types/**/*.ts",
     ".next-verif/types/**/*.ts",
-    ".next-verif/dev/types/**/*.ts"
+    ".next-verif/dev/types/**/*.ts",
+    ".next-audit/types/**/*.ts",
+    ".next-audit/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
