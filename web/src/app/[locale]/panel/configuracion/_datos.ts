@@ -1,7 +1,7 @@
 import "server-only";
 import { and, desc, eq, gte, lt, sql, type SQL } from "drizzle-orm";
 import { db, dbConfigured } from "@/db";
-import { auditoria, usuarios } from "@/db/schema/auth";
+import { auditoria, bloqueosAcceso, usuarios } from "@/db/schema/auth";
 import { empleados } from "@/db/schema/asistencia";
 import type { Rol } from "@/lib/auth/guard";
 
@@ -14,6 +14,10 @@ export type FilaUsuario = {
   empleadoId: string | null;
   ultimoAcceso: Date | null;
   createdAt: Date;
+  /** Entró con una contraseña temporal y aún no la cambia. */
+  debeCambiarClave: boolean;
+  /** Hasta cuándo está bloqueado el acceso por intentos fallidos (null si no lo está). */
+  bloqueadoHasta: Date | null;
 };
 
 export async function listarUsuarios(): Promise<FilaUsuario[] | null> {
@@ -29,8 +33,12 @@ export async function listarUsuarios(): Promise<FilaUsuario[] | null> {
         empleadoId: usuarios.empleadoId,
         ultimoAcceso: usuarios.ultimoAcceso,
         createdAt: usuarios.createdAt,
+        debeCambiarClave: usuarios.debeCambiarClave,
+        bloqueadoHasta: bloqueosAcceso.bloqueadoHasta,
       })
       .from(usuarios)
+      // Mismo formato de clave que claveBloqueo() en src/lib/auth/bloqueo.ts.
+      .leftJoin(bloqueosAcceso, and(eq(bloqueosAcceso.clave, sql`'correo:' || ${usuarios.email}`), sql`${bloqueosAcceso.bloqueadoHasta} > now()`))
       .orderBy(desc(usuarios.activo), usuarios.name);
   } catch (error) {
     console.error("[configuracion] no se pudo listar usuarios:", error instanceof Error ? error.message : error);
