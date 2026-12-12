@@ -8,14 +8,14 @@ import { Link } from "@/i18n/navigation";
 import { gsap, SplitText, MQ, useIsoLayoutEffect } from "./gsap";
 import { useVideo } from "./VideoModal";
 import { aniosTrayectoria } from "@/lib/site-config";
-import { VIDEO_REEL, ytThumb } from "./datos";
+import { VIDEO_HERO, VIDEO_REEL, ytThumb } from "./datos";
 
 /** Planos reales de rodaje de RPTV que forman el reel del hero. */
 const REEL = [
   "/media/fotos/equipo-calle.jpg",
   "/media/fotos/camara-estudio.jpg",
   "/media/fotos/reportera-en-calle.jpg",
-  "/media/fotos/monitor-camara.jpg",
+  "/media/fotos/rodaje-entrevista.jpg",
   "/media/fotos/equipo-camioneta.jpg",
   "/media/fotos/iluminacion.jpg",
 ];
@@ -31,6 +31,36 @@ export function Hero() {
   const abrirVideo = useVideo();
   const root = useRef<HTMLElement>(null);
   const [clip, setClip] = useState(0);
+  const iframe = useRef<HTMLIFrameElement>(null);
+  // La autopromo se monta después de la carga (no compite con el LCP) y solo se ve cuando ya está reproduciendo.
+  const [montarVideo, setMontarVideo] = useState(false);
+  const [videoAlAire, setVideoAlAire] = useState(false);
+
+  useEffect(() => {
+    const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reducir || ahorro) return;
+    const id = window.setTimeout(() => setMontarVideo(true), 1200);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  // El reproductor avisa por postMessage su estado; playerState 1 = reproduciendo.
+  useEffect(() => {
+    if (!montarVideo) return;
+    const onMsg = (e: MessageEvent) => {
+      if (e.origin !== "https://www.youtube-nocookie.com" || typeof e.data !== "string") return;
+      try {
+        const d = JSON.parse(e.data) as { info?: { playerState?: number } };
+        if (d.info?.playerState === 1) setVideoAlAire(true);
+      } catch {}
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, [montarVideo]);
+
+  const escucharVideo = () => {
+    iframe.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: "hero" }), "https://www.youtube-nocookie.com");
+  };
 
   // Reel: cambia de plano cada 3,8 s mientras el hero está en pantalla y el movimiento está permitido.
   useEffect(() => {
@@ -38,11 +68,11 @@ export function Hero() {
     let id = 0;
     const io = new IntersectionObserver(([e]) => {
       window.clearInterval(id);
-      if (e.isIntersecting) id = window.setInterval(() => setClip((c) => (c + 1) % REEL.length), 3800);
+      if (e.isIntersecting && !videoAlAire) id = window.setInterval(() => setClip((c) => (c + 1) % REEL.length), 3800);
     });
     io.observe(root.current);
     return () => { io.disconnect(); window.clearInterval(id); };
-  }, []);
+  }, [videoAlAire]);
 
   useIsoLayoutEffect(() => {
     const el = root.current!;
@@ -93,7 +123,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={root} aria-labelledby="hero-titulo" className="relative bg-[#050506] text-white">
+    <section ref={root} data-cabecera-oscura aria-labelledby="hero-titulo" className="relative bg-[#050506] text-white">
       <div data-escena className="relative h-[100svh] min-h-[640px] overflow-hidden">
         {/* Plano de fondo: la sala de control real, solo visible cuando la emisión se encoge. */}
         <div data-sala aria-hidden className="absolute inset-0" style={{ filter: "blur(14px) brightness(0.35)" }}>
@@ -108,6 +138,18 @@ export function Hero() {
                 <Image src={src} alt="" fill priority={i === 0} sizes="100vw" className="object-cover" />
               </div>
             ))}
+            {montarVideo && (
+              <iframe
+                ref={iframe}
+                onLoad={escucharVideo}
+                aria-hidden
+                tabIndex={-1}
+                title={t("reelTitulo")}
+                src={`https://www.youtube-nocookie.com/embed/${VIDEO_HERO}?autoplay=1&mute=1&loop=1&playlist=${VIDEO_HERO}&controls=0&disablekb=1&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&enablejsapi=1`}
+                allow="autoplay; encrypted-media"
+                className={`${s.videoFondo} transition-opacity duration-[1400ms] ${videoAlAire ? "opacity-100" : "opacity-0"}`}
+              />
+            )}
           </div>
           <div aria-hidden className={s.veloHero} />
           <div data-velo aria-hidden className="absolute inset-0 bg-black opacity-0" />
