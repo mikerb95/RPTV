@@ -47,7 +47,7 @@ export default async function FichaPage({ params }: PageProps<"/[locale]/producc
 
   return (
     <>
-      <PageHeader kicker={tipo} title={p.titulo} lead={pick(p.logline, locale)} />
+      <PageHeader kicker={tipo} title={p.titulo} lead={pick(p.logline, locale)} foto={p.foto} posicion="center 30%" />
 
       <div className={`${CONTENEDOR} pt-10`}>
         <Link href="/producciones" className="inline-flex items-center gap-2 text-[15px] text-ink-muted hover:text-ink">
@@ -120,8 +120,8 @@ export default async function FichaPage({ params }: PageProps<"/[locale]/producc
               <StaggerItem key={o.slug}>
                 <Link href={{ pathname: "/producciones/[slug]", params: { slug: o.slug } }} className="group block">
                   <div className="overflow-hidden">
-                    <div className="transition-transform duration-700 motion-safe:group-hover:scale-[1.04]">
-                      <Poster titulo={o.titulo} kicker={t(`producciones.tipos.${o.tipos[0]}`)} color={o.color} />
+                    <div>
+                      <Poster titulo={o.titulo} kicker={t(`producciones.tipos.${o.tipos[0]}`)} color={o.color} foto={o.foto} logo={o.logo} />
                     </div>
                   </div>
                   <span className="mt-3 block font-titular text-xl group-hover:text-destacado">{o.titulo}</span>

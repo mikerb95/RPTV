@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Poster } from "./Poster";
+import { miniatura } from "@/content/medios";
 
 /**
  * Fachada ligera de YouTube: muestra póster o miniatura y solo carga el iframe de youtube-nocookie.com al hacer clic.
@@ -40,7 +41,7 @@ export function VideoFachada({ youtubeId, titulo, kicker, color }: { youtubeId: 
             className="group absolute inset-0 size-full text-white"
             aria-label={t("reproducir", { titulo })}
           >
-            <Image src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+            <Image src={miniatura(youtubeId)} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
             <span className="absolute inset-0 bg-[var(--velo)] opacity-50 transition-opacity group-hover:opacity-30" />
             <span className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#fbb040] text-[#111114] shadow-xl transition-transform motion-safe:group-hover:scale-110">
               <Play aria-hidden size={30} fill="currentColor" className="translate-x-0.5" />

@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import type { TipoProduccion } from "@/content/producciones";
 import { Poster } from "./Poster";
 
-export type ItemCatalogo = { slug: string; titulo: string; tipos: TipoProduccion[]; color: string; logline: string; formato: string };
+export type ItemCatalogo = { slug: string; titulo: string; tipos: TipoProduccion[]; color: string; logline: string; formato: string; foto: string; logo: string | null };
 
 /** Catálogo filtrable por tipo; las fichas entran escalonadas al cambiar de filtro. */
 export function CatalogoProducciones({ items, tipos }: { items: ItemCatalogo[]; tipos: readonly TipoProduccion[] }) {
@@ -53,8 +53,8 @@ export function CatalogoProducciones({ items, tipos }: { items: ItemCatalogo[]; 
                 className="group block rounded-xs focus-visible:outline-offset-4"
               >
                 <div className="overflow-hidden shadow-[var(--shadow-2)]">
-                  <div className="transition-transform duration-700 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:scale-[1.04]">
-                    <Poster titulo={p.titulo} kicker={t(`tipos.${p.tipos[0]}`)} color={p.color} />
+                  <div>
+                    <Poster titulo={p.titulo} kicker={t(`tipos.${p.tipos[0]}`)} color={p.color} foto={p.foto} logo={p.logo} />
                   </div>
                 </div>
                 <h3 className="mt-4 flex items-start justify-between gap-2 font-titular text-2xl leading-tight">
