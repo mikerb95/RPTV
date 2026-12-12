@@ -77,6 +77,8 @@ body {
 .logo-claro { display: none; }
 [data-theme="light"] .logo-oscuro { display: none; }
 [data-theme="light"] .logo-claro { display: block; }
+[data-theme="light"] [data-theme="dark"] .logo-oscuro { display: block; }
+[data-theme="light"] [data-theme="dark"] .logo-claro { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

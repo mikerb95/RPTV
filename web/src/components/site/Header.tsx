@@ -24,6 +24,8 @@ export function Header() {
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  // Encima de un plano oscuro (hero o cabecera con foto) la cabecera usa la tinta del tema oscuro.
+  const [sobreOscuro, setSobreOscuro] = useState(false);
   const abierto = useRef(open);
   useEffect(() => {
     abierto.current = open;
@@ -37,6 +39,8 @@ export function Header() {
       raf = 0;
       const y = window.scrollY;
       setSolid(y > 24);
+      const oscuro = document.querySelector("[data-cabecera-oscura]");
+      setSobreOscuro(!!oscuro && oscuro.getBoundingClientRect().bottom > 72);
       setHidden(y > 320 && y > prev && !abierto.current);
       prev = y;
     };
@@ -44,7 +48,7 @@ export function Header() {
     leer();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -61,6 +65,7 @@ export function Header() {
 
   return (
     <header
+      data-theme={sobreOscuro && !open ? "dark" : undefined}
       className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color,border-color,backdrop-filter] duration-300 ease-[cubic-bezier(.2,0,0,1)] ${hidden ? "-translate-y-full" : ""} ${
         solid || open ? "border-b border-line bg-surface/85 backdrop-blur-md" : "border-b border-transparent"
       }`}
