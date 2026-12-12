@@ -123,3 +123,75 @@ body {
   .entrar { animation: entrar 600ms cubic-bezier(0.2, 0, 0, 1) both; }
   .trazar { stroke-dasharray: 1; animation: trazar 700ms cubic-bezier(0.2, 0, 0, 1) both; }
 }
+
+/* ───────── Panel: movimiento funcional (components/panel/motion) ─────────
+ * Todo es CSS sobre el marcado del servidor, con relleno "backwards": durante el retraso se ve el estado
+ * inicial y al terminar la animación desaparece del todo (no deja opacidades ni contextos de apilamiento).
+ * Sin movimiento permitido nada de esto se aplica y la página se ve quieta en su estado final. */
+@keyframes mg-subir { from { opacity: 0; translate: 0 var(--mg-y, 14px); } }
+@keyframes mg-palabra { from { translate: 0 108%; } }
+@keyframes mg-barra { from { scale: 0 1; } }
+@keyframes mg-aparecer { from { opacity: 0; } }
+@keyframes mg-emerger { from { opacity: 0; scale: 0.97; translate: 0 10px; } }
+@keyframes mg-desde-derecha { from { translate: 100% 0; } }
+@keyframes mg-desde-izquierda { from { translate: -100% 0; } }
+@keyframes mg-deriva {
+  0% { translate: 0 0; scale: 1; }
+  50% { translate: -4% 3%; scale: 1.08; }
+  100% { translate: 3% -2%; scale: 1.02; }
+}
+@keyframes mg-rejilla { to { translate: -56px -56px; } }
+
+/* Riel de palabras: el recorte se queda siempre (no cambia el aspecto); solo el desplazamiento es animado. */
+.mg-palabras > span { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.mg-palabras > span > span { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada de página: cada bloque de primer nivel sube en cascada. */
+  .mg-pagina > * { animation: mg-subir 650ms var(--ease-rptv) backwards; }
+  .mg-pagina > :nth-child(2) { animation-delay: 60ms; }
+  .mg-pagina > :nth-child(3) { animation-delay: 120ms; }
+  .mg-pagina > :nth-child(4) { animation-delay: 180ms; }
+  .mg-pagina > :nth-child(5) { animation-delay: 240ms; }
+  .mg-pagina > :nth-child(n + 6) { animation-delay: 300ms; }
+
+  /* Grupos (tarjetas, listas, filas): cada elemento entra un poco después del anterior. Tope de 12 pasos
+   * para que una tabla larga no tarde en llenarse. */
+  [data-mg-grupo] > * {
+    animation: mg-subir 560ms var(--ease-rptv) backwards;
+    animation-delay: calc(var(--mg-base, 140ms) + min(var(--mg-i, 12), 12) * var(--mg-paso, 45ms));
+  }
+  [data-mg-grupo] > :nth-child(1) { --mg-i: 0; }
+  [data-mg-grupo] > :nth-child(2) { --mg-i: 1; }
+  [data-mg-grupo] > :nth-child(3) { --mg-i: 2; }
+  [data-mg-grupo] > :nth-child(4) { --mg-i: 3; }
+  [data-mg-grupo] > :nth-child(5) { --mg-i: 4; }
+  [data-mg-grupo] > :nth-child(6) { --mg-i: 5; }
+  [data-mg-grupo] > :nth-child(7) { --mg-i: 6; }
+  [data-mg-grupo] > :nth-child(8) { --mg-i: 7; }
+  [data-mg-grupo] > :nth-child(9) { --mg-i: 8; }
+  [data-mg-grupo] > :nth-child(10) { --mg-i: 9; }
+  [data-mg-grupo] > :nth-child(11) { --mg-i: 10; }
+  [data-mg-grupo="filas"] > * { --mg-y: 6px; --mg-paso: 28px; animation-duration: 420ms; }
+
+  .mg-palabras > span > span {
+    animation: mg-palabra 820ms var(--ease-rptv) backwards;
+    animation-delay: calc(80ms + var(--mg-i, 0) * 55ms);
+  }
+
+  /* Barras de proporción (presentes / con turno): se llenan desde la izquierda. */
+  .mg-barra { transform-origin: left center; animation: mg-barra 1100ms var(--ease-rptv) 260ms backwards; }
+
+  /* Diálogos: entran con dirección (centrado emerge, detalle llega por la derecha, menú móvil por la
+   * izquierda). Solo la apertura: al cerrar el contenido se desmonta y no debe verse una caja vacía. */
+  dialog.mg-dialogo[open] { animation: mg-emerger 300ms var(--ease-rptv); }
+  dialog.mg-lateral[open] { animation: mg-desde-derecha 420ms var(--ease-rptv); }
+  dialog.mg-cajon[open] { animation: mg-desde-izquierda 380ms var(--ease-rptv); }
+  dialog.mg-dialogo[open]::backdrop,
+  dialog.mg-lateral[open]::backdrop,
+  dialog.mg-cajon[open]::backdrop { animation: mg-aparecer 280ms ease-out; }
+
+  /* Banda de marca del ingreso: luz que respira y rejilla que avanza, muy despacio. */
+  .mg-luz { animation: mg-deriva 22s ease-in-out infinite alternate; }
+  .mg-rejilla { animation: mg-rejilla 14s linear infinite; }
+}

@@ -99,6 +99,25 @@ export function duracionTurno(h: HorarioCalculo): number {
   return fin - ini;
 }
 
+/**
+ * Minuto del día en que termina una jornada y empieza la siguiente, para emparejar marcaciones sin tipo.
+ * Va antes de la hora de entrada: hasta 3 h antes, o la mitad del descanso entre turnos si es más corto.
+ * 08:00 a 17:00 da 05:00; 22:00 a 06:00 da 19:00. Sin horario no hay corte.
+ */
+export function corteJornada(h: HorarioCalculo | null): number | null {
+  if (!h) return null;
+  const descansoEntreTurnos = 24 * 60 - duracionTurno(h);
+  const antes = Math.min(180, Math.floor(descansoEntreTurnos / 2));
+  return (((horaAMinutos(h.horaEntrada) - antes) % (24 * 60)) + 24 * 60) % (24 * 60);
+}
+
+/** Alertas que solo informan (el motor ya las resolvió) y no cuentan como inconsistencias. */
+export const ALERTAS_INFORMATIVAS: Alerta[] = ["descanso_descontado", "ajuste_semanal", "duplicada"];
+
+export function tieneInconsistencias(d: JornadaCalculada): boolean {
+  return d.alertas.some((a) => !ALERTAS_INFORMATIVAS.includes(a));
+}
+
 /** Minutos ordinarios del día antes de empezar a contar extras. */
 export function limiteOrdinarioDiario(horario: HorarioCalculo | null, p: Parametros): number {
   const maxDiario = p.jornadaDiariaMaxHoras * 60;
@@ -297,6 +316,7 @@ export function calcularPeriodo(e: EntradaPeriodo): JornadaCalculada[] {
   const { intervalos, sueltas, duplicadas } = emparejar(marcas, {
     toleranciaDuplicadoMin: p0.toleranciaDuplicadoMin,
     turnoMaxHoras: p0.turnoMaxHoras,
+    corteMin: corteJornada(e.horario),
   });
 
   const porDia = new Map<FechaISO, { intervalos: Intervalo[]; sueltas: EntradaDia["sueltas"]; duplicadas: number }>();

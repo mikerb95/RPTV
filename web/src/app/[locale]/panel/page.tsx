@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { and, count, gte, sql } from "drizzle-orm";
-import { db, dbConfigured } from "@/db";
-import { jornadas } from "@/db/schema/asistencia";
-import { alcanceUsuario, calcularEmpleados, hoyBogota, listarEmpleados } from "@/lib/asistencia/datos";
+import { dbConfigured } from "@/db";
+import { alcanceUsuario, calcularEmpleados, horarioCalculo, hoyBogota, listarEmpleados } from "@/lib/asistencia/datos";
+import { tieneInconsistencias } from "@/lib/asistencia/calculo/jornada";
 import { minutosLocales, sumarDias } from "@/lib/asistencia/calculo/tiempo";
-import { estadoTablero, jornadaDelTablero, resumenTablero } from "@/lib/asistencia/tablero";
+import { estadoTablero, jornadaCerrada, jornadaDelTablero, resumenTablero } from "@/lib/asistencia/tablero";
 import { empleadoAVista } from "@/lib/asistencia/vista";
 import { requireUser, type SessionUser } from "@/lib/auth/guard";
 import { menuPara, ROLES_SOLICITUDES } from "@/lib/auth/roles";
@@ -28,23 +27,21 @@ async function indicadoresAsistencia(user: SessionUser): Promise<{ presentes: nu
   try {
     const hoy = hoyBogota();
     const ahoraMin = minutosLocales(new Date());
-    const haceUnaSemana = sql`((now() at time zone 'America/Bogota')::date - 7)`;
     const lista = await listarEmpleados(await alcanceUsuario(user));
     if (lista.length === 0) return vacio;
-    const [calculos, [ale]] = await Promise.all([
-      calcularEmpleados(lista, sumarDias(hoy, -1), hoy),
-      db
-        .select({ n: count() })
-        .from(jornadas)
-        .where(and(gte(jornadas.fecha, haceUnaSemana), sql`jsonb_array_length(${jornadas.alertas}) > 0`)),
-    ]);
+    // Últimos 7 días en vivo y con el alcance del usuario: jornadas terminadas con alguna inconsistencia real.
+    const calculos = await calcularEmpleados(lista, sumarDias(hoy, -6), hoy);
+    const alertas = calculos.reduce(
+      (n, { empleado, dias }) => n + dias.filter((d) => jornadaCerrada(d, horarioCalculo(empleado.horario), ahoraMin) && tieneInconsistencias(d)).length,
+      0,
+    );
     const estados = calculos.flatMap(({ empleado, dias }) => {
       const horario = empleadoAVista(empleado, false).horario;
       const d = jornadaDelTablero(dias, horario, hoy, ahoraMin);
       return d ? [estadoTablero(d, horario, ahoraMin)] : [];
     });
     const { presentes, conTurno } = resumenTablero(estados);
-    return { presentes, activos: conTurno, alertas: Number(ale?.n ?? 0) };
+    return { presentes, activos: conTurno, alertas };
   } catch {
     return vacio;
   }

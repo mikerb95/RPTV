@@ -2,8 +2,9 @@ import "server-only";
 import type { SessionUser } from "@/lib/auth/guard";
 import { resolverParametros } from "./calculo/parametros";
 import { valorarPeriodo } from "./calculo/valores";
-import { sumarDias, type FechaISO } from "./calculo/tiempo";
-import { ajustesParametros, alcanceUsuario, calcularEmpleados, hoyBogota, listarEmpleados } from "./datos";
+import { minutosLocales, sumarDias, type FechaISO } from "./calculo/tiempo";
+import { ajustesParametros, alcanceUsuario, ahoraMs, calcularEmpleados, horarioCalculo, hoyBogota, listarEmpleados } from "./datos";
+import { jornadaCerrada } from "./tablero";
 import { puedeGestionar } from "./permisos";
 
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
@@ -26,7 +27,10 @@ export async function datosReporte(user: SessionUser, desde: FechaISO, hasta: Fe
   const todos = await listarEmpleados(alcance, { inactivos: true });
   const areas = [...new Set(todos.map((e) => e.area).filter((a): a is string => !!a))].sort();
   const lista = todos.filter((e) => !area || e.area === area);
-  const [calculos, ajustes] = await Promise.all([calcularEmpleados(lista, desde, hasta), ajustesParametros()]);
+  const [crudos, ajustes] = await Promise.all([calcularEmpleados(lista, desde, hasta), ajustesParametros()]);
+  // Solo jornadas terminadas: un día futuro o el turno en curso no cuentan como ausencia ni como incompleta.
+  const ahoraMin = minutosLocales(new Date(ahoraMs()));
+  const calculos = crudos.map((c) => ({ ...c, dias: c.dias.filter((d) => jornadaCerrada(d, horarioCalculo(c.empleado.horario), ahoraMin)) }));
   const conDatos = calculos.filter((c) => c.empleado.activo || c.dias.some((d) => d.minutosTrabajados > 0));
   let valores: Record<string, number> | null = null;
   if (puedeGestionar(user.rol)) {

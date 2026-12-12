@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireUser } from "@/lib/auth/guard";
-import { ajustesParametros, alcanceUsuario, calcularEmpleados, hoyBogota, listarHorarios, marcacionesDe, obtenerEmpleado, seguro } from "@/lib/asistencia/datos";
+import { ajustesParametros, ahoraMs, alcanceUsuario, calcularEmpleados, horarioCalculo, hoyBogota, listarHorarios, marcacionesDe, obtenerEmpleado, seguro } from "@/lib/asistencia/datos";
 import { puedeGestionar, ROLES_LECTURA, veEmpleado } from "@/lib/asistencia/permisos";
 import { empleadoAVista, marcacionAVista } from "@/lib/asistencia/vista";
 import { resolverParametros } from "@/lib/asistencia/calculo/parametros";
 import { valorarPeriodo } from "@/lib/asistencia/calculo/valores";
+import { minutosLocales } from "@/lib/asistencia/calculo/tiempo";
+import { jornadaCerrada } from "@/lib/asistencia/tablero";
 import { DetalleEmpleado } from "@/components/panel/asistencia/DetalleEmpleado";
 import { EstadoBase } from "@/components/panel/asistencia/EstadoBase";
 import { Encabezado } from "@/components/panel/asistencia/ui";
@@ -50,10 +52,12 @@ export default async function EmpleadoPage({ params, searchParams }: PageProps<"
     );
   }
   const { e, dias, marcas, horarios, ajustes } = r.datos!;
+  const ahoraMin = minutosLocales(new Date(ahoraMs()));
+  const cerradas = dias.filter((d) => jornadaCerrada(d, horarioCalculo(e.horario), ahoraMin));
   const salario = gestion && e.salarioBase !== null ? Number(e.salarioBase) : null;
   const valores = gestion
     ? salario !== null
-      ? { total: valorarPeriodo(dias.filter((d) => d.fecha <= hoy), salario, resolverParametros(ajustes)).total, salario }
+      ? { total: valorarPeriodo(cerradas, salario, resolverParametros(ajustes)).total, salario }
       : null
     : undefined;
   return (
@@ -66,6 +70,7 @@ export default async function EmpleadoPage({ params, searchParams }: PageProps<"
       gestion={gestion}
       horarios={horarios.map((h) => ({ id: h.id, nombre: h.nombre }))}
       hoy={hoy}
+      ahoraMin={ahoraMin}
     />
   );
 }

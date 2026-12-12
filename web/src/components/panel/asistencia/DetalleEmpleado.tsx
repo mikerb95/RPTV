@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buttonClass } from "@/components/ui/Button";
 import { totalizar, type JornadaCalculada } from "@/lib/asistencia/calculo/jornada";
+import { jornadaCerrada } from "@/lib/asistencia/tablero";
 import { Encabezado, Insignia, Seccion } from "./ui";
 import { CalendarioMes } from "./CalendarioMes";
 import { ResumenHoras } from "./ResumenHoras";
@@ -27,6 +28,7 @@ export async function DetalleEmpleado({
   gestion,
   horarios,
   hoy,
+  ahoraMin,
 }: {
   empleado: EmpleadoVista;
   mes: string;
@@ -36,6 +38,8 @@ export async function DetalleEmpleado({
   gestion: boolean;
   horarios: { id: string; nombre: string }[];
   hoy: string;
+  /** Minutos locales de ahora: el resumen cuenta solo jornadas terminadas, igual que el reporte. */
+  ahoraMin: number;
 }) {
   const t = await getTranslations("panel.asistencia");
   const locale = await getLocale();
@@ -80,7 +84,7 @@ export async function DetalleEmpleado({
         </section>
         <section aria-labelledby="resumen-mes">
           <h2 id="resumen-mes" className="mb-3 text-lg font-semibold text-ink">{t("empleado.resumen")}</h2>
-          <ResumenHoras totales={totalizar(dias.filter((d) => d.fecha <= hoy))} valores={valores} />
+          <ResumenHoras totales={totalizar(dias.filter((d) => jornadaCerrada(d, empleado.horario, ahoraMin)))} valores={valores} />
         </section>
       </div>
 

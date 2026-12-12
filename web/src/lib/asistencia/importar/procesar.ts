@@ -80,6 +80,11 @@ export function procesarFilas(filas: unknown[][], encabezado: number, mapeo: Map
         errores.push({ fila: numFila, codigo: "sin_marcaciones", valor: codigo });
         continue;
       }
+      // Turno nocturno en una sola fila (entrada 22:00, salida 06:00): la salida es del día siguiente.
+      const [ent, sal] = candidatas;
+      if (candidatas.length === 2 && ent.instante && sal.instante && sal.instante.getTime() < ent.instante.getTime()) {
+        sal.instante = new Date(sal.instante.getTime() + 86_400_000);
+      }
     } else {
       const tipo = leerEstado(col(fila, mapeo.estado));
       if (mapeo.fechaHora !== undefined) {
