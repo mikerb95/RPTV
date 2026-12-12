@@ -22,6 +22,8 @@ export const usuarios = pgTable("usuarios", {
   empleadoId: text(),
   /** Un admin puede desactivar la cuenta: no inicia sesión y se cierran sus sesiones. */
   activo: boolean().notNull().default(true),
+  /** La contraseña la asignó un admin (temporal): al entrar, la persona debe cambiarla antes de usar el panel. */
+  debeCambiarClave: boolean().notNull().default(false),
   ultimoAcceso: timestamp({ withTimezone: true }),
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),

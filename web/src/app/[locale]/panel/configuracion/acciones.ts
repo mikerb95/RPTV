@@ -56,7 +56,7 @@ export async function crearCuenta(_prev: EstadoCuenta, fd: FormData): Promise<Es
   }
   if (!dbConfigured) return { error: "servicio", valores: valoresDe(fd) };
   try {
-    const id = await crearUsuario(db, r.data);
+    const id = await crearUsuario(db, { ...r.data, temporal: true });
     if (!id) return { error: "existe", campos: ["email"], valores: valoresDe(fd) };
     await audit({ userId: admin.id, accion: "usuario.crear", entidad: "usuario", entidadId: id, detalle: { email: r.data.email, rol: r.data.rol } });
   } catch (error) {

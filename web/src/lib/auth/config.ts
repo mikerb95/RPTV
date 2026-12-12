@@ -43,6 +43,7 @@ export function crearAuth(db: DB) {
         rol: { type: "string", required: false, defaultValue: "empleado", input: false },
         empleadoId: { type: "string", required: false, input: false },
         activo: { type: "boolean", required: false, defaultValue: true, input: false },
+        debeCambiarClave: { type: "boolean", required: false, defaultValue: false, input: false },
       },
     },
     session: {
