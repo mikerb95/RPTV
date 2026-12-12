@@ -2,14 +2,14 @@
 
 import { useActionState, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { CircleCheck, KeyRound, UserCog, UserPlus, WandSparkles } from "lucide-react";
+import { CircleCheck, KeyRound, LockKeyholeOpen, UserCog, UserPlus, WandSparkles } from "lucide-react";
 import { Tabla, type FilaTabla } from "@/components/panel/ui/Tabla";
 import { Insignia, type Tono } from "@/components/panel/ui/Insignia";
 import { Dialogo } from "@/components/panel/ui/Dialogo";
 import { Campo, controlClass } from "@/components/panel/ui/Campo";
 import { ROLES } from "@/lib/auth/roles";
 import type { Rol } from "@/lib/auth/guard";
-import { crearCuenta, editarCuenta, restablecerClave, type EstadoCuenta } from "../acciones";
+import { crearCuenta, desbloquearCuenta, editarCuenta, restablecerClave, type EstadoCuenta } from "../acciones";
 import type { FilaUsuario, OpcionEmpleado } from "../_datos";
 
 const TONO_ROL: Record<Rol, Tono> = { admin: "acento", talento_humano: "uso", produccion: "disponible", empleado: "inactivo" };
@@ -131,17 +131,76 @@ function FormCrear({ empleados }: { empleados: OpcionEmpleado[] }) {
   );
 }
 
+/** Aviso de cuenta bloqueada por intentos fallidos, con el botón para quitar el bloqueo. */
+function Desbloqueo({ u }: { u: FilaUsuario }) {
+  const t = useTranslations("panel.configuracion.usuarios");
+  const f = useFormatter();
+  const [estado, enviar, pendiente] = useActionState<EstadoCuenta, FormData>(desbloquearCuenta, {});
+  if (!u.bloqueadoHasta) return null;
+  if (estado.ok) {
+    return (
+      <p role="status" className="inline-flex items-center gap-1.5 rounded-sm bg-estado-disponible-fondo px-3 py-2 text-[13px] text-estado-disponible">
+        <CircleCheck aria-hidden size={15} />
+        {t("desbloqueada")}
+      </p>
+    );
+  }
+  return (
+    <form action={enviar} className="flex flex-wrap items-center gap-3 rounded-sm bg-estado-critico-fondo px-3 py-2.5">
+      <input type="hidden" name="id" value={u.id} />
+      <p className="min-w-0 flex-1 text-[13px] text-estado-critico">
+        {t("bloqueoTexto", { hora: f.dateTime(u.bloqueadoHasta, { timeStyle: "short" }) })}
+      </p>
+      <button
+        type="submit"
+        disabled={pendiente}
+        className="inline-flex h-9 items-center gap-1.5 rounded-xs border border-line-strong bg-surface px-3 text-[13px] font-semibold hover:border-ink disabled:opacity-60"
+      >
+        <LockKeyholeOpen aria-hidden size={15} />
+        {pendiente ? t("guardando") : t("desbloquear")}
+      </button>
+      {estado.error && (
+        <p aria-live="polite" className="w-full text-[13px] font-medium text-estado-critico">
+          {t(`errores.${estado.error}`, { min: MIN_CLAVE })}
+        </p>
+      )}
+    </form>
+  );
+}
+
 function FormEditar({ u, esYo, empleados }: { u: FilaUsuario; esYo: boolean; empleados: OpcionEmpleado[] }) {
   const t = useTranslations("panel.configuracion.usuarios");
   const tr = useTranslations("panel.roles");
   const [estado, enviar, pendiente] = useActionState<EstadoCuenta, FormData>(editarCuenta, {});
   const [estadoClave, enviarClave, pendienteClave] = useActionState<EstadoCuenta, FormData>(restablecerClave, {});
+  const err = (c: string) => estado.campos?.includes(c) || undefined;
+  // Tras un error se conserva lo que se escribió; si no, los datos actuales de la cuenta.
+  const v = estado.error ? estado.valores : undefined;
   return (
     <div className="flex flex-col gap-6">
+      <Desbloqueo u={u} />
       <form action={enviar} className="flex flex-col gap-4">
         <input type="hidden" name="id" value={u.id} />
         {esYo && <p className="rounded-sm bg-estado-alerta-fondo px-3 py-2 text-[13px] text-estado-alerta">{t("aviso.propio")}</p>}
         <div className="grid gap-4 sm:grid-cols-2">
+          <Campo id="eu-nombre" etiqueta={t("nombre")}>
+            <input key={v?.name} id="eu-nombre" name="name" required autoComplete="off" defaultValue={v?.name ?? u.name} aria-invalid={err("name")} className={controlClass} />
+          </Campo>
+          <Campo id="eu-email" etiqueta={t("correo")} ayuda={t("correoAyuda")}>
+            <input
+              key={v?.email}
+              id="eu-email"
+              name="email"
+              type="email"
+              required
+              autoComplete="off"
+              spellCheck={false}
+              defaultValue={v?.email ?? u.email}
+              aria-invalid={err("email")}
+              aria-describedby="eu-email-ayuda"
+              className={controlClass}
+            />
+          </Campo>
           <Campo id="eu-rol" etiqueta={t("rol")}>
             <select id="eu-rol" name="rol" defaultValue={u.rol} className={controlClass}>
               {ROLES.map((r) => (
@@ -211,7 +270,13 @@ export function UsuariosAdmin({ usuarios, yoId, empleados }: { usuarios: FilaUsu
         </div>
       ),
       rol: <Insignia tono={TONO_ROL[u.rol]}>{tr(u.rol)}</Insignia>,
-      estado: u.activo ? <Insignia tono="disponible">{t("activa")}</Insignia> : <Insignia tono="critico">{t("inactiva")}</Insignia>,
+      estado: (
+        <div className="flex flex-wrap gap-1.5">
+          {u.activo ? <Insignia tono="disponible">{t("activa")}</Insignia> : <Insignia tono="critico">{t("inactiva")}</Insignia>}
+          {u.bloqueadoHasta && <Insignia tono="critico">{t("bloqueada")}</Insignia>}
+          {u.debeCambiarClave && <Insignia tono="alerta">{t("claveTemporalPendiente")}</Insignia>}
+        </div>
+      ),
       empleado: u.empleadoId ? (
         <span className="text-[13px]">{nombresEmpleado.get(u.empleadoId) ?? t("vinculada")}</span>
       ) : (

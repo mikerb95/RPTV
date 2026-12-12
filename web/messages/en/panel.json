@@ -71,6 +71,10 @@
         "servicio": "Couldn't save. Please try again.",
         "bloqueado": "Too many attempts. Wait 15 minutes."
       }
+    },
+    "claveTemporal": {
+      "titulo": "Change your password to continue",
+      "texto": "You signed in with a temporary password. Choose a new one only you know, then you'll see the dashboard."
     }
   },
   "ui": {
@@ -250,7 +254,7 @@
       "titulo": "Users",
       "texto": "Only administrators create accounts. Each role sees only what it needs.",
       "nueva": "New account",
-      "nuevaTexto": "Share the temporary password through a secure channel.",
+      "nuevaTexto": "Share the temporary password through a secure channel. They will have to change it the first time they sign in.",
       "tu": "you",
       "editar": "Edit",
       "nombre": "Full name",
@@ -276,7 +280,7 @@
       "guardando": "Saving…",
       "guardado": "Changes saved",
       "restablecer": "Reset password",
-      "restablecerTexto": "Set a temporary password. Every open session for this account will be signed out.",
+      "restablecerTexto": "Set a temporary password. Every open session for this account is signed out, and they will have to change it at sign-in.",
       "asignarClave": "Set password",
       "claveAsignada": "Password set",
       "aviso": {
@@ -305,7 +309,13 @@
         "noEncontrada": "This account no longer exists.",
         "propioClave": "To change your own password, use the key button in the header."
       },
-      "fichaInactiva": "Record unavailable"
+      "fichaInactiva": "Record unavailable",
+      "correoAyuda": "This is the sign-in username. If you change it, they sign in with the new one.",
+      "bloqueada": "Locked",
+      "claveTemporalPendiente": "Temporary password",
+      "bloqueoTexto": "Sign-in locked after failed attempts until {hora}.",
+      "desbloquear": "Unlock",
+      "desbloqueada": "Account unlocked. They can try again now."
     },
     "empresa": {
       "titulo": "Company details",
@@ -351,5 +361,11 @@
         "detalle": "Details"
       }
     }
+  },
+  "prohibido": {
+    "titulo": "No access",
+    "subtitulo": "Your role can't view this section",
+    "texto": "If you need access, ask an administrator to review your role.",
+    "volver": "Back to home"
   }
 }

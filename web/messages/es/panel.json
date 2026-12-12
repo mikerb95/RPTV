@@ -71,6 +71,10 @@
         "servicio": "No se pudo guardar. Intenta de nuevo.",
         "bloqueado": "Demasiados intentos. Espera 15 minutos."
       }
+    },
+    "claveTemporal": {
+      "titulo": "Cambia tu contraseña para continuar",
+      "texto": "Entraste con una contraseña temporal. Elige una nueva que solo tú conozcas; después verás el panel."
     }
   },
   "ui": {
@@ -250,7 +254,7 @@
       "titulo": "Usuarios",
       "texto": "Solo la administración crea cuentas. Cada rol ve únicamente lo que le corresponde.",
       "nueva": "Nueva cuenta",
-      "nuevaTexto": "Entrega la contraseña temporal por un canal seguro.",
+      "nuevaTexto": "Entrega la contraseña temporal por un canal seguro. Al entrar por primera vez, la persona deberá cambiarla.",
       "tu": "tú",
       "editar": "Editar",
       "nombre": "Nombre completo",
@@ -276,7 +280,7 @@
       "guardando": "Guardando…",
       "guardado": "Cambios guardados",
       "restablecer": "Restablecer contraseña",
-      "restablecerTexto": "Asigna una contraseña temporal. Se cerrarán todas las sesiones abiertas de esta cuenta.",
+      "restablecerTexto": "Asigna una contraseña temporal. Se cierran todas las sesiones abiertas de esta cuenta y al entrar deberá cambiarla.",
       "asignarClave": "Asignar contraseña",
       "claveAsignada": "Contraseña asignada",
       "aviso": {
@@ -305,7 +309,13 @@
         "noEncontrada": "Esta cuenta ya no existe.",
         "propioClave": "Para cambiar tu propia contraseña usa el botón de la llave en la cabecera."
       },
-      "fichaInactiva": "Ficha no disponible"
+      "fichaInactiva": "Ficha no disponible",
+      "correoAyuda": "Es el usuario de acceso. Si lo cambias, la persona entra con el nuevo.",
+      "bloqueada": "Bloqueada",
+      "claveTemporalPendiente": "Clave temporal",
+      "bloqueoTexto": "Acceso bloqueado por intentos fallidos hasta las {hora}.",
+      "desbloquear": "Desbloquear",
+      "desbloqueada": "Cuenta desbloqueada. Ya puede volver a intentar."
     },
     "empresa": {
       "titulo": "Datos de la empresa",
@@ -351,5 +361,11 @@
         "detalle": "Detalle"
       }
     }
+  },
+  "prohibido": {
+    "titulo": "Sin acceso",
+    "subtitulo": "Tu rol no permite ver esta sección",
+    "texto": "Si necesitas entrar aquí, pídele a la administración que revise tu rol.",
+    "volver": "Volver al inicio"
   }
 }
