@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ComponentProps } from "react";
+import { Fragment, useEffect, useRef, type ComponentProps } from "react";
 
 /*
  * Apariciones al entrar en pantalla con CSS y un solo IntersectionObserver compartido, sin librería de
@@ -63,13 +63,16 @@ export function SplitHeading({ text, as: Tag = "h2", className = "", delay = 0 }
   const words = text.split(" ");
   return (
     <Tag ref={ref} className={className} aria-label={text} data-revelar-palabras="">
+      {/* El espacio va fuera del inline-block: dentro, el navegador lo colapsa y las palabras se pegan. */}
       {words.map((w, i) => (
-        <span key={i} aria-hidden className="inline-block overflow-hidden pt-[0.12em] -mt-[0.12em] pb-[0.08em] align-bottom">
-          <span className="inline-block" style={{ transitionDelay: ms(delay + i * 0.06) }}>
-            {w}
-            {i < words.length - 1 ? " " : ""}
+        <Fragment key={i}>
+          <span aria-hidden className="inline-block overflow-hidden pt-[0.12em] -mt-[0.12em] pb-[0.08em] align-bottom">
+            <span className="inline-block" style={{ transitionDelay: ms(delay + i * 0.06) }}>
+              {w}
+            </span>
           </span>
-        </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </Tag>
   );

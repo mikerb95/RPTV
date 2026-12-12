@@ -3,7 +3,7 @@ import type { L } from "./types";
 /**
  * Catálogo de producciones propias de RPTV.
  * PENDIENTE con RPTV: sinopsis aprobadas, temporadas, año de estreno, canales de emisión,
- * créditos por programa e IDs de YouTube. Mientras youtubeId sea null, la ficha muestra un póster generado con CSS.
+ * créditos por programa e IDs de YouTube. Los IDs de YouTube son las promos oficiales de cada canal.
  */
 export const TIPOS = ["investigacion", "actualidad", "humor", "agencia", "documental"] as const;
 export type TipoProduccion = (typeof TIPOS)[number];
@@ -26,8 +26,12 @@ export type Produccion = {
   emision: L | null;
   /** Año de estreno. PENDIENTE. */
   estreno: number | null;
-  /** ID del video de YouTube. PENDIENTE: no inventar; null muestra el póster. */
+  /** ID del video de YouTube (promo oficial del programa en su canal). */
   youtubeId: string | null;
+  /** Foto real de rodaje del programa (public/media/fotos). */
+  foto: string;
+  /** Logo oficial del programa, si existe (public/media/programas). */
+  logo: string | null;
   /** Dato destacado con fecha y fuente cuando exista. */
   dato: { valor: string; texto: L } | null;
   creditos: Credito[];
@@ -62,7 +66,9 @@ export const producciones: Produccion[] = [
     // Cifra tomada del sitio actual de RPTV. PENDIENTE: confirmar número de canales y fecha de corte.
     emision: { es: "35 canales en el mundo y YouTube", en: "35 channels worldwide and YouTube" },
     estreno: null,
-    youtubeId: null,
+    youtubeId: "lucaj8jvTPI",
+    foto: "/media/fotos/reportero-campo.jpg",
+    logo: "/media/programas/testigo-directo-logo.png",
     // PENDIENTE: confirmar cifra y fecha de corte (sitio actual de RPTV).
     dato: { valor: "2,8 M", texto: { es: "seguidores en redes", en: "followers across platforms" } },
     creditos: [PRODUCE_RPTV, DIRECCION_GENERAL],
@@ -90,7 +96,9 @@ export const producciones: Produccion[] = [
     temporadas: null,
     emision: null,
     estreno: null,
-    youtubeId: null,
+    youtubeId: "6lS99VeT8Fs",
+    foto: "/media/fotos/redaccion-monitores.jpg",
+    logo: "/media/programas/impacto-mundo-logo.png",
     dato: null,
     creditos: [PRODUCE_RPTV, DIRECCION_GENERAL],
   },
@@ -117,7 +125,9 @@ export const producciones: Produccion[] = [
     temporadas: null,
     emision: null,
     estreno: null,
-    youtubeId: null,
+    youtubeId: "iTFwR1V7D5E",
+    foto: "/media/fotos/reportera-transmision.jpg",
+    logo: "/media/programas/impacto-venezuela-logo.png",
     dato: null,
     creditos: [PRODUCE_RPTV, DIRECCION_GENERAL],
   },
@@ -144,7 +154,9 @@ export const producciones: Produccion[] = [
     temporadas: null,
     emision: null,
     estreno: null,
-    youtubeId: null,
+    youtubeId: "v4amevexnvI",
+    foto: "/media/fotos/control-rptv.jpg",
+    logo: "/media/programas/noticias-rptv-logo.png",
     dato: null,
     creditos: [PRODUCE_RPTV, DIRECCION_GENERAL],
   },
@@ -171,7 +183,9 @@ export const producciones: Produccion[] = [
     temporadas: null,
     emision: null,
     estreno: null,
-    youtubeId: null,
+    youtubeId: "HQlW4z3zmyo",
+    foto: "/media/fotos/camarografo-mural.jpg",
+    logo: null,
     dato: null,
     creditos: [PRODUCE_RPTV, DIRECCION_GENERAL],
   },
