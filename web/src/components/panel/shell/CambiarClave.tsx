@@ -11,7 +11,7 @@ const MIN_CLAVE = 12;
 
 type Accion = (prev: EstadoClave, fd: FormData) => Promise<EstadoClave>;
 
-function Formulario({ accion, correo }: { accion: Accion; correo: string }) {
+export function FormularioClave({ accion, correo }: { accion: Accion; correo: string }) {
   const t = useTranslations("panel.shell.clave");
   const [estado, enviar, pendiente] = useActionState<EstadoClave, FormData>(accion, {});
   if (estado.ok) {
@@ -83,7 +83,7 @@ export function CambiarClave({ accion, correo }: { accion: Accion; correo: strin
         <KeyRound aria-hidden size={17} />
       </button>
       <Dialogo abierto={abierto} onCerrar={() => setAbierto(false)} titulo={t("titulo")} descripcion={t("texto")} ancho="sm">
-        <Formulario key={vez} accion={accion} correo={correo} />
+        <FormularioClave key={vez} accion={accion} correo={correo} />
       </Dialogo>
     </>
   );

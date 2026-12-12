@@ -19,12 +19,12 @@ export type SessionUser = { id: string; name: string; email: string; rol: Rol; e
 const ROLES_VALIDOS: readonly string[] = ["admin", "talento_humano", "produccion", "empleado"];
 
 /** Una sola consulta de sesión por petición, aunque layout, página y acciones la pidan varias veces. */
-const sesionActual = cache(async (): Promise<SessionUser | null> => {
+const sesionActual = cache(async (): Promise<(SessionUser & { debeCambiarClave: boolean }) | null> => {
   if (!dbConfigured) return null;
   try {
     const sesion = await getAuth().api.getSession({ headers: await headers() });
     if (!sesion) return null;
-    const u = sesion.user as typeof sesion.user & { rol?: unknown; empleadoId?: unknown; activo?: unknown };
+    const u = sesion.user as typeof sesion.user & { rol?: unknown; empleadoId?: unknown; activo?: unknown; debeCambiarClave?: unknown };
     if (u.activo === false) return null;
     return {
       id: u.id,
@@ -32,6 +32,7 @@ const sesionActual = cache(async (): Promise<SessionUser | null> => {
       email: u.email,
       rol: typeof u.rol === "string" && ROLES_VALIDOS.includes(u.rol) ? (u.rol as Rol) : "empleado",
       empleadoId: typeof u.empleadoId === "string" && u.empleadoId ? u.empleadoId : null,
+      debeCambiarClave: u.debeCambiarClave === true,
     };
   } catch (error) {
     // Los errores internos de Next (render dinámico, redirect) traen digest: se relanzan.
@@ -61,6 +62,11 @@ export async function requireUser(opts?: { roles?: Rol[] }): Promise<SessionUser
 /** Igual que requireUser pero devuelve null en vez de redirigir (para piezas opcionales). */
 export async function getUser(): Promise<SessionUser | null> {
   return sesionActual();
+}
+
+/** true si la sesión actual entró con una contraseña temporal que todavía no ha cambiado. */
+export async function claveTemporalPendiente(): Promise<boolean> {
+  return (await sesionActual())?.debeCambiarClave ?? false;
 }
 
 /** Registra una acción sensible en la bitácora de auditoría (quién, qué, cuándo, sobre qué). */

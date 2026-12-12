@@ -1,10 +1,13 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
+import { eq } from "drizzle-orm";
 import { getLocale } from "next-intl/server";
 import { isAPIError } from "better-auth/api";
 import { z } from "zod";
 import { db, dbConfigured } from "@/db";
+import { usuarios } from "@/db/schema/auth";
 import { redirect } from "@/i18n/navigation";
 import { claveBloqueo, limpiarFallos, registrarIntento } from "./bloqueo";
 import { audit, getUser, requireUser } from "./guard";
@@ -74,7 +77,10 @@ export async function cambiarMiClave(_prev: EstadoClave, formData: FormData): Pr
     return { error: "servicio" };
   }
   await limpiarFallos(db, claveBloqueo(user.email));
+  await db.update(usuarios).set({ debeCambiarClave: false, updatedAt: new Date() }).where(eq(usuarios.id, user.id));
   await audit({ userId: user.id, accion: "usuario.clavePropia", entidad: "usuario", entidadId: user.id });
+  // Si venía de una contraseña temporal, el marco del panel vuelve a mostrar el contenido.
+  revalidatePath("/[locale]/panel", "layout");
   return { ok: true };
 }
 

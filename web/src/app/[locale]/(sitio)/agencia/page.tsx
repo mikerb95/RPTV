@@ -63,7 +63,7 @@ export default async function AgenciaPage({ params }: PageProps<"/[locale]/agenc
               <Poster titulo={noticias.titulo} kicker={t("producciones.tipos.agencia")} color={noticias.color} foto={noticias.foto} logo={noticias.logo} sizes="(min-width: 768px) 24rem, 90vw" />
             </Reveal>
             <Reveal delay={0.1}>
-              <h2 className="font-titular text-[clamp(28px,3.4vw,44px)] leading-[1.08]">{t("agencia.noticias.title")}</h2>
+              <h2 className="font-titular text-[clamp(2.2rem,4.2vw,3.8rem)] uppercase leading-[0.92]">{t("agencia.noticias.title")}</h2>
               <p className="mt-5 max-w-[56ch] text-lg text-ink-muted">{pick(noticias.logline, locale)}</p>
               <Link href={{ pathname: "/producciones/[slug]", params: { slug: noticias.slug } }} className={`${buttonClass("secundario")} mt-8`}>
                 {t("agencia.noticias.button")}

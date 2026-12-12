@@ -4,7 +4,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { PanelShell } from "@/components/panel/shell/PanelShell";
 import { COOKIE_MENU } from "@/components/panel/shell/constantes";
-import { requireUser } from "@/lib/auth/guard";
+import { ClaveObligatoria } from "@/components/panel/shell/ClaveObligatoria";
+import { claveTemporalPendiente, requireUser } from "@/lib/auth/guard";
 import { menuPara } from "@/lib/auth/roles";
 import { cambiarMiClave, salir } from "@/lib/auth/acciones";
 
@@ -23,6 +24,7 @@ export default async function PanelLayout({ children, params }: LayoutProps<"/[l
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requireUser();
+  const temporal = await claveTemporalPendiente();
   const colapsado = (await cookies()).get(COOKIE_MENU)?.value === "colapsado";
   // El layout raíz solo manda textos públicos; aquí, ya con sesión, van todos (panel y documentos internos).
   const messages = await getMessages();
@@ -30,7 +32,8 @@ export default async function PanelLayout({ children, params }: LayoutProps<"/[l
   return (
     <NextIntlClientProvider messages={messages}>
       <PanelShell usuario={{ name: user.name, email: user.email, rol: user.rol }} entradas={menuPara(user.rol)} colapsadoInicial={colapsado} accionSalir={salir} accionClave={cambiarMiClave}>
-        {children}
+        {/* Con una contraseña temporal sin cambiar, ninguna página del panel se muestra hasta que la cambie. */}
+        {temporal ? <ClaveObligatoria accion={cambiarMiClave} correo={user.email} /> : children}
       </PanelShell>
     </NextIntlClientProvider>
   );

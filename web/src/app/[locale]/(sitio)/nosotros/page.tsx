@@ -31,7 +31,7 @@ export default async function NosotrosPage({ params }: PageProps<"/[locale]/noso
 
       <section aria-labelledby="premios" className={`${CONTENEDOR} py-20 md:py-28`}>
         <Reveal className="max-w-3xl">
-          <h2 id="premios" className="font-titular text-[clamp(28px,3.4vw,44px)] leading-[1.08]">
+          <h2 id="premios" className="font-titular text-[clamp(2.2rem,4.2vw,3.8rem)] uppercase leading-[0.92]">
             {t.rich("nosotros.premios.title", { em: (c) => <em className="text-destacado">{c}</em> })}
           </h2>
           <p className="mt-5 text-lg text-ink-muted">{t("nosotros.premios.text")}</p>
@@ -56,7 +56,7 @@ export default async function NosotrosPage({ params }: PageProps<"/[locale]/noso
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-sm font-semibold text-destacado">{pick(director.cargo, locale)}</p>
-            <h2 className="mt-4 font-titular text-[clamp(32px,4vw,52px)] leading-[1.05]">{director.nombre}</h2>
+            <h2 className="mt-4 font-titular text-[clamp(2.6rem,5vw,4.6rem)] uppercase leading-[0.9]">{director.nombre}</h2>
             <div className="mt-6 flex max-w-[60ch] flex-col gap-4 text-lg text-ink-muted">
               {pick(director.bio, locale).map((p) => (
                 <p key={p}>{p}</p>

@@ -40,7 +40,7 @@ export function PageHeader({
           <SplitHeading
             as="h1"
             text={title}
-            className="max-w-[16ch] font-titular text-[clamp(2.8rem,6.4vw,6.4rem)] uppercase leading-[0.9] [text-wrap:balance]"
+            className="max-w-[18ch] font-titular text-[clamp(2.6rem,5.4vw,5.6rem)] uppercase leading-[0.9] [text-wrap:balance]"
           />
           {lead && (
             <Reveal delay={0.25}>
