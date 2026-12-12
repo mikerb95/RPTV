@@ -40,7 +40,7 @@ export function Dialogo({
         ref={ref}
         onClose={() => setAbierto(false)}
         aria-labelledby={idTitulo}
-        className="m-auto w-[min(40rem,calc(100vw-2rem))] rounded-lg border border-line bg-surface-raised p-0 text-ink shadow-2xl backdrop:bg-negro/70"
+        className="mg-dialogo m-auto w-[min(40rem,calc(100vw-2rem))] rounded-lg border border-line bg-surface-raised p-0 text-ink shadow-2xl backdrop:bg-negro/70"
       >
         {abierto && (
           <div className="max-h-[85vh] overflow-y-auto p-5">

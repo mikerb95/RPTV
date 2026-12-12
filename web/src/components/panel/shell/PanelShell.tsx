@@ -168,7 +168,11 @@ export function PanelShell({
         </header>
 
         <main id="contenido" tabIndex={-1} className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 outline-none md:px-8 md:py-8">
-          {children}
+          {/* La clave por ruta vuelve a montar el contenido al navegar, así la entrada en cascada se repite en
+              cada página (cambiar filtros o abrir un detalle no cambia la ruta y no la repite). */}
+          <div key={pathname} className="mg-pagina">
+            {children}
+          </div>
         </main>
       </div>
 
@@ -178,7 +182,7 @@ export function PanelShell({
         aria-label={t("menu.label")}
         onClose={() => setMovil(false)}
         onClick={(e) => e.target === e.currentTarget && setMovil(false)}
-        className="m-0 h-dvh max-h-dvh w-[min(320px,86vw)] max-w-none bg-transparent p-0 backdrop:bg-[var(--velo)] lg:hidden"
+        className="mg-cajon m-0 h-dvh max-h-dvh w-[min(320px,86vw)] max-w-none bg-transparent p-0 backdrop:bg-[var(--velo)] lg:hidden"
       >
         <div className="flex h-full flex-col border-r border-line bg-surface-sunken text-ink">
           <div className="flex h-16 items-center justify-between border-b border-line px-4">

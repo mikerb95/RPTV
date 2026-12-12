@@ -60,6 +60,7 @@ export function Dialogo({
         presionFuera.current = false;
       }}
       className={clsx(
+        lateral ? "mg-lateral" : "mg-dialogo",
         "m-0 max-h-dvh max-w-none bg-transparent p-0 text-ink backdrop:bg-[var(--velo)] backdrop:backdrop-blur-[2px]",
         lateral ? "ml-auto h-dvh w-full sm:w-[min(560px,100vw)]" : "fixed inset-0 m-auto h-fit w-[calc(100vw-24px)]",
         !lateral && ancho === "sm" && "sm:max-w-md",
