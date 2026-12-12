@@ -17,7 +17,9 @@ export function Episodios({ items, ahora }: { items: Episodio[]; ahora: string }
   const root = useRef<HTMLElement>(null);
 
   useIsoLayoutEffect(() => {
-    const el = root.current!;
+    // Sin episodios (el RSS de YouTube falló o vino vacío) la sección no se pinta y no hay nada que animar.
+    const el = root.current;
+    if (!el) return;
     const mm = gsap.matchMedia();
     mm.add(MQ.movimiento, () => {
       gsap.from(el.querySelectorAll("[data-ep]"), { y: 50, opacity: 0, stagger: 0.07, duration: 1, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: el, start: "top 75%" } });
