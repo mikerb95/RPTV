@@ -9,6 +9,8 @@ import { CtaFinal } from "@/components/pages/CtaFinal";
 import { pageMetadata } from "@/components/pages/seo";
 import { categoriasEquipo, estudio, pasosReserva } from "@/content/estudio";
 import { pick } from "@/content/types";
+import Image from "next/image";
+import { FOTO_EQUIPO, FOTO_ESTUDIO, FOTO_PAGINA, FOTOS_PROCESO } from "@/content/medios";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/estudio">) {
   const { locale } = await params;
@@ -23,17 +25,13 @@ export default async function EstudioPage({ params }: PageProps<"/[locale]/estud
 
   return (
     <>
-      <PageHeader kicker={t("kicker")} title={t("title")} lead={t("lead")} />
+      <PageHeader kicker={t("kicker")} title={t("title")} lead={t("lead")} foto={FOTO_PAGINA.estudio} />
 
       <section aria-labelledby="set" className={`${CONTENEDOR} grid items-center gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-20`}>
-        <Reveal>
-          {/* PENDIENTE: foto real del estudio. Mientras tanto, un set de luz hecho con CSS. */}
-          <div aria-hidden className="relative aspect-[4/3] overflow-hidden bg-[#0b0b0c]">
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#26262a] to-transparent" />
-            <div className="absolute left-[12%] top-0 h-full w-[38%] origin-top -skew-x-12 bg-gradient-to-b from-[rgba(251,176,64,.45)] to-transparent blur-2xl" />
-            <div className="absolute right-[10%] top-0 h-full w-[30%] origin-top skew-x-12 bg-gradient-to-b from-[rgba(255,255,255,.18)] to-transparent blur-2xl" />
-            <div className="absolute bottom-[18%] left-1/2 h-[28%] w-[34%] -translate-x-1/2 rounded-t-full bg-[#161618]" />
-            <span className="absolute left-5 top-5 flex items-center gap-2 text-[13px] font-semibold tracking-[0.2em] text-white/80">
+        <Reveal className="relative">
+          <div className="relative aspect-[3/4] overflow-hidden bg-surface-raised md:aspect-[4/5]">
+            <Image src={FOTO_ESTUDIO} alt={t("fotoSet")} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <span aria-hidden className="absolute left-5 top-5 flex items-center gap-2 rounded-[2px] bg-black/60 px-2.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur-sm">
               <span className="size-2 rounded-full bg-[#ff2d20] motion-safe:animate-pulse" />
               REC
             </span>
@@ -63,10 +61,17 @@ export default async function EstudioPage({ params }: PageProps<"/[locale]/estud
       <Seccion id="equipos" tono="elevado" kicker={t("equipos.kicker")} title={t("equipos.title")} lead={t("equipos.lead")}>
         <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {categoriasEquipo.map((c) => (
-            <StaggerItem key={c.id} className="group h-full rounded-xs bg-surface p-7 shadow-[var(--shadow-1)] transition-colors hover:bg-surface-sunken">
-              <Icono name={c.icono} className="text-destacado transition-transform motion-safe:group-hover:-translate-y-0.5" />
-              <h3 className="mt-6 text-xl font-semibold">{pick(c.titulo, locale)}</h3>
-              <p className="mt-2 text-[15px] text-ink-muted">{pick(c.texto, locale)}</p>
+            <StaggerItem key={c.id} className="group h-full overflow-hidden rounded-xs bg-surface shadow-[var(--shadow-1)]">
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image src={FOTO_EQUIPO[c.id] ?? FOTO_ESTUDIO} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:scale-[1.06]" />
+                <span aria-hidden className="absolute bottom-4 left-4 inline-flex size-10 items-center justify-center rounded-full bg-black/55 text-ambar backdrop-blur-sm">
+                  <Icono name={c.icono} />
+                </span>
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-semibold">{pick(c.titulo, locale)}</h3>
+                <p className="mt-2 text-[15px] text-ink-muted">{pick(c.texto, locale)}</p>
+              </div>
             </StaggerItem>
           ))}
         </Stagger>
@@ -74,7 +79,7 @@ export default async function EstudioPage({ params }: PageProps<"/[locale]/estud
       </Seccion>
 
       <Seccion id="reserva" kicker={t("reserva.kicker")} title={t("reserva.title")}>
-        <Pasos pasos={pasosReserva.map((p) => ({ titulo: pick(p.titulo, locale), texto: pick(p.texto, locale) }))} />
+        <Pasos pasos={pasosReserva.map((p) => ({ titulo: pick(p.titulo, locale), texto: pick(p.texto, locale) }))} fotos={[FOTOS_PROCESO[0], FOTO_EQUIPO.camaras, FOTO_EQUIPO.soportes, FOTO_EQUIPO.audio]} />
       </Seccion>
 
       <CtaFinal title={t("cta.title")} text={t("cta.text")} cta={t("cta.button")} tipo="alquiler" />

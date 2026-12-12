@@ -7,6 +7,8 @@ import { CtaFinal } from "@/components/pages/CtaFinal";
 import { pageMetadata } from "@/components/pages/seo";
 import { lineasAcademia } from "@/content/academia";
 import { pick } from "@/content/types";
+import Image from "next/image";
+import { FOTO_ACADEMIA, FOTO_PAGINA } from "@/content/medios";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/academia">) {
   const { locale } = await params;
@@ -21,18 +23,20 @@ export default async function AcademiaPage({ params }: PageProps<"/[locale]/acad
 
   return (
     <>
-      <PageHeader kicker={t("kicker")} title={t("title")} lead={t("lead")} />
+      <PageHeader kicker={t("kicker")} title={t("title")} lead={t("lead")} foto={FOTO_PAGINA.academia} />
 
       <Seccion id="lineas" kicker={t("lineas.kicker")} title={t("lineas.title")}>
         <Stagger className="grid gap-4 md:grid-cols-2">
           {lineasAcademia.map((l) => (
-            <StaggerItem key={l.id} className="group flex h-full gap-6 rounded-xs bg-surface-raised p-8 transition-shadow hover:shadow-[var(--shadow-2)]">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-surface text-destacado">
-                <Icono name={l.icono} />
-              </span>
-              <div>
-                <h3 className="text-xl font-semibold">{pick(l.titulo, locale)}</h3>
-                <p className="mt-2 text-[15px] text-ink-muted">{pick(l.texto, locale)}</p>
+            <StaggerItem key={l.id} className="group relative isolate flex aspect-[4/3] items-end overflow-hidden rounded-xs bg-[#0b0b0c] text-white md:aspect-[16/11]">
+              <Image src={FOTO_ACADEMIA[l.id] ?? FOTO_PAGINA.academia} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="-z-10 object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:scale-[1.05]" />
+              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/40 to-black/0" />
+              <div className="p-7 md:p-9">
+                <span aria-hidden className="mb-5 inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-ambar backdrop-blur-sm">
+                  <Icono name={l.icono} />
+                </span>
+                <h3 className="font-titular text-3xl uppercase leading-[0.95] md:text-4xl">{pick(l.titulo, locale)}</h3>
+                <p className="mt-3 max-w-[48ch] text-[15px] text-white/80">{pick(l.texto, locale)}</p>
               </div>
             </StaggerItem>
           ))}

@@ -15,6 +15,7 @@ import { paraQuien, pasosAgencia } from "@/content/agencia";
 import { cifrasAgencia, FECHA_CORTE_CIFRAS } from "@/content/empresa";
 import { getProduccion } from "@/content/producciones";
 import { pick } from "@/content/types";
+import { FOTO_PAGINA, FOTOS_AGENCIA } from "@/content/medios";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/agencia">) {
   const { locale } = await params;
@@ -30,10 +31,10 @@ export default async function AgenciaPage({ params }: PageProps<"/[locale]/agenc
 
   return (
     <>
-      <PageHeader kicker={t("agencia.kicker")} title={t("agencia.title")} lead={t("agencia.lead")} />
+      <PageHeader kicker={t("agencia.kicker")} title={t("agencia.title")} lead={t("agencia.lead")} foto={FOTO_PAGINA.agencia} />
 
       <Seccion id="como" kicker={t("agencia.como.kicker")} title={t("agencia.como.title")}>
-        <Pasos pasos={pasosAgencia.map((p) => ({ titulo: pick(p.titulo, locale), texto: pick(p.texto, locale) }))} />
+        <Pasos pasos={pasosAgencia.map((p) => ({ titulo: pick(p.titulo, locale), texto: pick(p.texto, locale) }))} fotos={FOTOS_AGENCIA} />
       </Seccion>
 
       <BandaCifras
@@ -59,7 +60,7 @@ export default async function AgenciaPage({ params }: PageProps<"/[locale]/agenc
         <Seccion id="noticias" tono="hundido">
           <div className="grid items-center gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
             <Reveal className="max-w-sm">
-              <Poster titulo={noticias.titulo} kicker={t("producciones.tipos.agencia")} color={noticias.color} />
+              <Poster titulo={noticias.titulo} kicker={t("producciones.tipos.agencia")} color={noticias.color} foto={noticias.foto} logo={noticias.logo} sizes="(min-width: 768px) 24rem, 90vw" />
             </Reveal>
             <Reveal delay={0.1}>
               <h2 className="font-titular text-[clamp(28px,3.4vw,44px)] leading-[1.08]">{t("agencia.noticias.title")}</h2>

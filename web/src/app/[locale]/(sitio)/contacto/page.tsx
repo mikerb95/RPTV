@@ -9,6 +9,7 @@ import { organizacionLd } from "@/components/pages/organizacion";
 import { absoluteUrl, pageMetadata } from "@/components/pages/seo";
 import { esTipoProyecto } from "@/content/formularios";
 import { siteConfig } from "@/lib/site-config";
+import { FOTO_PAGINA } from "@/content/medios";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contacto">) {
   const { locale } = await params;
@@ -25,7 +26,7 @@ export default async function ContactoPage({ params, searchParams }: PageProps<"
 
   return (
     <>
-      <PageHeader kicker={t("kicker")} title={t("title")} lead={t("lead")} />
+      <PageHeader kicker={t("kicker")} title={t("title")} lead={t("lead")} foto={FOTO_PAGINA.contacto} posicion="center 40%" />
 
       <div className={`${CONTENEDOR} grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
         <aside aria-labelledby="datos" className="flex flex-col gap-10">

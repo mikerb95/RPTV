@@ -5,6 +5,7 @@ import { Seccion, CONTENEDOR } from "@/components/pages/Seccion";
 import { FormularioHojaDeVida } from "@/components/pages/forms/FormularioHojaDeVida";
 import { pageMetadata } from "@/components/pages/seo";
 import { AREAS_EMPLEO } from "@/content/formularios";
+import { FOTO_PAGINA } from "@/content/medios";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/trabaja-con-nosotros">) {
   const { locale } = await params;
@@ -20,7 +21,7 @@ export default async function TrabajaPage({ params }: PageProps<"/[locale]/traba
 
   return (
     <>
-      <PageHeader kicker={t("trabaja.kicker")} title={t("trabaja.title")} lead={t("trabaja.lead")} />
+      <PageHeader kicker={t("trabaja.kicker")} title={t("trabaja.title")} lead={t("trabaja.lead")} foto={FOTO_PAGINA.trabaja} posicion="center 25%" />
 
       <Seccion id="areas" kicker={t("trabaja.areas.kicker")} title={t("trabaja.areas.title")}>
         <Stagger className="flex flex-wrap gap-3">

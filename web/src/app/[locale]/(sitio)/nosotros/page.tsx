@@ -10,6 +10,9 @@ import { organizacionLd } from "@/components/pages/organizacion";
 import { absoluteUrl, pageMetadata } from "@/components/pages/seo";
 import { cifrasAudiencia, cifrasEmpresa, director, FECHA_CORTE_CIFRAS, principios } from "@/content/empresa";
 import { pick } from "@/content/types";
+import Image from "next/image";
+import { Clientes } from "@/components/portada/Clientes";
+import { FOTO_DIRECTOR, FOTO_PAGINA } from "@/content/medios";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/nosotros">) {
   const { locale } = await params;
@@ -24,7 +27,7 @@ export default async function NosotrosPage({ params }: PageProps<"/[locale]/noso
 
   return (
     <>
-      <PageHeader kicker={t("nosotros.kicker")} title={t("nosotros.title")} lead={t("nosotros.lead")} />
+      <PageHeader kicker={t("nosotros.kicker")} title={t("nosotros.title")} lead={t("nosotros.lead")} foto={FOTO_PAGINA.nosotros} />
 
       <section aria-labelledby="premios" className={`${CONTENEDOR} py-20 md:py-28`}>
         <Reveal className="max-w-3xl">
@@ -47,10 +50,8 @@ export default async function NosotrosPage({ params }: PageProps<"/[locale]/noso
       <Seccion id="director" tono="elevado">
         <div className="grid items-center gap-12 md:grid-cols-[1fr_1.4fr] md:gap-20">
           <Reveal>
-            {/* PENDIENTE: retrato real de Rafael Poveda (4:5). */}
-            <div aria-hidden className="relative aspect-[4/5] max-w-md overflow-hidden bg-[#161618]">
-              <div className="absolute inset-0" style={{ background: "radial-gradient(70% 55% at 50% 38%, rgba(251,176,64,.35), transparent 70%)" }} />
-              <span className="absolute inset-0 flex items-center justify-center font-titular text-[9rem] leading-none text-white/85">RP</span>
+            <div className="relative aspect-[4/5] max-w-md overflow-hidden bg-[#161618] shadow-[var(--shadow-2)]">
+              <Image src={FOTO_DIRECTOR} alt={director.nombre} fill sizes="(min-width: 768px) 28rem, 90vw" className="object-cover object-top" />
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -81,6 +82,8 @@ export default async function NosotrosPage({ params }: PageProps<"/[locale]/noso
         cifras={cifrasAudiencia.map((c) => ({ valor: c.valor, texto: pick(c.texto, locale) }))}
         nota={t("cifrasNota", { fecha: pick(FECHA_CORTE_CIFRAS, locale) })}
       />
+
+      <Clientes />
 
       <CtaFinal title={t("nosotros.cta.title")} text={t("nosotros.cta.text")} cta={t("nosotros.cta.button")} />
 
